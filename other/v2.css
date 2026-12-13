@@ -1,0 +1,406 @@
+/* ==========================================================================
+   WREN — V2 / 作品优先
+   --------------------------------------------------------------------------
+   一套覆盖 layer：只重写"观感相关"的选择器，不动布局骨架与交互类名。
+   index.html 引用本文件（放在 styles.css 之后），其余页面可选择性引用。
+   设计依据：Dyotanya / Awwwards 作品集共性
+     · 暖纸底 + 墨黑 + 一个重点蓝
+     · 字排版自身即视觉，中文标题用高对比衬线
+     · 作品大图占主体，卡片错落，不用统一网格
+     · 一条线贯穿，作为唯一"小巧思"
+   ========================================================================== */
+
+:root {
+  --paper: #f5f4ef;
+  --paper-2: #ffffff;
+  --ink: #17181d;
+  --ink-2: #47484d;
+  --muted: #8b8b86;
+  --line: #dedcd2;
+  --line-soft: #eae8de;
+
+  --blue: #1a3fd4;
+  --blue-deep: #102a9c;
+  --blue-soft: #e8edfb;
+
+  --serif-cn: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC",
+    "SimSun", serif;
+}
+
+html { scroll-padding-top: 80px; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  line-height: 1.75;
+}
+
+/* ---------- 顶部导航：轻、薄、低调 ---------- */
+.nav {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.brand__mark { letter-spacing: 0.02em; }
+.brand__no { color: var(--muted); }
+.nav__link { color: var(--ink-2); }
+.nav__link[aria-current="page"] { color: var(--blue); }
+.nav__cta {
+  border-radius: 999px;
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  padding-inline: 20px;
+}
+.nav__cta:hover { background: var(--blue-deep); color: #fff; }
+
+.progress { background: var(--blue); }
+
+/* ---------- 通用标题 ---------- */
+.h1, .h2, h1, h2, h3, h4 {
+  font-family: var(--serif-cn);
+  letter-spacing: -0.015em;
+}
+.kicker { color: var(--blue); letter-spacing: 0.14em; font-weight: 600; }
+.link-u { color: var(--blue); }
+
+/* --------------------------------------------------------------------------
+   首页 HERO —— 一句人话，字排版就是视觉
+   -------------------------------------------------------------------------- */
+.hero { overflow: visible; padding-bottom: clamp(24px, 4vh, 48px); }
+.hero__mesh { display: none; }
+
+.hero__grid {
+  display: block;
+  position: relative;
+}
+
+.hero__copy {
+  max-width: min(1000px, 100%);
+  padding-block: clamp(8px, 2vh, 20px);
+}
+
+.hero__meta-top { margin-bottom: clamp(20px, 3vh, 32px); }
+
+.hero__title {
+  font-family: var(--serif-cn);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  max-width: none;
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+.hero__title span { display: block; overflow: visible !important; }
+.hero__title span i {
+  font-family: var(--serif-cn);
+  font-weight: 700;
+  font-style: normal;
+}
+.hero__title em {
+  color: var(--blue);
+  font-style: normal;
+  position: relative;
+  white-space: nowrap;
+}
+.hero__title em::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  right: 0.04em;
+  bottom: -0.04em;
+  height: 2px;
+  background: var(--blue);
+  opacity: 0.5;
+  transform: rotate(-1.2deg);
+}
+
+.hero__sub { margin-bottom: clamp(14px, 2vh, 22px); }
+.hero__sub span { font-size: clamp(1rem, 1.15vw, 1.2rem); color: var(--ink-2); }
+.hero__sub small { color: var(--muted); letter-spacing: 0.1em; }
+
+.hero__lead {
+  max-width: min(58ch, 100%);
+  font-size: clamp(0.98rem, 0.45vw + 0.9rem, 1.12rem);
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+.hero__lead b { color: var(--ink); font-weight: 600; }
+
+.hero__acts { margin-top: clamp(22px, 3.4vh, 34px); gap: 14px; }
+.btn { border-radius: 999px; }
+.btn--blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn--blue:hover { background: var(--blue-deep); color: #fff; }
+.btn--ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn--ghost:hover { background: var(--ink); color: #fff; }
+
+/* 身份小卡：头像占位 + 两行介绍 */
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(22px, 3.4vh, 34px);
+}
+.identity__av {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  border: 1px solid #ccd6f4;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-family: var(--narrow);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+}
+.identity__av img { width: 100%; height: 100%; object-fit: cover; }
+.identity__txt { font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+.identity__txt b { color: var(--ink); font-weight: 600; }
+
+/* 蓝色封面板、数据条、网格背景：在 V2 里撤掉 */
+.plate,
+.stats,
+.hero__tags { display: none !important; }
+
+/* ---------- 贯穿线索：一条淡蓝曲线（背景图，不参与布局） ---------- */
+main {
+  position: relative;
+}
+main::before {
+  content: "";
+  position: absolute;
+  top: 380px;
+  right: 4%;
+  width: clamp(160px, 22vw, 340px);
+  height: 1500px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 1500' preserveAspectRatio='xMidYMin meet'%3E%3Cpath d='M290 30 C190 130 300 240 180 350 C80 440 250 560 150 680 C60 790 230 910 130 1040 C50 1150 210 1290 110 1450' fill='none' stroke='%231a3fd4' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: top center;
+}
+
+/* --------------------------------------------------------------------------
+   作品区 —— 大图错落卡片
+   -------------------------------------------------------------------------- */
+.sec-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(18px, 2.6vh, 28px);
+}
+.sec-head__r { color: var(--muted); }
+.sec-num { color: var(--blue); }
+
+.works { border-top: 0; }
+
+.work {
+  border-bottom: 0;
+  padding-block: clamp(22px, 3.4vh, 40px);
+}
+.work__link {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(18px, 2.4vw, 36px);
+  align-items: center;
+}
+
+/* 卡片本体：白底、细边、圆角，像画廊里的独立展品 */
+.work__link {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 14px;
+  transition: transform var(--t-mid) var(--ease),
+    border-color var(--t-mid) var(--ease);
+}
+.work__link:hover {
+  transform: translateY(-4px);
+  border-color: #c9c6b8;
+}
+
+/* 错落：第二、第四张卡片整体缩进，形成节奏 */
+.work:nth-child(2) .work__link { margin-left: clamp(0px, 5vw, 72px); }
+.work:nth-child(4) .work__link { margin-right: clamp(0px, 5vw, 72px); }
+
+.work__fig { order: 2; }
+.work__info {
+  order: 1;
+  display: block;
+  padding: 22px 8px 12px 14px;
+}
+
+/* 交替：第 2、4 张图在左 */
+.work:nth-child(2) .work__fig,
+.work:nth-child(4) .work__fig { order: 0; }
+.work:nth-child(2) .work__info,
+.work:nth-child(4) .work__info { order: 1; padding-left: 8px; padding-right: 14px; }
+
+/* 图占主体 */
+.work__fig .frame__media,
+.work__fig .frame--arch .frame__media,
+.work__fig .frame--hud .frame__media,
+.work__fig .frame--file .frame__media {
+  height: clamp(300px, 38vw, 520px);
+  border-radius: 18px;
+}
+.work__fig .frame--arch .frame__media { border-radius: 170px 170px 18px 18px; }
+.work__fig .frame--hud .frame__media { border-radius: 46% 46% 18px 18px / 22% 22% 18px 18px; }
+.work__fig .frame--file .frame__media {
+  border-radius: 18px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%);
+}
+.work__fig .frame__media img { object-position: 50% 42%; }
+
+/* 观察笔记：排版样本直接当展品 */
+.work__fig .type-sample {
+  min-height: clamp(240px, 30vw, 380px);
+  border-radius: 18px;
+}
+
+.work .frame__cap,
+.work__fig figcaption { display: none !important; }
+
+/* 首屏与作品区之间收紧 */
+.hero { padding-bottom: clamp(12px, 2vh, 24px) !important; }
+#works { padding-top: clamp(24px, 3vh, 40px) !important; }
+
+.work__no {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+  font-weight: 500;
+}
+.work__no::after { display: none; }
+.work__title {
+  font-family: var(--serif-cn);
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+  line-height: 1.28;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.work__title small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 10px;
+}
+.work__desc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  margin-top: 12px;
+  max-width: min(56ch, 100%);
+}
+.work__tags { margin-top: 16px; }
+.tag {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: var(--ink-2);
+  background: var(--paper);
+  border-color: var(--line);
+}
+.tag--blue { color: var(--blue); border-color: #c4cff5; background: var(--blue-soft); }
+.work__open { color: var(--blue); margin-top: 18px; display: inline-flex; }
+
+/* ---------- 案例页：标题统一到宋体，蓝色只点一个词 ---------- */
+.case-hero__title,
+.case-hero__grid .case-hero__title {
+  font-family: var(--serif-cn) !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  line-height: 1.18 !important;
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem) !important;
+}
+.case-hero__title em { color: var(--blue) !important; }
+.case-hero__lead { color: var(--ink-2) !important; }
+
+/* ---------- 自述与联系：去掉框，回到纸面 ---------- */
+.contact-plate,
+.contact-hero .contact-plate {
+  background: transparent !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  padding: clamp(36px, 6vh, 72px) 0 !important;
+  color: var(--ink) !important;
+  overflow: visible !important;
+}
+.contact-plate .kicker { color: var(--blue) !important; }
+.contact-plate .kicker::before { background: var(--blue) !important; }
+.contact-plate__h {
+  font-family: var(--serif-cn) !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem) !important;
+  line-height: 1.24 !important;
+}
+.contact-plate__p { color: var(--ink-2) !important; }
+.crow { border-color: var(--line) !important; }
+.crow__k b { color: var(--ink) !important; }
+.crow__k span { color: var(--muted) !important; }
+.contact-note { color: var(--muted) !important; }
+.crow { border-color: var(--line); }
+.crow__v { color: var(--blue); }
+.contact-note { color: var(--muted); }
+
+.prose { font-size: 15px; line-height: 1.85; color: var(--ink-2); }
+.prose p strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- 页脚：回到安静 ---------- */
+.foot { border-top: 1px solid var(--line); background: transparent; }
+.foot__col h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; }
+.foot__col a { color: var(--ink-2); }
+.foot__colophon { color: var(--muted); }
+
+/* --------------------------------------------------------------------------
+   响应式
+   -------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  .work__link { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .work__fig { order: 1 !important; }
+  .work__info { order: 2 !important; padding: 18px 8px 8px !important; }
+  .work__fig .frame__media,
+  .work__fig .frame--arch .frame__media,
+  .work__fig .frame--hud .frame__media,
+  .work__fig .frame--file .frame__media {
+    height: clamp(220px, 62vw, 340px);
+  }
+
+  .hero__title {
+    font-size: clamp(1.7rem, 6.4vw, 2.4rem);
+    line-height: 1.36;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .hero__lead { font-size: 15px; }
+  main::before { right: -8%; width: 40vw; opacity: 0.3; top: 320px; }
+
+  .work:nth-child(2) .work__link,
+  .work:nth-child(4) .work__link { margin-left: 0; margin-right: 0; }
+
+  .work__link { padding: 10px; border-radius: 20px; }
+  .work__fig .frame__media,
+  .work__fig .frame--arch .frame__media,
+  .work__fig .frame--hud .frame__media,
+  .work__fig .frame--file .frame__media {
+    height: clamp(200px, 56vw, 300px);
+    border-radius: 14px;
+  }
+  .work__fig .frame--arch .frame__media { border-radius: 120px 120px 14px 14px; }
+  .work__fig .frame--file .frame__media {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  }
+  .work__info { padding: 18px 8px 8px; }
+  .work__title { font-size: 1.5rem; }
+  .work__desc { font-size: 14px; }
+}
