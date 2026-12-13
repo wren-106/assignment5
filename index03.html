@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红楼梦 · 有声讲解 ｜ 作品 01 · 周林锋</title>
+<meta name="description" content="用 Agent 流水线接管「拆文—配音—配图—字幕—初剪」，做成一支 52 秒、七镜 9:16 的名著讲解视频。记录分工判断、提示词控制与自动化做不到的部分。">
+<meta name="theme-color" content="#002fa7">
+<link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="other/styles.css">
+<meta property="og:title" content="红楼梦 · 有声讲解 ｜ 作品 01">
+<meta property="og:description" content="AI 负责标准化生产，人负责立意与审美。">
+<meta property="og:image" content="images/brand/og-cover.jpg">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="回到首页">
+      <span class="brand__mark">WREN<sup>®</sup></span>
+      <span class="brand__no">NO. 106</span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a class="nav__link" href="index02.html" aria-current="page">作品</a>
+      <a class="nav__link" href="index01.html">关于</a>
+      <a class="nav__link" href="index07.html">联系</a>
+    </nav>
+    <a class="nav__cta" href="index07.html">写信给我</a>
+    <button class="nav__burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <a href="index02.html">作品<span>WORKS 01—04</span></a>
+  <a href="index01.html">关于<span>ABOUT</span></a>
+  <a href="index07.html">联系<span>CONTACT</span></a>
+</div>
+
+<main>
+
+  <header class="case-hero">
+    <div class="wrap">
+      <div class="case-hero__top">
+        <span class="kicker">Work 01 / 04 · 短视频 · AI 工作流</span>
+        <nav class="case-hero__nav" aria-label="作品翻页">
+          <a href="index02.html">← 全部作品</a>
+          <a href="index04.html">下一件 →</a>
+        </nav>
+      </div>
+
+      <div class="case-hero__grid grid">
+        <h1 class="case-hero__title">红楼梦<br><em>有声讲解</em></h1>
+
+        <p class="case-hero__lead">
+          五十二秒讲完一部名著，不可能。但可以让人在五十二秒之后，
+          重新想读它一次。——这是我给它定的唯一目标。
+        </p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>选题 / 文稿 / 剪辑</dd></div>
+        <div><dt>Time</dt><dd>2026.09</dd></div>
+        <div><dt>Format</dt><dd>9:16 竖版 · 52″</dd></div>
+        <div><dt>Tools</dt><dd>AI Agent · TTS · AI 绘图</dd></div>
+        <div><dt>Live</dt><dd><a class="link-u" href="https://wren-106.github.io/" target="_blank" rel="noopener">线上观看 ↗</a></dd></div>
+        <div><dt>Repo</dt><dd><a class="link-u" href="https://github.com/wren-106/wren-106.github.io" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <section class="case-stage">
+    <div class="wrap">
+      <div class="stage-grid">
+        <div class="stage-note">
+          <b>Fig. 01—03</b>
+          封面、宝黛初见、黛玉葬花。七镜共用同一套风格标签，
+          才让画面像一个世界，而不是七张各说各话的插图。
+        </div>
+        <div class="stage-media">
+          <div class="triptych">
+            <figure class="frame frame--arch" data-zoom>
+              <div class="frame__media">
+                <img src="images/works/01-honglou/cover.webp" alt="红楼梦视频封面：朱红大门、飘落花瓣与金色书名" width="900" height="1600">
+              </div>
+              <figcaption class="frame__cap"><b>FIG. 01</b> 成片封面</figcaption>
+            </figure>
+            <figure class="frame frame--arch" data-zoom>
+              <div class="frame__media">
+                <img src="images/works/01-honglou/shot-03.webp" alt="第三镜：宝黛初见的水墨插画" width="900" height="1600" loading="lazy">
+              </div>
+              <figcaption class="frame__cap"><b>FIG. 02</b> 镜三 · 初见</figcaption>
+            </figure>
+            <figure class="frame frame--arch" data-zoom>
+              <div class="frame__media">
+                <img src="images/works/01-honglou/shot-05.webp" alt="第五镜：黛玉葬花，青蓝汉服与满地落花" width="900" height="1600" loading="lazy">
+              </div>
+              <figcaption class="frame__cap"><b>FIG. 03</b> 镜五 · 葬花</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap">
+      <div class="case-cols">
+
+        <aside class="case-side">
+          <nav class="toc" aria-label="本页目录">
+            <span class="toc__l">Contents</span>
+            <a href="#task"><i>01</i>任务：一条流水线</a>
+            <a href="#move"><i>02</i>我的判断</a>
+            <a href="#process"><i>03</i>过程</a>
+            <a href="#result"><i>04</i>结果与短板</a>
+            <a href="#reflect"><i>05</i>如果重做</a>
+          </nav>
+        </aside>
+
+        <div class="case-main">
+
+          <section class="cblock" id="task">
+            <div class="cblock__h">
+              <span class="n">01</span>
+              <h2>任务：一条不需要创造力的流水线</h2>
+              <span class="en">The Task</span>
+            </div>
+            <p>
+              作业要求做一支名著讲解视频。技术上不难，难的是它太像一条流水线：
+              拆文、写稿、配音、配图、字幕、对齐、初剪——每一步都重复、耗时，
+              而且不需要判断力。
+            </p>
+            <p>
+              如果我把时间全花在这些环节上，留给「怎么讲」的精力就所剩无几。
+              所以真正的题目不是「做一支视频」，而是
+              <strong>怎样让一个人完成原本需要分工的活</strong>。
+            </p>
+          </section>
+
+          <section class="cblock" id="move">
+            <div class="cblock__h">
+              <span class="n">02</span>
+              <h2>我的判断：把流程当作品，把视频当产物</h2>
+              <span class="en">The Decision</span>
+            </div>
+            <p>
+              我决定不把它当成一次剪辑练习，而当成一次<strong>流程设计</strong>。
+              把七个环节拆成 Agent 能执行的标准化步骤，人只保留两个位置：
+              立意，和审美。
+            </p>
+            <p>
+              这样做的风险很明确：自动化容易做出「正确但无味」的东西。
+              所以我把额外精力放在提示词上——统一风格标签、逐镜头描述、
+              锁定色彩与画幅，让七张图属于同一部片子。
+            </p>
+            <blockquote class="pullquote">
+              AI 负责标准化生产，人负责立意与审美。
+              <cite>—— 我在总结页写下的分工</cite>
+            </blockquote>
+          </section>
+
+          <section class="cblock" id="process">
+            <div class="cblock__h">
+              <span class="n">03</span>
+              <h2>过程：五个环节，一处人工</h2>
+              <span class="en">The Process</span>
+            </div>
+            <ol class="steps">
+              <li>
+                <div>
+                  <b>选题：为什么是红楼梦</b>
+                  <span>悲剧内核深沉，与沉静旁白、国风水墨天然契合；它也是对 AI 语义理解的一次真正考验——能不能听出「繁华」和「苍凉」不是同一种语气。</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <b>文本：不复述剧情</b>
+                  <span>只留七个转折：开篇、大观园、初见、纠葛、葬花、败落、白茫茫大地。讲情节是复述，讲转折才是解释。</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <b>配音：先把文稿改成人能读的句子</b>
+                  <span>由 Agent 生成口播稿，再用 TTS（小米 Mimo）合成沉稳旁白，语速 1.0，句间留自然停顿。书面语直接念会硬，所以每句都按呼吸改过。</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <b>配图：一张提示词对应一个镜头</b>
+                  <span>统一风格标签加逐镜头描述，9:16 竖版，七镜风格统一。描述越具体，音画匹配度越高——这是全片最花时间的部分。</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <b>初剪与精调：机器对齐时间戳，人对齐情绪</b>
+                  <span>自动初剪完成音画对齐，我再逐镜调整节奏、衔接与断句。成片里的每一次停顿，都是人工加的。</span>
+                </div>
+              </li>
+            </ol>
+
+            <div class="figures">
+              <div><b>52″</b><span>成片时长</span></div>
+              <div><b>7</b><span>个镜头</span></div>
+              <div><b>9:16</b><span>竖版画幅</span></div>
+              <div><b>5</b><span>个自动化环节</span></div>
+            </div>
+          </section>
+
+          <section class="cblock" id="result">
+            <div class="cblock__h">
+              <span class="n">04</span>
+              <h2>结果：能跑通，也有明显的短板</h2>
+              <span class="en">The Outcome</span>
+            </div>
+            <p>
+              成片 52 秒，七镜，9:16 竖版，TTS 沉稳旁白配字幕。
+              整套流程从「数小时」压到「分钟级」——这个数字不是重点，
+              重点是<strong>一个人也能独立完成原本需要分工的活</strong>。
+            </p>
+            <p>
+              但它有明显的短板：情绪层次偏平，镜头之间的呼吸感不够。
+              机器能对齐时间戳，却对齐不了「这里该停半秒」。
+              这句结论后来变成了我对 AI 协作的基本看法——
+              <strong>它能托住下限，托不住上限</strong>。
+            </p>
+            <div class="extbar">
+              <a class="btn btn--blue" href="https://wren-106.github.io/" target="_blank" rel="noopener">线上观看 <span class="arw" aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost" href="https://github.com/wren-106/wren-106.github.io" target="_blank" rel="noopener">查看源码 <span class="arw" aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+
+          <section class="cblock" id="reflect">
+            <div class="cblock__h">
+              <span class="n">05</span>
+              <h2>如果重做</h2>
+              <span class="en">Do It Again</span>
+            </div>
+            <p>
+              我会把第七镜重做。「落了片白茫茫大地真干净」是全片的落点，
+              现在的画面太满，留白不够。如果重来，我会让最后一镜几乎空掉，
+              只剩雪和一个远去的背影——把情绪留给观众自己填。
+            </p>
+            <p>
+              另外我想把这条流水线整理成模板：换文本就能迁移到别的名著，
+              形成一套「AI 标准化生产 + 人工个性化把关」的做法。
+            </p>
+            <p class="mono" style="margin-top:20px;line-height:1.9">
+              Note · 七幅插图由 AI 生成，提示词、筛选与后期由本人控制；配音为 TTS 合成，非真人录音。
+            </p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="case-next" href="index04.html">
+    <div class="wrap case-next__in">
+      <div class="case-next__l">
+        <span class="kicker">Next · 02 / 04</span>
+        <span class="case-next__t">观察笔记</span>
+        <span class="mono">Text · Editorial Design</span>
+      </div>
+      <span class="case-next__arw" aria-hidden="true">→</span>
+    </div>
+  </a>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <span class="brand__mark">WREN<sup>®</sup></span>
+        <p>周林锋的个人作品集。网络与新媒体 · 内容创作者。</p>
+      </div>
+      <div class="foot__col">
+        <h4>Works</h4>
+        <a href="index03.html">01 红楼梦 · 有声讲解</a>
+        <a href="index04.html">02 观察笔记</a>
+        <a href="index05.html">03 使用与满足</a>
+        <a href="index06.html">04 信息茧房</a>
+      </div>
+      <div class="foot__col">
+        <h4>Index</h4>
+        <a href="index01.html">关于 / 简历</a>
+        <a href="index02.html">作品索引</a>
+        <a href="index07.html">联系</a>
+      </div>
+      <div class="foot__col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/wren-106" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://wren-106.github.io/blog/" target="_blank" rel="noopener">观察笔记</a>
+        <a href="https://wren-106.github.io/" target="_blank" rel="noopener">作业一原站</a>
+      </div>
+      <div class="foot__colophon">
+        <span>© <span data-year>2026</span> 周林锋 · Built with HTML / CSS / JS</span>
+        <span>Work <b>01</b> · Arch frame · Blue <b>#002FA7</b></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="放大查看图片">
+  <button class="lightbox__x" type="button" aria-label="关闭">✕</button>
+  <img class="lightbox__img" alt="">
+  <p class="lightbox__cap"></p>
+</dialog>
+
+<script type="module" src="other/main.js"></script>
+</body>
+</html>
