@@ -88,15 +88,19 @@ git push
 
 ### 改颜色
 
-只改一个地方：`other/styles.css` 顶部的 `:root`。
+**最终生效的是 `other/v3.css` 顶部的 `:root`**（它在 `styles.css` 之后加载，会覆盖旧值）。
+改主色只需动这一处：
 
 ```css
---blue: #002fa7;   /* 换主色只需改这里 */
---paper: #fafaf8;
---ink: #0d1117;
+--blue: #1b45e6;   /* 唯一主色：结构色 */
+--blue-deep: #0b2b9e;
+--blue-grid: rgba(27,69,230,.055);  /* 网格纸竖栏线，随主色同步 */
+--paper: #f1f0e9;
+--ink: #14161c;
 ```
 
 ⚠️ 蓝色在 README / DESIGN / 页面 Colophon 里也有文字描述，记得同步。
+`other/styles.css` 里的旧 `:root` 请勿改动——它是 V1 骨架的遗留值，改了也不会生效。
 
 ### 改页面顺序
 
@@ -176,7 +180,7 @@ images/profile/portrait.jpg
 python other/archive/make_og.py
 ```
 
-脚本会按首页同一套版式重画（纸白底 + 左侧标题 + 右侧克莱因蓝块 + 编号 106）。
+脚本会按 V3「靛蓝制图室」首页同一套版式重画：暖纸底 + 淡蓝制图网格 + 宋体大字 + 轮廓编号 106 + 底部蓝色数据带。
 
 ### 5. 作品图片
 
