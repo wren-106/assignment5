@@ -2,29 +2,37 @@
    token / 版式 / 导航 / 页脚 / 基础组件 */
 
 :root{
-  --paper:#FCFBFF;
-  --card:#FFFFFF;
-  --lilac-50:#F6F3FF;
-  --lilac-100:#EFEBFF;
-  --lilac-200:#E2DAFE;
-  --lilac-400:#B9A4F7;
-  --violet-600:#7C5CE0;
-  --violet-700:#6A47C8;
-  --ink:#2A2340;
-  --ink-2:#6A6280;
-  --ink-3:#9A93AC;
-  --line:rgba(122,90,220,.14);
-  --line-2:rgba(122,90,220,.26);
-  --tape:rgba(185,164,247,.52);
-  --mint:#8FE3D0;
-  --warm:#F0C08A;
+  /* 米白 + 近黑 + 红（红取自数字人皮衣实测 #932B2C/#98252A）
+     旧 token 名 lilac/violet 保留，仅改值，避免 9 页大面积改选择器 */
+  --paper:#F4F1EA;
+  --card:#FAF8F3;
+  --lilac-50:#EFEBE2;
+  --lilac-100:#E8E3D9;
+  --lilac-200:#D9D2C5;
+  --lilac-400:#B3A99A;
+  --violet-600:#9C2A2A;
+  --violet-700:#8A2020;
+  --ink:#14110E;
+  --ink-2:#4B4741;
+  --ink-3:#8A847A;
+  --line:rgba(20,17,14,.16);
+  --line-2:rgba(20,17,14,.30);
+  --tape:rgba(156,42,42,.20);
+  --mint:#C9C2B4;
+  --warm:#9C2A2A;
+
+  /* 语义别名（新组件用） */
+  --surface:#ECE9E2;
+  --red:#9C2A2A;
+  --red-deep:#6F1519;
+  --red-soft:rgba(156,42,42,.09);
 
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
   --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
 
-  --shadow:0 1px 0 rgba(122,90,220,.10), 0 12px 26px -14px rgba(42,35,64,.24);
-  --shadow-flat:0 1px 0 rgba(122,90,220,.10);
+  --shadow:0 1px 0 rgba(20,17,14,.10), 0 14px 30px -18px rgba(20,17,14,.28);
+  --shadow-flat:0 1px 0 rgba(20,17,14,.10);
 
   --fs-display:clamp(32px,4.2vw,58px);
   --fs-h2:clamp(22px,2.3vw,30px);
@@ -75,7 +83,7 @@ a.link:hover{border-color:var(--violet-600)}
 :focus-visible{outline:2px solid var(--violet-600);outline-offset:3px;border-radius:2px}
 
 /* 导航 */
-.nav{position:sticky;top:0;z-index:40;background:rgba(252,251,255,.94);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:40;background:rgba(244,241,234,.94);border-bottom:1px solid var(--line)}
 .nav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
 .brand{font-size:15px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .brand em{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin-left:6px}
@@ -98,7 +106,7 @@ a.link:hover{border-color:var(--violet-600)}
   background:var(--violet-700);color:#fff;text-decoration:none;font-size:14px;
   border-radius:999px;border:1px solid var(--violet-700);transition:background .2s,transform .2s;
 }
-.btn:hover{background:#5B3AB4;transform:translateY(-1px)}
+.btn:hover{background:#7E1D1D;transform:translateY(-1px)}
 .btn .arw{font-family:var(--mono);font-size:12px}
 .btn--ghost{background:transparent;color:var(--violet-700);border-color:var(--lilac-200)}
 .btn--ghost:hover{background:var(--lilac-50);border-color:var(--violet-600)}
@@ -116,9 +124,9 @@ a.link:hover{border-color:var(--violet-600)}
 
 /* 图片放大 */
 dialog.lightbox{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
-dialog.lightbox::backdrop{background:rgba(42,35,64,.72)}
+dialog.lightbox::backdrop{background:rgba(20,17,14,.74)}
 dialog.lightbox img{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto;border:8px solid #fff;border-radius:2px}
-dialog.lightbox .close{position:fixed;top:18px;right:20px;background:#fff;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;font-size:16px;cursor:pointer;color:var(--ink)}
+dialog.lightbox .close{position:fixed;top:18px;right:20px;background:var(--card);border:1px solid var(--line);border-radius:999px;width:38px;height:38px;font-size:16px;cursor:pointer;color:var(--ink)}
 
 /* 页脚 */
 .foot{border-top:1px solid var(--line);padding-block:clamp(36px,4vw,54px);margin-top:clamp(48px,6vw,80px)}
@@ -145,6 +153,6 @@ dialog.lightbox .close{position:fixed;top:18px;right:20px;background:#fff;border
 @media print{
   .nav,.foot,.sticker,.shelf,.next,.lightbox{display:none !important}
   body{background:#fff;font-size:11pt;color:#000}
-  .paper{box-shadow:none;border:1px solid #ddd}
+  .paper{box-shadow:none;border:1px solid #ccc}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#666}
 }
