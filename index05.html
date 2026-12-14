@@ -1,328 +1,165 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>使用与满足 · 星际站 ｜ 作品 03 · 周林锋</title>
-<meta name="description" content="把「使用与满足」理论做成一座需要动手建造的空间站：六章结构、五道情景题、五块可接入模块，以及一支 15 秒的模型影片。">
-<meta name="theme-color" content="#1b45e6">
-<link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="other/styles.css">
-<link rel="stylesheet" href="other/v3.css">
-<meta property="og:title" content="使用与满足 · 星际站 ｜ 作品 03">
-<meta property="og:description" content="不问媒介对人做了什么，只问人为什么用媒介。">
-<meta property="og:image" content="images/brand/og-cover.jpg">
+<title>使用与满足 · 星际站｜作品 03 · 周林锋</title>
+<meta name="description" content="把传播学理论做成一座必须自己动手才能建成的空间站：六章结构、五道情景题、五块可接入模块、一支 15 秒模型影片。">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="other/base.css">
+<link rel="stylesheet" href="other/paper.css">
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 
-<div class="progress" aria-hidden="true"></div>
-
-<header class="nav">
+<nav class="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="index.html" aria-label="回到首页">
-      <span class="brand__mark">WREN<sup>®</sup></span>
-      <span class="brand__no">NO. 106</span>
-    </a>
-    <nav class="nav__links" aria-label="主导航">
-      <a class="nav__link" data-idx="01" href="index02.html" aria-current="page">作品</a>
-      <a class="nav__link" data-idx="02" href="index01.html">关于</a>
-      <a class="nav__link" data-idx="03" href="index07.html">联系</a>
-    </nav>
-    <a class="nav__cta" href="index07.html">写信给我</a>
-    <button class="nav__burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="brand" href="index.html">周林锋 <em>/ wren-106</em></a>
+    <ul class="nav__links">
+      <li><a href="index02.html" aria-current="page">作品</a></li>
+      <li><a href="index01.html">关于</a></li>
+      <li><a href="index07.html">联系</a></li>
+    </ul>
+    <details class="nav__more">
+      <summary>菜单</summary>
+      <div class="nav__panel">
+        <a href="index02.html">作品</a>
+        <a href="index01.html">关于</a>
+        <a href="index07.html">联系</a>
+      </div>
+    </details>
   </div>
-</header>
-
-<div class="drawer" id="drawer">
-  <a href="index02.html">作品<span>WORKS 01—04</span></a>
-  <a href="index01.html">关于<span>ABOUT</span></a>
-  <a href="index07.html">联系<span>CONTACT</span></a>
-</div>
+</nav>
 
 <main>
-
-  <header class="case-hero">
-    <div class="wrap">
-      <div class="case-hero__top">
-        <span class="kicker">Work 03 / 04 · 交互网页 · 教学设计</span>
-        <nav class="case-hero__nav" aria-label="作品翻页">
-          <a href="index04.html">← 上一件</a>
-          <a href="index06.html">下一件 →</a>
-        </nav>
-      </div>
-
-      <div class="case-hero__grid grid">
-        <h1 class="case-hero__title">使用与<br><em>满足</em></h1>
-
-        <p class="case-hero__lead">
-          理论最怕被讲成定义。所以我把它做成了一座必须自己动手才能建成的空间站——
-          你答对五道题，站才活。
-        </p>
-      </div>
-
-      <dl class="facts">
-        <div><dt>Role</dt><dd>概念 / 交互 / 前端</dd></div>
-        <div><dt>Time</dt><dd>2026.12</dd></div>
-        <div><dt>Format</dt><dd>6 章 · 5 道情景题</dd></div>
-        <div><dt>Tools</dt><dd>HTML / CSS / JS · 15″ 影片</dd></div>
-        <div><dt>Live</dt><dd><a class="link-u" href="https://wren-106.github.io/Assignment3/" target="_blank" rel="noopener">线上体验 ↗</a></dd></div>
-        <div><dt>Repo</dt><dd><a class="link-u" href="https://github.com/wren-106/wren-106.github.io/tree/main/Assignment3" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
-      </dl>
-    </div>
+  <header class="case__head wrap">
+    <p class="kicker" style="margin-bottom:14px">Work 03 / 04 · 交互网页 · 教学设计</p>
+    <h1 class="case__title">使用与满足<span>星际站 · 6 章 · 5 道情景题</span></h1>
+    <p class="case__lede">理论最怕被讲成定义。所以我把它做成了一座必须自己动手才能建成的空间站——你答对五道题，站才活。</p>
+    <dl class="case__facts">
+      <div class="fact"><div class="fact__k">Role</div><div class="fact__v">概念 / 交互 / 前端</div></div>
+      <div class="fact"><div class="fact__k">Time</div><div class="fact__v">2026.12</div></div>
+      <div class="fact"><div class="fact__k">Format</div><div class="fact__v">6 章 · 5 道情景题</div></div>
+      <div class="fact"><div class="fact__k">Tools</div><div class="fact__v">HTML / CSS / JS · 15″ 影片</div></div>
+      <div class="fact"><div class="fact__k">Live</div><div class="fact__v"><a href="https://wren-106.github.io/Assignment3/" target="_blank" rel="noopener">线上体验 ↗</a></div></div>
+    </dl>
   </header>
 
-  <section class="case-stage">
-    <div class="wrap">
-      <div class="stage-grid">
-        <div class="stage-note">
-          <b>Fig. 05—06</b>
-          舷窗视角。左：驾驶舱，全站的第一屏。右：床边场景，理论落回日常的地方。
-          画面上的四角标记与频率读数，是页面里真实存在的界面元素，不是后期加的装饰。
-        </div>
-        <div class="stage-media">
-          <div class="diptych">
-            <figure class="frame frame--hud" data-zoom>
-              <div class="frame__media">
-                <img src="images/works/03-station/s1-cockpit.webp" alt="星际站驾驶舱：宇航员面对舷窗外紫色星云与密集仪表盘" width="1400" height="880">
-                <div class="hud" aria-hidden="true">
-                  <div class="hud__bar">
-                    <span>NAV 1420 MHz</span>
-                    <span>COMM 2.4 GHz</span>
-                    <span class="sig">SIG 42%</span>
-                  </div>
-                  <span class="hud__cnr tl"></span>
-                  <span class="hud__cnr tr"></span>
-                  <span class="hud__cnr bl"></span>
-                  <span class="hud__cnr br"></span>
-                  <span class="hud__scan"></span>
-                </div>
-              </div>
-              <figcaption class="frame__cap"><b>FIG. 05</b> 驾驶舱 · 第一屏</figcaption>
-            </figure>
-            <figure class="frame frame--hud frame--tall" data-zoom>
-              <div class="frame__media">
-                <img src="images/works/03-station/s5-bedside.webp" alt="床边场景：人在夜里看屏幕的插画" width="1024" height="1470" loading="lazy">
-                <div class="hud" aria-hidden="true">
-                  <div class="hud__bar"><span>MODE PASSIVE</span><span class="sig">88.7 MHz</span></div>
-                  <span class="hud__cnr tl"></span>
-                  <span class="hud__cnr tr"></span>
-                  <span class="hud__cnr bl"></span>
-                  <span class="hud__cnr br"></span>
-                  <span class="hud__scan"></span>
-                </div>
-              </div>
-              <figcaption class="frame__cap"><b>FIG. 06</b> 床边 · 归航</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
+  <section class="wrap case__plates" style="padding-block:clamp(24px,3.2vw,42px)">
+    <div class="plates">
+      <figure class="paper paper--postcard plate r-3" style="transform:rotate(-2deg)">
+        <img src="images/works/03-station/cover.webp" alt="星际站首屏：深蓝界面与舱位模块" width="1100" height="619" data-zoom>
+        <figcaption class="paper__cap"><b>Fig. 05</b>首屏 · 舱位界面</figcaption>
+        <span class="tape" aria-hidden="true" style="top:-12px;left:14%"></span>
+      </figure>
+      <figure class="paper paper--polaroid plate--two-r plate--drop r-3">
+        <img src="images/works/03-station/s1-cockpit.webp" alt="驾驶舱场景：理论与频率读数" width="1400" height="880" loading="lazy" data-zoom>
+        <figcaption class="paper__cap"><b>Fig. 06</b>驾驶舱 · 第一屏</figcaption>
+      </figure>
+      <figure class="paper plate--mini plate--lift r-5" style="background:#fff">
+        <img src="images/works/03-station/s5-bedside.webp" alt="床边场景：理论落回日常" width="1024" height="1470" loading="lazy" data-zoom>
+        <figcaption class="paper__cap"><b>Fig. 07</b>床边 · 归航</figcaption>
+      </figure>
     </div>
+
   </section>
 
-  <section class="case-body">
-    <div class="wrap">
-      <div class="case-cols">
+  <section class="wrap case__body">
+    <div class="chapters">
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">01</span><h2>任务：讲清一个所有人都点头的理论</h2></div>
+        <p>作业要求讲清一个传播学理论。「使用与满足」的核心只有一句话：<b>不问媒介对人做了什么，只问人为什么用媒介</b>。问题是这句话太顺了——顺到读者看完会点头，然后什么也没记住。</p>
+        <p>讲得清楚和让人记住，是两件不同的事。</p>
+      </article>
 
-        <aside class="case-side">
-          <nav class="toc" aria-label="本页目录">
-            <span class="toc__l">Contents</span>
-            <a href="#task"><i>01</i>任务：讲清一个理论</a>
-            <a href="#move"><i>02</i>我的判断</a>
-            <a href="#process"><i>03</i>过程</a>
-            <a href="#result"><i>04</i>结果</a>
-            <a href="#reflect"><i>05</i>如果重做</a>
-          </nav>
-        </aside>
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">02</span><h2>我的判断：不解释，让他操作</h2></div>
+        <p>我决定不解释，而是让读者操作。把理论的五步链路——需求、动机、媒介接触、获得满足、需求修正——变成空间站的五个模块。每答对一道情景题，接入一块；五题全对，站就活了。</p>
+        <p>代价是交互会分散注意力。所以我把交互压到最低成本：读题、选择、看反馈，没有拖拽，也没有炫技动画。交互在这里承担的是理解，不是表演。</p>
+        <p class="quote">这一次满足了的缺口，会改写下一次的缺口。</p>
+      </article>
 
-        <div class="case-main">
-
-          <section class="cblock" id="task">
-            <div class="cblock__h">
-              <span class="n">01</span>
-              <h2>任务：讲清一个所有人都点头的理论</h2>
-              <span class="en">The Task</span>
-            </div>
-            <p>
-              作业要求讲清一个传播学理论。「使用与满足」的核心只有一句话：
-              <strong>不问媒介对人做了什么，只问人为什么用媒介</strong>。
-            </p>
-            <p>
-              问题是，这句话太顺了。顺到读者看完会点头，然后什么也没记住。
-              讲得清楚和让人记住，是两件不同的事。
-            </p>
-          </section>
-
-          <section class="cblock" id="move">
-            <div class="cblock__h">
-              <span class="n">02</span>
-              <h2>我的判断：不解释，让他操作</h2>
-              <span class="en">The Decision</span>
-            </div>
-            <p>
-              我决定不解释，而是让读者操作。把理论的五步链路——
-              需求、动机、媒介接触、获得满足、需求修正——变成空间站的五个模块。
-              每答对一道情景题，接入一块。五题全对，站就活了。
-            </p>
-            <p>
-              代价是交互会分散注意力。所以我把交互压到最低成本：
-              读题、选择、看反馈，没有拖拽，也没有炫技动画。
-              <strong>交互在这里承担的是理解，不是表演。</strong>
-            </p>
-            <blockquote class="pullquote">
-              这一次满足了的缺口，会改写下一次的缺口。
-              <cite>—— 理论最容易被忽略的后半句</cite>
-            </blockquote>
-          </section>
-
-          <section class="cblock" id="process">
-            <div class="cblock__h">
-              <span class="n">03</span>
-              <h2>过程：从一句话到一座站</h2>
-              <span class="en">The Process</span>
-            </div>
-            <ol class="steps">
-              <li>
-                <div>
-                  <b>先找到那个反常识的落点</b>
-                  <span>大多数人只记得「人有四种需求」。但理论真正的锋利处是：需求会被满足的结果改写。课程里最该讲的，恰恰是被跳过的那一句。</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <b>用空间站做隐喻</b>
-                  <span>四类需求对应四段频率：导航 1420 MHz、联络 2.4 GHz、身份信标 5.8 GHz、生态调节 88.7 MHz。隐喻要能承重，所以每段频率都对应一个具体的「缺了它会怎样」。</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <b>把抽象机制做成一个减法</b>
-                  <span>期望 80，实得 64，差 −16，下一次期望变成 66。一个减法，比一段解释更能说明「差额如何改写期待」。</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <b>十五条文案删到只剩必要</b>
-                  <span>交互页的每个字都在抢注意力。所以宁可少写：一句提问，三个选项，一句反馈。</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <b>做一支 15 秒的模型影片</b>
-                  <span>给不愿意读的人一条捷径，也给愿意读的人一个回看的锚点。影片只讲那个减法，不多讲一句。</span>
-                </div>
-              </li>
-            </ol>
-
-            <div class="figures">
-              <div><b>6</b><span>章结构</span></div>
-              <div><b>5</b><span>道情景题</span></div>
-              <div><b>5</b><span>块可接入模块</span></div>
-              <div><b>15″</b><span>模型影片</span></div>
-            </div>
-          </section>
-
-          <section class="cblock" id="result">
-            <div class="cblock__h">
-              <span class="n">04</span>
-              <h2>结果：必须选对，站才会亮</h2>
-              <span class="en">The Outcome</span>
-            </div>
-            <p>
-              六章结构、五道情景题、五块可接入模块、一支 15 秒模型影片。
-              读者必须真的选对，才能把站「点亮」。
-              这让「使用与满足」从一段知识，变成一次经历。
-            </p>
-            <p>
-              我最满意的是结尾那句话：<strong>「这一次满足了，下一次就不一样了。」</strong>
-              它同时是理论的总结、是站点的一句告别，也是我开始理解算法推荐时的入口。
-            </p>
-            <div class="extbar">
-              <a class="btn btn--blue" href="https://wren-106.github.io/Assignment3/" target="_blank" rel="noopener">亲手建一次站 <span class="arw" aria-hidden="true">↗</span></a>
-              <a class="btn btn--ghost" href="https://wren-106.github.io/Assignment3/assets/video/ug-15s-720.mp4" target="_blank" rel="noopener">看 15 秒影片 <span class="arw" aria-hidden="true">↗</span></a>
-            </div>
-          </section>
-
-          <section class="cblock" id="reflect">
-            <div class="cblock__h">
-              <span class="n">05</span>
-              <h2>如果重做</h2>
-              <span class="en">Do It Again</span>
-            </div>
-            <p>
-              我会把错题的反馈做得更狠。现在答错只是提示重选，
-              但理论最有意思的地方恰恰是「选错了会怎样」——
-              如果错选能看到另一种后果（需求被错误满足之后的下一次偏移），
-              交互会更接近真实经验。
-            </p>
-            <p>
-              另外，我会给不想答题的人留一条纯阅读路径。
-              强制交互是一种偷懒：它保证了参与，却没保证理解。
-            </p>
-            <p class="mono" style="margin-top:20px;line-height:1.9">
-              Reference · Katz 1959 · Katz, Blumler &amp; Gurevitch 1974 · McQuail 1983
-            </p>
-          </section>
-
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">03</span><h2>过程：从一句话到一座站</h2></div>
+        <p><b>先找到那个反常识的落点。</b>大多数人只记得「人有四种需求」。但理论真正的锋利处是：需求会被满足的结果改写。课程里最该讲的，恰恰是被跳过的那一句。</p>
+        <p><b>用空间站做隐喻。</b>四类需求对应四段频率：导航 1420 MHz、联络 2.4 GHz、身份信标 5.8 GHz、生态调节 88.7 MHz。隐喻要能承重，所以每段频率都要对应一个具体的「缺了它会怎样」。</p>
+        <p><b>把抽象机制做成一个减法。</b>期望 80，实得 64，差 −16，下一次期望变成 66。一个减法，比一段解释更能说明「差额如何改写期待」。</p>
+        <p><b>十五条文案删到只剩必要。</b>交互页的每个字都在抢注意力，所以宁可少写：一句提问，三个选项，一句反馈。另外做了一支 15 秒影片，给不愿意读的人一条捷径。</p>
+        <div class="stats">
+          <div class="stat"><b>6</b><span>章结构</span></div>
+          <div class="stat"><b>5</b><span>道情景题</span></div>
+          <div class="stat"><b>5</b><span>块可接入模块</span></div>
+          <div class="stat"><b>15″</b><span>模型影片</span></div>
         </div>
-      </div>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">04</span><h2>结果：必须选对，站才会亮</h2></div>
+        <p>六章结构、五道情景题、五块可接入模块、一支 15 秒模型影片。读者必须真的选对，才能把站「点亮」——这让「使用与满足」从一段知识，变成一次经历。</p>
+        <p>我最满意的是结尾那句话：「这一次满足了，下一次就不一样了。」它同时是理论的总结、是站点的一句告别，也是我开始理解算法推荐时的入口。</p>
+        <p><a class="link" href="https://wren-106.github.io/Assignment3/" target="_blank" rel="noopener">亲手建一次站 ↗</a></p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">05</span><h2>如果重做</h2></div>
+        <p>我会把错题的反馈做得更狠。现在答错只是提示重选，但理论最有意思的地方恰恰是「选错了会怎样」——如果错选能看到另一种后果（需求被错误满足之后的下一次偏移），交互会更接近真实经验。</p>
+        <p>另外，我会给不想答题的人留一条纯阅读路径。强制交互是一种偷懒：它保证了参与，却没保证理解。</p>
+      </article>
     </div>
+
+    <aside class="case__side">
+      <a class="sticker sticker--r" href="https://wren-106.github.io/Assignment3/" target="_blank" rel="noopener" data-fall="1">
+        <svg class="sticker__ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="2"/><path d="M12 10V3M12 14v7M10 12H3M14 12h7" transform="rotate(45 12 12)"/>
+        </svg>
+        <span class="sticker__tx">五题全对 · 站才亮</span>
+      </a>
+      <p class="quote" style="margin-top:26px">这一次满足了的缺口，会改写下一次的缺口。</p>
+      <p class="small" style="color:var(--ink-2)">理论最容易被忽略的后半句。整个交互页就是围绕这句话搭的：需求不是固定的，它会被满足的结果改写。</p>
+      <p class="note">Reference · Katz 1959 / Katz, Blumler &amp; Gurevitch 1974 / McQuail 1983<br>源站 wren-106.github.io/Assignment3/</p>
+    </aside>
   </section>
 
-  <a class="case-next" href="index06.html">
-    <div class="wrap case-next__in">
-      <div class="case-next__l">
-        <span class="kicker">Next · 04 / 04</span>
-        <span class="case-next__t">信息茧房</span>
-        <span class="mono">Illustration · Visual Narrative</span>
-      </div>
-      <span class="case-next__arw" aria-hidden="true">→</span>
+  <div class="wrap">
+    <div class="next">
+      <a href="index04.html"><span class="next__k">← 上一件 · 02 / 04</span><span class="next__t">观察笔记</span></a>
+      <a href="index06.html" style="text-align:right"><span class="next__k">Next · 04 / 04</span><span class="next__t">信息茧房 →</span></a>
     </div>
-  </a>
-
+  </div>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__grid">
-      <div class="foot__brand">
-        <span class="brand__mark">WREN<sup>®</sup></span>
-        <p>周林锋的个人作品集。网络与新媒体 · 内容创作者。</p>
+    <div class="foot__in">
+      <div>
+        <h3>周林锋 · wren-106</h3>
+        <p>网络与新媒体专业学生，内容创作者。<br>把复杂的事讲清楚，也讲好看。</p>
       </div>
-      <div class="foot__col">
-        <h4>Works</h4>
-        <a href="index03.html">01 红楼梦 · 有声讲解</a>
-        <a href="index04.html">02 观察笔记</a>
-        <a href="index05.html">03 使用与满足</a>
-        <a href="index06.html">04 信息茧房</a>
+      <div>
+        <h3>作品</h3>
+        <ul>
+          <li><a href="index03.html">01 红楼梦 · 有声讲解</a></li>
+          <li><a href="index04.html">02 观察笔记</a></li>
+          <li><a href="index05.html">03 使用与满足</a></li>
+          <li><a href="index06.html">04 信息茧房</a></li>
+        </ul>
       </div>
-      <div class="foot__col">
-        <h4>Index</h4>
-        <a href="index01.html">关于 / 简历</a>
-        <a href="index02.html">作品索引</a>
-        <a href="index07.html">联系</a>
+      <div>
+        <h3>别处</h3>
+        <ul>
+          <li><a href="https://wren-106.github.io/" target="_blank" rel="noopener">作业一原站 ↗</a></li>
+          <li><a href="https://wren-106.github.io/blog/" target="_blank" rel="noopener">观察笔记 ↗</a></li>
+          <li><a href="https://github.com/wren-106" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
       </div>
-      <div class="foot__col">
-        <h4>Elsewhere</h4>
-        <a href="https://github.com/wren-106" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://wren-106.github.io/blog/" target="_blank" rel="noopener">观察笔记</a>
-        <a href="https://wren-106.github.io/" target="_blank" rel="noopener">作业一原站</a>
-      </div>
-      <div class="foot__colophon">
-        <span>© <span data-year>2026</span> 周林锋 · Built with HTML / CSS / JS</span>
-        <span>Work <b>03</b> · HUD frame · Blue <b>#1B45E6</b></span>
-      </div>
+    </div>
+    <div class="foot__base">
+      <span>© <span data-year>2026</span> 周林锋</span>
+      <span>HTML / CSS / JS · 无构建工具 · 无外部字体</span>
     </div>
   </div>
 </footer>
 
-<dialog class="lightbox" aria-label="放大查看图片">
-  <button class="lightbox__x" type="button" aria-label="关闭">✕</button>
-  <img class="lightbox__img" alt="">
-  <p class="lightbox__cap"></p>
-</dialog>
-
-<script type="module" src="other/main.js"></script>
+<script src="other/main.js" defer></script>
 </body>
 </html>

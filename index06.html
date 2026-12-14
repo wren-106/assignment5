@@ -1,316 +1,165 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>信息茧房 ｜ 作品 04 · 周林锋</title>
-<meta name="description" content="十页案卷、六章结构：把「算法如何缩小你的世界」做成一份可翻阅的犯罪档案。记录为什么用案卷体、三色系统，以及如何处理反证。">
-<meta name="theme-color" content="#1b45e6">
-<link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="other/styles.css">
-<link rel="stylesheet" href="other/v3.css">
-<meta property="og:title" content="信息茧房 ｜ 作品 04">
-<meta property="og:description" content="算法没有恶意，只是把「留住你」执行得很好。">
-<meta property="og:image" content="images/brand/og-cover.jpg">
+<title>信息茧房｜作品 04 · 周林锋</title>
+<meta name="description" content="一个被说烂的词，只有换一种讲法才有人愿意听。十页案卷、六章结构、四件物证：把算法推荐写成一份可以指认的案卷。">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="other/base.css">
+<link rel="stylesheet" href="other/paper.css">
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 
-<div class="progress" aria-hidden="true"></div>
-
-<header class="nav">
+<nav class="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="index.html" aria-label="回到首页">
-      <span class="brand__mark">WREN<sup>®</sup></span>
-      <span class="brand__no">NO. 106</span>
-    </a>
-    <nav class="nav__links" aria-label="主导航">
-      <a class="nav__link" data-idx="01" href="index02.html" aria-current="page">作品</a>
-      <a class="nav__link" data-idx="02" href="index01.html">关于</a>
-      <a class="nav__link" data-idx="03" href="index07.html">联系</a>
-    </nav>
-    <a class="nav__cta" href="index07.html">写信给我</a>
-    <button class="nav__burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="brand" href="index.html">周林锋 <em>/ wren-106</em></a>
+    <ul class="nav__links">
+      <li><a href="index02.html" aria-current="page">作品</a></li>
+      <li><a href="index01.html">关于</a></li>
+      <li><a href="index07.html">联系</a></li>
+    </ul>
+    <details class="nav__more">
+      <summary>菜单</summary>
+      <div class="nav__panel">
+        <a href="index02.html">作品</a>
+        <a href="index01.html">关于</a>
+        <a href="index07.html">联系</a>
+      </div>
+    </details>
   </div>
-</header>
-
-<div class="drawer" id="drawer">
-  <a href="index02.html">作品<span>WORKS 01—04</span></a>
-  <a href="index01.html">关于<span>ABOUT</span></a>
-  <a href="index07.html">联系<span>CONTACT</span></a>
-</div>
+</nav>
 
 <main>
-
-  <header class="case-hero">
-    <div class="wrap">
-      <div class="case-hero__top">
-        <span class="kicker">Work 04 / 04 · 数智插画 · 视觉叙事</span>
-        <nav class="case-hero__nav" aria-label="作品翻页">
-          <a href="index05.html">← 上一件</a>
-          <a href="index02.html">回到索引 →</a>
-        </nav>
-      </div>
-
-      <div class="case-hero__grid grid">
-        <h1 class="case-hero__title">信息<br><em>茧房</em></h1>
-
-        <p class="case-hero__lead">
-          一个被说烂的词，只有换一种讲法才有人愿意听。
-          我没有写科普，我写了一份案卷——有现场、有物证、有结案陈词。
-        </p>
-      </div>
-
-      <dl class="facts">
-        <div><dt>Role</dt><dd>概念 / 插画 / 前端</dd></div>
-        <div><dt>Time</dt><dd>2026.11</dd></div>
-        <div><dt>Format</dt><dd>10 页 · 6 章</dd></div>
-        <div><dt>Tools</dt><dd>AI 插画 · HTML / CSS</dd></div>
-        <div><dt>Live</dt><dd><a class="link-u" href="https://wren-106.github.io/Assesgment4/" target="_blank" rel="noopener">线上翻阅 ↗</a></dd></div>
-        <div><dt>Repo</dt><dd><a class="link-u" href="https://github.com/wren-106/Assesgment4" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
-      </dl>
-    </div>
+  <header class="case__head wrap">
+    <p class="kicker" style="margin-bottom:14px">Work 04 / 04 · 数智插画 · 视觉叙事</p>
+    <h1 class="case__title">信息茧房<span>案卷式插画叙事 · 10 页 · 6 章</span></h1>
+    <p class="case__lede">一个被说烂的词，只有换一种讲法才有人愿意听。我没有写科普，我写了一份案卷——有现场、有物证、有结案陈词。</p>
+    <dl class="case__facts">
+      <div class="fact"><div class="fact__k">Role</div><div class="fact__v">概念 / 插画 / 前端</div></div>
+      <div class="fact"><div class="fact__k">Time</div><div class="fact__v">2026.11</div></div>
+      <div class="fact"><div class="fact__k">Format</div><div class="fact__v">10 页 · 6 章</div></div>
+      <div class="fact"><div class="fact__k">Tools</div><div class="fact__v">AI 插画 · HTML / CSS</div></div>
+      <div class="fact"><div class="fact__k">Live</div><div class="fact__v"><a href="https://wren-106.github.io/Assesgment4/" target="_blank" rel="noopener">线上翻阅 ↗</a></div></div>
+    </dl>
   </header>
 
-  <section class="case-stage">
-    <div class="wrap">
-      <div class="stage-grid">
-        <div class="stage-note">
-          <b>Fig. 07—09</b>
-          主视觉、竞技场与破口。三张图的红只出现在「正在收窄」的位置——
-          在全站三色系统里，红色不是装饰，是语法。
-        </div>
-        <div class="stage-media">
-          <figure class="frame frame--file" data-zoom style="margin-bottom:clamp(10px,1.6vw,22px)">
-            <div class="frame__media">
-              <img src="images/works/04-cocoon/cover.webp" alt="信息茧房主视觉：红色网络包裹中低头看手机的人影" width="1200" height="675">
-              <span class="stamp">Case File</span>
-            </div>
-            <figcaption class="frame__cap"><b>FIG. 07</b> 主视觉 · 茧</figcaption>
-          </figure>
-          <div class="stack-2">
-            <figure class="frame frame--file" data-zoom>
-              <div class="frame__media">
-                <img src="images/works/04-cocoon/arena.webp" alt="竞技场插画：被围观的个体" width="1200" height="675" loading="lazy">
-                <span class="stamp">Exhibit</span>
-              </div>
-              <figcaption class="frame__cap"><b>FIG. 08</b> 现场 · 竞技场</figcaption>
-            </figure>
-            <figure class="frame frame--file" data-zoom>
-              <div class="frame__media">
-                <img src="images/works/04-cocoon/breach.webp" alt="破口插画：茧被撕开的一瞬" width="1100" height="619" loading="lazy">
-                <span class="stamp">Verdict</span>
-              </div>
-              <figcaption class="frame__cap"><b>FIG. 09</b> 破茧 · 破口</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
+  <section class="wrap case__plates" style="padding-block:clamp(24px,3.2vw,42px)">
+    <div class="plates">
+      <figure class="paper paper--postcard paper--case plate" style="transform:rotate(2deg)">
+        <img src="images/works/04-cocoon/cover.webp" alt="主视觉：人像被红色丝线围成的茧包围" width="1200" height="675" data-zoom>
+        <figcaption class="paper__cap"><b>Fig. 08</b>主视觉 · 茧</figcaption>
+        <span class="tape" aria-hidden="true" style="top:-12px;right:20%"></span>
+      </figure>
+      <figure class="paper paper--postcard paper--case plate--two plate--drop r-5">
+        <img src="images/works/04-cocoon/arena.webp" alt="现场：环形竞技场与内容投送" width="1200" height="675" loading="lazy" data-zoom>
+        <figcaption class="paper__cap"><b>Fig. 09</b>现场 · 竞技场</figcaption>
+      </figure>
+      <figure class="paper paper--postcard paper--case plate--two-r plate--drop r-3">
+        <img src="images/works/04-cocoon/breach.webp" alt="破口：茧壁出现裂缝" width="1100" height="619" loading="lazy" data-zoom>
+        <figcaption class="paper__cap"><b>Fig. 10</b>破茧 · 破口</figcaption>
+      </figure>
     </div>
+
   </section>
 
-  <section class="case-body">
-    <div class="wrap">
-      <div class="case-cols">
+  <section class="wrap case__body">
+    <div class="chapters">
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">01</span><h2>任务：一个被说烂的概念</h2></div>
+        <p>作业要求做一组视觉叙事，选题是信息茧房——一个被讲了一万遍的概念。概念越熟越难讲，因为读者以为自己知道，就会跳过。</p>
+        <p>真正的问题不是「怎么说清楚」，而是<b>怎么让人愿意重新听一遍</b>。</p>
+      </article>
 
-        <aside class="case-side">
-          <nav class="toc" aria-label="本页目录">
-            <span class="toc__l">Contents</span>
-            <a href="#task"><i>01</i>任务：讲一个被讲烂的词</a>
-            <a href="#move"><i>02</i>我的判断</a>
-            <a href="#process"><i>03</i>过程</a>
-            <a href="#result"><i>04</i>结果</a>
-            <a href="#reflect"><i>05</i>如果重做</a>
-          </nav>
-        </aside>
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">02</span><h2>我的判断：不做科普，做案卷</h2></div>
+        <p>我的办法是换一个文体。案卷有它的好处：它天然要求证据、时间、地点、编号。一旦把「算法推荐」写成「作案手法」，把「用户」写成「受害者」，把「推荐结果」写成「物证」——抽象机制就有了可以指认的形状。</p>
+        <p>这也是我理解的视觉叙事：<b>不是给文字配图，而是给论证找一个容器</b>。案卷就是那个容器。</p>
+        <p class="quote">算法没有恶意，只是把「留住你」执行得很好。</p>
+      </article>
 
-        <div class="case-main">
-
-          <section class="cblock" id="task">
-            <div class="cblock__h">
-              <span class="n">01</span>
-              <h2>任务：一个被说烂的概念</h2>
-              <span class="en">The Task</span>
-            </div>
-            <p>
-              作业要求做一组视觉叙事。选题是信息茧房——一个被讲了一万遍的概念。
-            </p>
-            <p>
-              概念越熟越难讲。因为读者以为自己知道，就会跳过。
-              真正的问题不是「怎么说清楚」，而是
-              <strong>怎么让人愿意重新听一遍</strong>。
-            </p>
-          </section>
-
-          <section class="cblock" id="move">
-            <div class="cblock__h">
-              <span class="n">02</span>
-              <h2>我的判断：不做科普，做案卷</h2>
-              <span class="en">The Decision</span>
-            </div>
-            <p>
-              我的办法是换一个文体。案卷有它的好处：它天然要求证据、时间、地点、编号。
-              一旦把「算法推荐」写成「作案手法」，把「用户」写成「受害者」，
-              把「推荐结果」写成「物证」——抽象机制就有了可以指认的形状。
-            </p>
-            <p>
-              这也是我理解的视觉叙事：<strong>不是给文字配图，而是给论证找一个容器</strong>。
-              案卷就是那个容器。
-            </p>
-            <blockquote class="pullquote">
-              算法没有恶意，只是把「留住你」执行得很好。
-              <cite>—— 第四页的结案陈词</cite>
-            </blockquote>
-          </section>
-
-          <section class="cblock" id="process">
-            <div class="cblock__h">
-              <span class="n">03</span>
-              <h2>过程：十页，每一页只做一件事</h2>
-              <span class="en">The Process</span>
-            </div>
-            <ol class="steps">
-              <li>
-                <div>
-                  <b>先定结构，再画图</b>
-                  <span>十页六个章节：现场、溯源、手法、规模与反证、物证、症状与破茧。顺序本身就是论证——先让人认出自己，再解释为什么。</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <b>一页只承担一个任务</b>
-                  <span>一页讲一个数字，一页讲一条时间线，一页放四张物证。翻页就是推进，不靠堆信息制造深度。</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <b>插画服从证据</b>
-                  <span>图不是配图，是物证。所以画面要具体：凌晨 02:47 的截图、六条标签、一条红线、四件同质化的内容。</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <b>用反证防止煽动</b>
-                  <span>加了「每 100 人里 5 个人不在」和「不形成反馈循环时，60 天后主导类仅约三成」的对照。结论越重，越要给反例留位置。</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <b>配色只留三色</b>
-                  <span>黑、纸白、一种猩红。红只出现在「正在收窄」的地方——让它成为语法，而不是氛围。</span>
-                </div>
-              </li>
-            </ol>
-
-            <div class="figures">
-              <div><b>10</b><span>页案卷</span></div>
-              <div><b>6</b><span>章结构</span></div>
-              <div><b>4</b><span>件物证</span></div>
-              <div><b>3</b><span>种颜色</span></div>
-            </div>
-          </section>
-
-          <section class="cblock" id="result">
-            <div class="cblock__h">
-              <span class="n">04</span>
-              <h2>结果：让抽象机制可以被指认</h2>
-              <span class="en">The Outcome</span>
-            </div>
-            <p>
-              十页案卷、六章结构、四件物证、一条 30 天的时间线。
-              核心数据都标了来源：95.4% 的中国网民使用短视频、日均 156 分钟
-              （CNNIC 第 57 次《中国互联网络发展状况统计报告》，2026.02）。
-            </p>
-            <p>
-              我最满意的不是画面，是那句「候选池是被人缩小的」。
-              它把整份案卷的论证压成了一句话，也把矛头从「算法很坏」
-              转向了「这是一个可以被追问的设计选择」。
-            </p>
-            <div class="extbar">
-              <a class="btn btn--blue" href="https://wren-106.github.io/Assesgment4/" target="_blank" rel="noopener">翻完整案卷 <span class="arw" aria-hidden="true">↗</span></a>
-              <a class="btn btn--ghost" href="https://github.com/wren-106/Assesgment4" target="_blank" rel="noopener">查看源码 <span class="arw" aria-hidden="true">↗</span></a>
-            </div>
-          </section>
-
-          <section class="cblock" id="reflect">
-            <div class="cblock__h">
-              <span class="n">05</span>
-              <h2>如果重做</h2>
-              <span class="en">Do It Again</span>
-            </div>
-            <p>
-              我会把「破茧」那一页做得更具体。现在它给的是三条建议：
-              关掉个性化推荐、追问排序依据、行使退出权。这些话正确，但太像口号。
-            </p>
-            <p>
-              如果重来，我想做一个真能操作的小实验：让读者选三个兴趣标签，
-              然后看自己的信息流在三十天后会收窄成什么样。
-              <strong>让人看见自己的茧，比告诉他有茧更有用。</strong>
-            </p>
-            <p class="mono" style="margin-top:20px;line-height:1.9">
-              Note · 插画由 AI 生成，构图、配色与版面由本人控制；数据引用已标注来源。
-            </p>
-          </section>
-
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">03</span><h2>过程：十页，每一页只做一件事</h2></div>
+        <p><b>先定结构，再画图。</b>十页六个章节：现场、溯源、手法、规模与反证、物证、症状与破茧。顺序本身就是论证——先让人认出自己，再解释为什么。</p>
+        <p><b>一页只承担一个任务。</b>一页讲一个数字，一页讲一条时间线，一页放四张物证。翻页就是推进，不靠堆信息制造深度。</p>
+        <p><b>插画服从证据。</b>图不是配图，是物证。所以画面要具体：凌晨 02:47 的截图、六条标签、一条红线、四件同质化的内容。</p>
+        <p><b>用反证防止煽动。</b>加了「每 100 人里 5 个人不在」和「不形成反馈循环时，60 天后主导类仅约三成」的对照。结论越重，越要给反例留位置。配色只留三色：黑、纸白、一种猩红——红只出现在「正在收窄」的地方。</p>
+        <div class="stats">
+          <div class="stat"><b>10</b><span>页案卷</span></div>
+          <div class="stat"><b>6</b><span>章结构</span></div>
+          <div class="stat"><b>4</b><span>件物证</span></div>
+          <div class="stat"><b>3</b><span>种颜色</span></div>
         </div>
-      </div>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">04</span><h2>结果：让抽象机制可以被指认</h2></div>
+        <p>十页案卷、六章结构、四件物证、一条 30 天的时间线。核心数据都标了来源：95.4% 的中国网民使用短视频、日均 156 分钟（CNNIC 第 57 次《中国互联网络发展状况统计报告》，2026.02）。</p>
+        <p>我最满意的不是画面，是那句「候选池是被人缩小的」。它把整份案卷的论证压成了一句话，也把矛头从「算法很坏」转向了「这是一个可以被追问的设计选择」。</p>
+        <p><a class="link" href="https://wren-106.github.io/Assesgment4/" target="_blank" rel="noopener">翻完整案卷 ↗</a></p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter__hd"><span class="chapter__no">05</span><h2>如果重做</h2></div>
+        <p>我会把「破茧」那一页做得更具体。现在它给的是三条建议：关掉个性化推荐、追问排序依据、行使退出权。这些话正确，但太像口号。</p>
+        <p>如果重来，我想做一个真能操作的小实验：让读者选三个兴趣标签，然后看自己的信息流在三十天后会收窄成什么样。<b>让人看见自己的茧，比告诉他有茧更有用。</b></p>
+      </article>
     </div>
+
+    <aside class="case__side">
+      <a class="sticker" href="https://wren-106.github.io/Assesgment4/" target="_blank" rel="noopener" data-fall="1">
+        <svg class="sticker__ico" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="12" rx="1.5"/><path d="M12 16.5V21M8 21h8"/><path d="M7 9h6M7 12h4"/>
+        </svg>
+        <span class="sticker__tx">翻完整案卷 · 10 页</span>
+      </a>
+      <p class="quote" style="margin-top:26px">算法没有恶意，只是把「留住你」执行得很好。</p>
+      <p class="small" style="color:var(--ink-2)">第四页的结案陈词。整份案卷的矛头不在「算法很坏」，而在「这是一个可以被追问的设计选择」。</p>
+      <p class="note">AI note · 插画 AI 生成 / 构图、配色与版面由本人控制<br>数据来源已随页标注</p>
+    </aside>
   </section>
 
-  <a class="case-next" href="index02.html">
-    <div class="wrap case-next__in">
-      <div class="case-next__l">
-        <span class="kicker">Back to · Index</span>
-        <span class="case-next__t">回到作品索引</span>
-        <span class="mono">04 Works · 04 Media</span>
-      </div>
-      <span class="case-next__arw" aria-hidden="true">→</span>
+  <div class="wrap">
+    <div class="next">
+      <a href="index05.html"><span class="next__k">← 上一件 · 03 / 04</span><span class="next__t">使用与满足</span></a>
+      <a href="index02.html" style="text-align:right"><span class="next__k">Index</span><span class="next__t">回到作品索引 →</span></a>
     </div>
-  </a>
-
+  </div>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__grid">
-      <div class="foot__brand">
-        <span class="brand__mark">WREN<sup>®</sup></span>
-        <p>周林锋的个人作品集。网络与新媒体 · 内容创作者。</p>
+    <div class="foot__in">
+      <div>
+        <h3>周林锋 · wren-106</h3>
+        <p>网络与新媒体专业学生，内容创作者。<br>把复杂的事讲清楚，也讲好看。</p>
       </div>
-      <div class="foot__col">
-        <h4>Works</h4>
-        <a href="index03.html">01 红楼梦 · 有声讲解</a>
-        <a href="index04.html">02 观察笔记</a>
-        <a href="index05.html">03 使用与满足</a>
-        <a href="index06.html">04 信息茧房</a>
+      <div>
+        <h3>作品</h3>
+        <ul>
+          <li><a href="index03.html">01 红楼梦 · 有声讲解</a></li>
+          <li><a href="index04.html">02 观察笔记</a></li>
+          <li><a href="index05.html">03 使用与满足</a></li>
+          <li><a href="index06.html">04 信息茧房</a></li>
+        </ul>
       </div>
-      <div class="foot__col">
-        <h4>Index</h4>
-        <a href="index01.html">关于 / 简历</a>
-        <a href="index02.html">作品索引</a>
-        <a href="index07.html">联系</a>
+      <div>
+        <h3>别处</h3>
+        <ul>
+          <li><a href="https://wren-106.github.io/" target="_blank" rel="noopener">作业一原站 ↗</a></li>
+          <li><a href="https://wren-106.github.io/blog/" target="_blank" rel="noopener">观察笔记 ↗</a></li>
+          <li><a href="https://github.com/wren-106" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
       </div>
-      <div class="foot__col">
-        <h4>Elsewhere</h4>
-        <a href="https://github.com/wren-106" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://wren-106.github.io/blog/" target="_blank" rel="noopener">观察笔记</a>
-        <a href="https://wren-106.github.io/" target="_blank" rel="noopener">作业一原站</a>
-      </div>
-      <div class="foot__colophon">
-        <span>© <span data-year>2026</span> 周林锋 · Built with HTML / CSS / JS</span>
-        <span>Work <b>04</b> · File frame · Blue <b>#1B45E6</b></span>
-      </div>
+    </div>
+    <div class="foot__base">
+      <span>© <span data-year>2026</span> 周林锋</span>
+      <span>HTML / CSS / JS · 无构建工具 · 无外部字体</span>
     </div>
   </div>
 </footer>
 
-<dialog class="lightbox" aria-label="放大查看图片">
-  <button class="lightbox__x" type="button" aria-label="关闭">✕</button>
-  <img class="lightbox__img" alt="">
-  <p class="lightbox__cap"></p>
-</dialog>
-
-<script type="module" src="other/main.js"></script>
+<script src="other/main.js" defer></script>
 </body>
 </html>
