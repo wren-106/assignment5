@@ -70,48 +70,70 @@
 .gcard__spec em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-3);margin-top:14px}
 .gallery__hint{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);margin:0}
 
-/* ---------- 四张明信片目录 ---------- */
+/* ---------- 四张不规则明信片：错落尺寸 + 图钉 / 胶带装订 ---------- */
 .postals{padding-block:clamp(48px,6vw,88px) clamp(30px,4vw,52px)}
 .postals .sec-head{border-bottom-color:var(--kraft-line)}
 .postals .sec-head h2{font-weight:600;letter-spacing:-.02em}
-.postals__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(38px,4.4vw,64px) clamp(24px,3.4vw,52px);padding:clamp(26px,3vw,44px) 6px clamp(14px,2vw,24px)}
+
+/* 12 栏画布：四张卡跨度、高度、角度各不相同，上下错位并轻微叠压，像被一张张钉在板上 */
+.postals__grid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:clamp(16px,2.4vw,34px);row-gap:clamp(8px,1.4vw,20px);
+  align-items:start;padding:clamp(34px,4.4vw,64px) 0 clamp(26px,3.4vw,44px);
+}
 .postal{
-  position:relative;display:flex;flex-direction:column;min-height:clamp(228px,20vw,286px);
-  padding:clamp(20px,2.4vw,34px);background:#FFFCF2;border:1px solid var(--kraft-line);
+  position:relative;display:flex;flex-direction:column;min-height:0;
+  padding:clamp(18px,2.2vw,30px);background:#FFFCF2;border:1px solid var(--kraft-line);
   text-decoration:none;color:var(--ink);
-  box-shadow:0 14px 26px -22px rgba(74,58,30,.55);
+  box-shadow:0 18px 30px -24px rgba(74,58,30,.58), 0 2px 0 rgba(74,58,30,.05);
   transform:rotate(var(--r,0deg));
   transition:transform .5s cubic-bezier(.22,.61,.2,1),box-shadow .45s ease,border-color .4s ease;
 }
-.postal--1{--r:-2.2deg}
-.postal--2{--r:1.8deg}
-.postal--3{--r:-1.4deg}
-.postal--4{--r:2.4deg}
-/* 图钉：红色小圆点；胶带：暖米黄半透明斜条；四张卡交替使用 */
-.postal__pin{position:absolute;top:-7px;left:50%;width:13px;height:13px;margin-left:-6px;
-  border-radius:50%;background:var(--red);box-shadow:0 2px 3px rgba(74,58,30,.35),0 0 0 4px rgba(255,252,242,.9)}
-.postal__tape{position:absolute;top:-14px;left:50%;width:104px;height:26px;margin-left:-52px;
-  background:var(--tape-warm);border-left:1px dashed rgba(255,255,255,.5);border-right:1px dashed rgba(255,255,255,.5);
-  transform:rotate(-4deg);box-shadow:0 1px 2px rgba(74,58,30,.12)}
-.postal--3 .postal__tape{transform:rotate(5deg)}
-.postal__sticker{position:absolute;right:-18px;top:-38px;width:clamp(88px,8.6vw,124px);height:auto;
-  pointer-events:none;filter:drop-shadow(0 5px 6px rgba(74,58,30,.16));
-  transition:transform .5s cubic-bezier(.22,.61,.2,1)}
+.postal--1{grid-column:1 / span 5;grid-row:1;--r:-3.4deg;margin-top:0;z-index:2}
+.postal--2{grid-column:8 / span 4;grid-row:1;--r:2.8deg;margin-top:clamp(34px,4.6vw,64px);z-index:3}
+.postal--3{grid-column:7 / span 5;grid-row:2;--r:-1.6deg;margin-top:clamp(-34px,-2.4vw,-16px);z-index:4}
+.postal--4{grid-column:2 / span 4;grid-row:2;--r:3.2deg;margin-top:clamp(-22px,-1.6vw,-10px);z-index:1}
+
+/* 图钉：红色玻璃头 + 圆环垫片；胶带：暖米黄斜贴；四张交替装订 */
+.postal__pin{position:absolute;z-index:4;top:-8px;left:var(--pinx,20%);width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #F28E82 0%, #C8423F 42%, var(--red-deep) 100%);
+  box-shadow:0 3px 4px rgba(74,58,30,.38), 0 0 0 3px rgba(255,252,242,.86), inset 0 -2px 2px rgba(0,0,0,.22)}
+.postal__pin::after{content:"";position:absolute;left:4px;top:3px;width:4px;height:3px;border-radius:50%;
+  background:rgba(255,255,255,.55);transform:rotate(-24deg)}
+.postal--1 .postal__pin{--pinx:22%}
+.postal--3 .postal__pin{--pinx:66%}
+.postal__tape{position:absolute;z-index:4;width:clamp(80px,7vw,104px);height:24px;
+  background:var(--tape-warm);border-left:1px dashed rgba(255,255,255,.55);border-right:1px dashed rgba(255,255,255,.55);
+  box-shadow:0 1px 2px rgba(74,58,30,.14);transform:rotate(var(--trot,-4deg))}
+.postal--2 .postal__tape{right:-8px;left:auto;top:-12px;--trot:38deg}
+.postal--4 .postal__tape{left:-8px;top:-12px;--trot:-38deg}
+
+/* 贴纸：四角各一枚、角度各不相同，像随手贴上 */
+.postal__sticker{position:absolute;z-index:5;width:clamp(78px,7.6vw,112px);height:auto;
+  pointer-events:none;filter:drop-shadow(0 5px 6px rgba(74,58,30,.18));
+  transform:rotate(var(--srot,0deg));transition:transform .5s cubic-bezier(.22,.61,.2,1)}
+.postal--1 .postal__sticker{right:-12px;top:-36px;--srot:7deg}
+.postal--2 .postal__sticker{left:-12px;top:-28px;--srot:-8deg}
+.postal--3 .postal__sticker{left:-12px;bottom:-24px;top:auto;--srot:-9deg}
+.postal--4 .postal__sticker{right:-12px;top:-30px;--srot:10deg}
+
 .postal__no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .postal__no em{font-style:normal;color:var(--ink-3);margin-left:8px}
-.postal__t{display:block;font-family:var(--display);font-size:clamp(21px,2.3vw,30px);font-weight:600;
-  line-height:1.35;letter-spacing:-.02em;margin:clamp(14px,1.8vw,24px) 0 10px;padding-right:clamp(40px,5vw,88px)}
+.postal--2 .postal__no{padding-left:clamp(52px,5.2vw,78px)}
+.postal__t{display:block;font-family:var(--display);font-size:clamp(20px,2.1vw,28px);font-weight:600;
+  line-height:1.35;letter-spacing:-.02em;margin:clamp(12px,1.6vw,20px) 0 10px}
+.postal--1 .postal__t,.postal--4 .postal__t{padding-right:clamp(42px,4.2vw,70px)}
 .postal__d{display:block;font-size:13.5px;line-height:1.85;color:var(--ink-2);max-width:60ch}
 .postal__f{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto;
-  padding-top:clamp(16px,2vw,26px);border-top:1px dashed var(--kraft-line);
+  padding-top:clamp(14px,1.8vw,22px);border-top:1px dashed var(--kraft-line);
   font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3)}
+.postal--3 .postal__f{padding-left:clamp(58px,5.4vw,86px)}
 .postal__f i{font-style:normal;font-size:15px;color:var(--red);transition:transform .3s ease}
-.postal:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.postal:focus-visible{outline:2px solid var(--red);outline-offset:5px}
 @media (hover:hover){
-  .postal:hover{transform:rotate(0deg) translateY(-6px);border-color:var(--red);
-    box-shadow:0 24px 40px -26px rgba(74,58,30,.6)}
-  .postal:hover .postal__sticker{transform:translateY(-9px) rotate(6deg)}
+  .postal:hover{transform:rotate(0deg) translateY(-9px);border-color:var(--red);z-index:6;
+    box-shadow:0 28px 44px -26px rgba(74,58,30,.62)}
+  .postal:hover .postal__sticker{transform:translateY(-8px) rotate(calc(var(--srot,0deg) + 5deg))}
   .postal:hover .postal__f i{transform:translateX(4px)}
 }
 .postals__note{font-size:13px;line-height:1.8;color:var(--ink-3);margin:clamp(18px,2.4vw,30px) 0 0;
@@ -122,6 +144,16 @@
   .gallery__arc{flex-wrap:wrap;justify-content:center}
   .gcard{flex:1 1 40%;max-width:46%}
   .gcard--1,.gcard--2,.gcard--3,.gcard--4{--drop:0px}
+  /* 明信片收为两列：保留小幅倾角与上下错位，但不再互相叠压 */
+  .postals__grid{grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(18px,3vw,36px);row-gap:clamp(30px,4.6vw,46px);padding-top:clamp(26px,4vw,44px)}
+  .postal--1{grid-column:1;grid-row:1;--r:-2.2deg;margin-top:0}
+  .postal--2{grid-column:2;grid-row:1;--r:1.8deg;margin-top:clamp(22px,4vw,44px)}
+  .postal--4{grid-column:1;grid-row:2;--r:2.4deg;margin-top:0}
+  .postal--3{grid-column:2;grid-row:2;--r:-1.6deg;margin-top:clamp(2px,1.6vw,18px)}
+  .postal--2 .postal__tape{right:0}
+  .postal--4 .postal__tape{left:0}
+  .postal__sticker{width:clamp(74px,8.6vw,96px)}
 }
 @media (max-width:900px){
   .gcard--1,.gcard--2,.gcard--3,.gcard--4{--rot:0deg}
@@ -136,16 +168,30 @@
   .gcard__cap span{font-size:11px}
   .gcard__spec{min-height:180px;padding:12px}
   .gcard__spec p{-webkit-line-clamp:3}
-  .postals__grid{grid-template-columns:1fr;gap:clamp(44px,7vw,60px);padding-inline:12px}
-  .postal--1,.postal--2,.postal--3,.postal--4{--r:-1deg}
-  .postal__sticker{right:0;top:-30px;width:82px}
-  .postal__t{padding-right:70px}
+  .postals__grid{grid-template-columns:1fr;row-gap:clamp(40px,7vw,54px);padding:clamp(22px,6vw,34px) 0 clamp(14px,4vw,22px)}
+  .postal--1,.postal--2,.postal--3,.postal--4{grid-column:1;grid-row:auto;margin-top:0;z-index:auto}
+  .postal--1{--r:-1.2deg}
+  .postal--2{--r:1deg}
+  .postal--3{--r:-.8deg}
+  .postal--4{--r:1.2deg}
+  .postal__sticker{width:70px}
+  .postal--1 .postal__sticker{right:-4px;top:-26px}
+  .postal--2 .postal__sticker{left:-4px;top:-22px}
+  .postal--3 .postal__sticker{left:-4px;bottom:-18px}
+  .postal--4 .postal__sticker{right:-4px;top:-24px}
+  .postal--2 .postal__tape{right:-4px}
+  .postal--4 .postal__tape{left:-4px}
+  .postal__tape{width:74px;height:20px}
+  .postal--2 .postal__no{padding-left:56px}
+  .postal--3 .postal__f{padding-left:62px}
+  .postal__t{padding-right:0}
+  .postal--1 .postal__t,.postal--4 .postal__t{padding-right:52px}
 }
 @media (max-width:420px){
   .gallery__arc{display:grid;grid-template-columns:1fr;gap:22px;justify-items:center}
   .gcard{flex:none;width:min(100%,310px);max-width:none}
   .gcard__spec{min-height:210px}
-  .postal{min-height:240px}
+  .postal{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){
   .gcard,.postal,.postal__sticker,.postal__f i{transition:none}
