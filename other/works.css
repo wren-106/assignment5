@@ -1,0 +1,157 @@
+/* works.css · V6 作品集页：淡黄纸底 / 素白画廊 / 四张明信片目录
+   只由 index02.html 引入。字体栈与配色 token 来自 base.css 的 :root。 */
+
+.works{background:var(--butter);font-family:var(--han)}
+.works .nav{background:rgba(247,239,219,.94);border-bottom-color:var(--kraft-line)}
+.works .foot{border-top-color:var(--kraft-line)}
+
+/* ---------- 页首：编号 + 宋体大标题 ---------- */
+.works__hero{padding-top:clamp(28px,3.6vw,50px);padding-bottom:clamp(22px,2.8vw,36px)}
+.works__meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px solid var(--kraft-line);font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.works__meta b{font-weight:400;color:var(--red)}
+.works__title{font-size:clamp(36px,5.6vw,76px);font-weight:600;line-height:1.2;letter-spacing:-.04em;
+  margin:clamp(18px,2.4vw,32px) 0 0}
+.works__title em{font-style:normal;color:var(--red)}
+.works__lead{margin:clamp(18px,2.4vw,30px) 0 0;font-size:16px;line-height:1.95;color:var(--ink-2);max-width:56ch}
+.works__rule{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(20px,2.6vw,34px);
+  padding:10px 0;border-top:1px solid var(--kraft-line);font-family:var(--mono);font-size:10px;
+  letter-spacing:.12em;color:var(--ink-3)}
+
+/* ---------- 素白画廊 ---------- */
+.gallery{background:var(--gallery);border-top:1px solid var(--kraft-line);border-bottom:1px solid var(--kraft-line);
+  padding-block:clamp(38px,4.6vw,64px)}
+.gallery .sec-head{border-bottom-color:var(--kraft-line)}
+.gallery .sec-head h2{font-weight:600;letter-spacing:-.02em}
+.gallery__arc{display:flex;align-items:flex-end;gap:clamp(14px,2.2vw,32px);
+  padding:clamp(16px,2vw,28px) 0 clamp(26px,3vw,44px)}
+.gcard{
+  position:relative;display:flex;flex-direction:column;flex:1 1 0;min-width:0;
+  padding:10px 10px 0;background:#FFFDF8;border:1px solid var(--kraft-line);
+  text-decoration:none;color:var(--ink);
+  box-shadow:0 16px 26px -22px rgba(74,58,30,.5);
+  transform:translateY(var(--drop,0px)) rotate(var(--rot,0deg));
+  transition:transform .55s cubic-bezier(.22,.61,.2,1),box-shadow .5s ease,border-color .4s ease;
+}
+.gcard--1{flex-grow:.92;--rot:-3.5deg;--drop:34px}
+.gcard--2{flex-grow:1.02;--rot:2.4deg;--drop:-18px}
+.gcard--3{flex-grow:1.24;--rot:-2deg;--drop:18px}
+.gcard--4{flex-grow:1.24;--rot:3deg;--drop:-8px}
+.gcard__no{display:flex;justify-content:space-between;gap:8px;padding:0 2px 9px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3)}
+.gcard__no b{font-weight:400;color:var(--red)}
+/* 展示区高度接近，图片仍按原生比例居中、不裁切 */
+.gcard__media{display:flex;align-items:center;justify-content:center;
+  min-height:clamp(210px,23vw,330px);background:var(--gallery);overflow:hidden}
+.gcard__media img{display:block;width:100%;height:auto;flex:0 0 auto}
+.gcard__cap{display:block;min-height:96px;padding:12px 3px 4px}
+.gcard__cap b{display:block;font-family:var(--display);font-size:clamp(14px,1.35vw,18px);font-weight:600;
+  line-height:1.4;letter-spacing:-.01em}
+.gcard__cap span{display:block;margin-top:5px;font-size:12px;line-height:1.7;color:var(--ink-3)}
+.gcard__go{display:block;margin-top:auto;padding:10px 3px 12px;border-top:1px dashed var(--kraft-line);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);transition:color .3s ease}
+.gcard:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media (hover:hover){
+  .gcard:hover{
+    transform:translateY(-14px) rotate(0deg) scale(1.035);z-index:5;
+    border-color:var(--red);box-shadow:0 28px 46px -26px rgba(74,58,30,.62);
+  }
+  .gcard:hover .gcard__go{color:var(--red)}
+}
+/* 02 观察笔记：不配假图，用原站文字样本 */
+.gcard__spec{display:flex;flex-direction:column;justify-content:space-between;
+  min-height:clamp(210px,20vw,290px);padding:clamp(14px,1.5vw,20px);background:#FFFCF3}
+.gcard__spec i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--red)}
+.gcard__spec b{display:block;font-family:var(--display);font-size:clamp(15px,1.5vw,20px);font-weight:600;
+  line-height:1.5;letter-spacing:0;margin:14px 0 10px}
+.gcard__spec p{font-size:11.5px;line-height:1.9;color:var(--ink-2);margin:0;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.gcard__spec em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-3);margin-top:14px}
+.gallery__hint{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);margin:0}
+
+/* ---------- 四张明信片目录 ---------- */
+.postals{padding-block:clamp(48px,6vw,88px) clamp(30px,4vw,52px)}
+.postals .sec-head{border-bottom-color:var(--kraft-line)}
+.postals .sec-head h2{font-weight:600;letter-spacing:-.02em}
+.postals__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(38px,4.4vw,64px) clamp(24px,3.4vw,52px);padding:clamp(26px,3vw,44px) 6px clamp(14px,2vw,24px)}
+.postal{
+  position:relative;display:flex;flex-direction:column;min-height:clamp(228px,20vw,286px);
+  padding:clamp(20px,2.4vw,34px);background:#FFFCF2;border:1px solid var(--kraft-line);
+  text-decoration:none;color:var(--ink);
+  box-shadow:0 14px 26px -22px rgba(74,58,30,.55);
+  transform:rotate(var(--r,0deg));
+  transition:transform .5s cubic-bezier(.22,.61,.2,1),box-shadow .45s ease,border-color .4s ease;
+}
+.postal--1{--r:-2.2deg}
+.postal--2{--r:1.8deg}
+.postal--3{--r:-1.4deg}
+.postal--4{--r:2.4deg}
+/* 图钉：红色小圆点；胶带：暖米黄半透明斜条；四张卡交替使用 */
+.postal__pin{position:absolute;top:-7px;left:50%;width:13px;height:13px;margin-left:-6px;
+  border-radius:50%;background:var(--red);box-shadow:0 2px 3px rgba(74,58,30,.35),0 0 0 4px rgba(255,252,242,.9)}
+.postal__tape{position:absolute;top:-14px;left:50%;width:104px;height:26px;margin-left:-52px;
+  background:var(--tape-warm);border-left:1px dashed rgba(255,255,255,.5);border-right:1px dashed rgba(255,255,255,.5);
+  transform:rotate(-4deg);box-shadow:0 1px 2px rgba(74,58,30,.12)}
+.postal--3 .postal__tape{transform:rotate(5deg)}
+.postal__sticker{position:absolute;right:-18px;top:-38px;width:clamp(88px,8.6vw,124px);height:auto;
+  pointer-events:none;filter:drop-shadow(0 5px 6px rgba(74,58,30,.16));
+  transition:transform .5s cubic-bezier(.22,.61,.2,1)}
+.postal__no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.postal__no em{font-style:normal;color:var(--ink-3);margin-left:8px}
+.postal__t{display:block;font-family:var(--display);font-size:clamp(21px,2.3vw,30px);font-weight:600;
+  line-height:1.35;letter-spacing:-.02em;margin:clamp(14px,1.8vw,24px) 0 10px;padding-right:clamp(40px,5vw,88px)}
+.postal__d{display:block;font-size:13.5px;line-height:1.85;color:var(--ink-2);max-width:60ch}
+.postal__f{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto;
+  padding-top:clamp(16px,2vw,26px);border-top:1px dashed var(--kraft-line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3)}
+.postal__f i{font-style:normal;font-size:15px;color:var(--red);transition:transform .3s ease}
+.postal:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media (hover:hover){
+  .postal:hover{transform:rotate(0deg) translateY(-6px);border-color:var(--red);
+    box-shadow:0 24px 40px -26px rgba(74,58,30,.6)}
+  .postal:hover .postal__sticker{transform:translateY(-9px) rotate(6deg)}
+  .postal:hover .postal__f i{transform:translateX(4px)}
+}
+.postals__note{font-size:13px;line-height:1.8;color:var(--ink-3);margin:clamp(18px,2.4vw,30px) 0 0;
+  padding-top:16px;border-top:1px solid var(--kraft-line)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1000px){
+  .gallery__arc{flex-wrap:wrap;justify-content:center}
+  .gcard{flex:1 1 40%;max-width:46%}
+  .gcard--1,.gcard--2,.gcard--3,.gcard--4{--drop:0px}
+}
+@media (max-width:900px){
+  .gcard--1,.gcard--2,.gcard--3,.gcard--4{--rot:0deg}
+  .gcard__spec{min-height:200px}
+}
+@media (max-width:720px){
+  .works__title{font-size:clamp(32px,7.4vw,52px);letter-spacing:-.03em}
+  .works__lead{font-size:14.5px}
+  .gallery__arc{gap:16px}
+  .gcard{flex:1 1 44%;max-width:48%;padding:8px 8px 0}
+  .gcard__cap{min-height:84px;padding:10px 2px 4px}
+  .gcard__cap span{font-size:11px}
+  .gcard__spec{min-height:180px;padding:12px}
+  .gcard__spec p{-webkit-line-clamp:3}
+  .postals__grid{grid-template-columns:1fr;gap:clamp(44px,7vw,60px);padding-inline:12px}
+  .postal--1,.postal--2,.postal--3,.postal--4{--r:-1deg}
+  .postal__sticker{right:0;top:-30px;width:82px}
+  .postal__t{padding-right:70px}
+}
+@media (max-width:420px){
+  .gallery__arc{display:grid;grid-template-columns:1fr;gap:22px;justify-items:center}
+  .gcard{flex:none;width:min(100%,310px);max-width:none}
+  .gcard__spec{min-height:210px}
+  .postal{min-height:240px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gcard,.postal,.postal__sticker,.postal__f i{transition:none}
+  .postal__sticker{filter:none}
+}
+@media print{
+  .gcard,.postal{transform:none;box-shadow:none;break-inside:avoid}
+  .postal__sticker,.postal__pin,.postal__tape{display:none}
+}

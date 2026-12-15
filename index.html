@@ -9,9 +9,34 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="other/base.css">
 <link rel="stylesheet" href="other/paper.css">
-<script>document.documentElement.className+=" js";</script>
+<link rel="stylesheet" href="other/home.css">
+<script>
+  document.documentElement.className += " js";
+  try {
+    if (!sessionStorage.getItem('home-intro:done') &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.className += " intro-pending";
+    }
+  } catch (e) {}
+</script>
 </head>
-<body>
+<body class="home">
+
+<!-- 一次性开场动效：无 JS / 减少动效 / 已看过 均不显示 -->
+<div class="intro" id="intro" aria-label="开场动效">
+  <video class="intro__v" id="intro-v" muted playsinline preload="auto" poster="images/intro/opening-poster.webp">
+    <source src="images/intro/opening.mp4" type="video/mp4">
+  </video>
+  <div class="intro__top">
+    <span>No. 00 / 开场动效</span>
+    <span>05″ · 周林锋</span>
+  </div>
+  <div class="intro__bottom">
+    <button class="intro__sound" id="intro-sound" type="button" aria-pressed="false">♪ 开启声音</button>
+    <button class="intro__skip" id="intro-skip" type="button">跳过开场 →</button>
+  </div>
+  <span class="intro__progress" aria-hidden="true"><i id="intro-bar"></i></span>
+</div>
 
 <nav class="nav">
   <div class="wrap nav__in">
@@ -34,50 +59,95 @@
   </div>
 </nav>
 
-<main>
-  <!-- 首屏：数字人 + 三张入口卡 -->
-  <section class="wrap stage" aria-labelledby="stage-title">
-    <div class="stage__head">
-      <p class="stage__kicker">Portfolio / 2026</p>
-      <h1 class="stage__title" id="stage-title">我把复杂的事，<br>讲清楚，也<em>讲好看</em>。</h1>
-      <p class="stage__lead">周林锋，网络与新媒体专业学生，内容创作者。选一张卡片，或者直接往下翻书架。</p>
+<main id="main">
+  <!-- 首屏：超大宋体标题 + 编号 + 档案卡 -->
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero__meta">
+      <p class="hero__no">No. 01 <span>/ Portfolio 2026</span></p>
+      <p class="hero__stamp">更新至 2026.12 · 持续装订中</p>
+    </div>
+    <h1 class="hero__title" id="hero-title" tabindex="-1">我把复杂的事，<br>讲清楚，也<em>讲好看</em>。</h1>
+    <div class="hero__foot">
+      <p class="hero__lead">周林锋，网络与新媒体专业学生、内容创作者。<br>这里放着四次课程作业，和做它们时没想明白的地方。</p>
+      <aside class="hero__card" aria-label="档案卡">
+        <span class="hero__card-k">File / 001</span>
+        <span class="hero__card-n">周林锋</span>
+        <dl>
+          <div><dt>专业</dt><dd>网络与新媒体</dd></div>
+          <div><dt>方向</dt><dd>数字叙事 · 视觉表达</dd></div>
+          <div><dt>作品</dt><dd>04 件 / 04 种媒介</dd></div>
+        </dl>
+        <span class="hero__card-f">wren-106 · 2026</span>
+      </aside>
+    </div>
+    <div class="hero__rule"><span>01 — 03 / 三个状态</span><span>向下看 ↓</span></div>
+  </section>
+
+  <!-- 3D 轮播：中间最大最清晰，两侧缩小变暗轻微旋转 -->
+  <section class="wrap carousel-sec reveal" aria-labelledby="carousel-title">
+    <div class="sec-head">
+      <div>
+        <p class="mono">States / 三个状态</p>
+        <h2 id="carousel-title">同一个人，三种正在做的事</h2>
+      </div>
+      <span class="mono">03 items</span>
     </div>
 
-    <div class="stage__figure" data-pose="front">
-      <div class="stage__stack">
-        <img class="stage__img" src="images/persona/persona-front.webp" alt="周林锋的数字人形象，红皮衣，伸手示意" width="1096" height="1500" data-pose-img="front">
-        <img class="stage__img" src="images/persona/persona-left.webp" alt="" aria-hidden="true" width="988" height="1500" data-pose-img="left">
-        <img class="stage__img" src="images/persona/persona-full.webp" alt="" aria-hidden="true" width="539" height="1500" data-pose-img="full">
+    <div class="carousel" id="carousel" tabindex="0" role="region"
+         aria-roledescription="轮播" aria-label="人物三个状态，可用左右方向键或拖拽切换">
+      <div class="carousel__stage" id="carousel-stage">
+        <a class="state is-active" href="index01.html" data-index="0" aria-label="状态 01 打招呼，进入个人简介">
+          <span class="state__hd"><span>01 / 03</span><span>HELLO</span></span>
+          <span class="state__media"><img src="images/persona/state-intro.webp" alt="数字人抬起手打招呼" width="709" height="1200" data-state-img></span>
+          <span class="state__cap"><b>打招呼</b><span>先把自己介绍清楚</span><i aria-hidden="true">→</i></span>
+        </a>
+        <a class="state" href="index08.html" data-index="1" aria-label="状态 02 思考探索，进入学习与成长">
+          <span class="state__hd"><span>02 / 03</span><span>EXPLORE</span></span>
+          <span class="state__media"><img src="images/persona/state-explore.webp" alt="数字人手抵下巴思考" width="368" height="1200" data-state-img loading="lazy"></span>
+          <span class="state__cap"><b>思考探索</b><span>把没想明白的记下来</span><i aria-hidden="true">→</i></span>
+        </a>
+        <a class="state" href="index02.html" data-index="2" aria-label="状态 03 专注创作，进入作品集">
+          <span class="state__hd"><span>03 / 03</span><span>CREATE</span></span>
+          <span class="state__media"><img src="images/persona/state-create.webp" alt="数字人拿着画板与笔创作" width="559" height="1200" data-state-img loading="lazy"></span>
+          <span class="state__cap"><b>专注创作</b><span>把想法做成能点开的</span><i aria-hidden="true">→</i></span>
+        </a>
       </div>
     </div>
 
-    <nav class="stage__cards" aria-label="三个板块入口">
-      <a class="scard" href="index01.html" data-panel="bio" data-pose="left">
-        <span class="scard__no">01</span>
-        <span class="scard__t">个人简介</span>
-        <span class="scard__d">我是谁，关注什么，习惯怎么做事。</span>
-        <span class="scard__go">翻开 →</span>
-      </a>
-      <a class="scard" href="index02.html" data-panel="works" data-pose="full">
-        <span class="scard__no">02</span>
-        <span class="scard__t">作品集</span>
-        <span class="scard__d">四件作品，四种媒介，同一个问题。</span>
-        <span class="scard__go">翻开 →</span>
-      </a>
-      <a class="scard" href="index08.html" data-panel="growth" data-pose="right">
-        <span class="scard__no">03</span>
-        <span class="scard__t">学习与成长</span>
-        <span class="scard__d">四次练习，各自暴露了什么问题。</span>
-        <span class="scard__go">翻开 →</span>
-      </a>
-    </nav>
+    <div class="carousel__ctl">
+      <button class="carousel__arrow" type="button" data-prev aria-label="上一个状态">←</button>
+      <ol class="carousel__dots" aria-label="选择状态">
+        <li><button type="button" data-go="0" aria-current="true"><span>01</span> 打招呼</button></li>
+        <li><button type="button" data-go="1" aria-current="false"><span>02</span> 思考探索</button></li>
+        <li><button type="button" data-go="2" aria-current="false"><span>03</span> 专注创作</button></li>
+      </ol>
+      <button class="carousel__arrow" type="button" data-next aria-label="下一个状态">→</button>
+    </div>
+    <p class="carousel__hint">← 拖拽 / 方向键 / 点击两侧切换 →</p>
+
+    <div class="state-note" id="state-note" aria-live="polite">
+      <p class="state-note__no" data-note-no>01 / 03</p>
+      <div>
+        <h3 data-note-title>打招呼</h3>
+        <p data-note-desc>一个网络与新媒体专业的学生，把「别人的东西有没有被读懂」当成自己的问题。</p>
+      </div>
+      <a class="btn" href="index01.html" data-note-link>进入个人简介 <span class="arw">→</span></a>
+    </div>
   </section>
+
+  <!-- 进入作品集的提示栏：票根缺口 + 编号 + 红底白字按钮 -->
+  <a class="enter reveal" href="index02.html">
+    <span class="enter__no">02 / 04<br><em>Index</em></span>
+    <span class="enter__t">四件作品，四种媒介，<br>回答<em>同一个问题</em>。</span>
+    <span class="enter__go">进入作品集 <b aria-hidden="true">→</b></span>
+    <span class="enter__side" aria-hidden="true">Works · 01—04</span>
+  </a>
 
   <!-- 书架：保留，作为作品的第二层入口 -->
   <section class="section--tight wrap" id="shelf">
     <div class="sec-head">
       <div>
-        <p class="mono">Works · 01—04</p>
+        <p class="mono">Archive / 作品档案 · 01—04</p>
         <h2>四本册子，四种做法</h2>
       </div>
       <a class="link" href="index02.html">全部作品 · 索引</a>
@@ -107,66 +177,6 @@
     <p class="shelf__hint">← 拖动或按方向键翻书架 · 每本比例不同，按原作尺寸摆放 →</p>
   </section>
 </main>
-
-<!-- 书本弹窗：三块内容共用一个 dialog -->
-<dialog class="book" id="book" aria-labelledby="book-title">
-  <div class="book__spread">
-    <button class="book__close" type="button" aria-label="关闭">×</button>
-
-    <div class="book__page book__page--l">
-      <p class="book__no" data-book-no>01 / 03</p>
-      <h2 class="book__title" id="book-title" data-book-title>个人简介</h2>
-      <p class="book__lede" data-book-lede>一个网络与新媒体专业的学生，把「别人的东西有没有被读懂」当成自己的问题。</p>
-      <p class="book__meta" data-book-meta>P.01 · 关于</p>
-    </div>
-
-    <div class="book__page book__page--r">
-      <div class="book__panel" data-panel="bio">
-        <dl class="facts">
-          <div class="fact"><dt>姓名</dt><dd>周林锋</dd></div>
-          <div class="fact"><dt>笔名</dt><dd>润一（仅用于观察笔记署名）</dd></div>
-          <div class="fact"><dt>专业</dt><dd>网络与新媒体</dd></div>
-          <div class="fact"><dt>身份</dt><dd>学生 · 内容创作者</dd></div>
-          <div class="fact"><dt>关注</dt><dd>数字叙事 / 视觉表达 / AI 协作</dd></div>
-        </dl>
-        <p class="book__more"><a class="link" href="index01.html">进入完整关于页 →</a></p>
-      </div>
-
-      <div class="book__panel" data-panel="works">
-        <div class="wlist">
-          <span class="wlist__bm" aria-hidden="true"></span>
-          <a class="wrow is-on" href="index03.html">
-            <span class="wrow__no">01</span><span class="wrow__t">红楼梦 · 有声讲解</span>
-            <span class="wrow__d">52″ 竖屏 / 七镜 / AI 工作流</span>
-          </a>
-          <a class="wrow" href="index04.html">
-            <span class="wrow__no">02</span><span class="wrow__t">观察笔记</span>
-            <span class="wrow__d">4 栏目 / 10 条 / 零配图</span>
-          </a>
-          <a class="wrow" href="index05.html">
-            <span class="wrow__no">03</span><span class="wrow__t">使用与满足 · 星际站</span>
-            <span class="wrow__d">6 章 / 5 道情景题</span>
-          </a>
-          <a class="wrow" href="index06.html">
-            <span class="wrow__no">04</span><span class="wrow__t">信息茧房</span>
-            <span class="wrow__d">10 页案卷 / 6 章 / 案卷折角</span>
-          </a>
-        </div>
-        <p class="book__more"><a class="link" href="index02.html">全部作品 · 索引 →</a></p>
-      </div>
-
-      <div class="book__panel" data-panel="growth">
-        <ul class="timeline">
-          <li><span class="t">2026.09</span><span class="d">红楼梦 · 有声讲解</span><span class="n">练：把七个镜头拆成一条可复用的流水线</span></li>
-          <li><span class="t">2026.11</span><span class="d">观察笔记</span><span class="n">练：不靠配图也要让人读下去</span></li>
-          <li><span class="t">2026.11</span><span class="d">信息茧房</span><span class="n">练：用一个隐喻贯穿十页，而不是十张海报</span></li>
-          <li><span class="t">2026.12</span><span class="d">使用与满足 · 星际站</span><span class="n">练：让读者动手，而不是点头</span></li>
-        </ul>
-        <p class="book__more"><a class="link" href="index08.html">进入学习与成长 →</a></p>
-      </div>
-    </div>
-  </div>
-</dialog>
 
 <footer class="foot">
   <div class="wrap">
@@ -201,5 +211,6 @@
 </footer>
 
 <script src="other/main.js" defer></script>
+<script src="other/home.js" defer></script>
 </body>
 </html>

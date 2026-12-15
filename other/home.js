@@ -1,0 +1,141 @@
+/* home.js · V6 首页：一次性开场动效 + 轻量 3D 轮播
+   渐进增强：无 JS 时三个状态是普通链接，开场不出现。 */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 一次性开场 ---------- */
+  var intro = document.getElementById('intro');
+  if (intro && document.documentElement.classList.contains('intro-pending')) {
+    var v = document.getElementById('intro-v');
+    var skip = document.getElementById('intro-skip');
+    var sound = document.getElementById('intro-sound');
+    var bar = document.getElementById('intro-bar');
+    var finished = false;
+    var KEY = 'home-intro:done';
+
+    function done() {
+      if (finished) return;
+      finished = true;
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      try { v.pause(); } catch (e) {}
+      intro.classList.add('is-out');
+      setTimeout(function () {
+        document.documentElement.classList.remove('intro-pending');
+        document.body.classList.remove('intro-on');
+        var h = document.getElementById('hero-title');
+        if (h && h.focus) h.focus({ preventScroll: true });
+      }, reduce ? 0 : 460);
+    }
+
+    if (!v || !v.canPlayType || !v.canPlayType('video/mp4')) {
+      done();
+    } else {
+      document.body.classList.add('intro-on');
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(done);          /* 自动播放被拦：直接进正文 */
+      v.addEventListener('ended', done);
+      v.addEventListener('timeupdate', function () {
+        if (v.duration && bar) bar.style.width = (v.currentTime / v.duration * 100) + '%';
+      });
+      v.addEventListener('error', done);
+      setTimeout(done, 9000);                    /* 兜底：绝不把人困在开场里 */
+      if (skip) skip.addEventListener('click', done);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !finished) done(); });
+      if (sound) sound.addEventListener('click', function () {
+        v.muted = !v.muted;
+        sound.setAttribute('aria-pressed', String(!v.muted));
+        sound.textContent = v.muted ? '♪ 开启声音' : '♪ 关闭声音';
+      });
+    }
+  }
+
+  /* ---------- 3D 轮播 ---------- */
+  var stage = document.getElementById('carousel-stage');
+  var region = document.getElementById('carousel');
+  var states = stage ? Array.prototype.slice.call(stage.querySelectorAll('.state')) : [];
+  if (stage && states.length === 3) {
+    var dots = Array.prototype.slice.call(document.querySelectorAll('[data-go]'));
+    var noteNo = document.querySelector('[data-note-no]');
+    var noteTitle = document.querySelector('[data-note-title]');
+    var noteDesc = document.querySelector('[data-note-desc]');
+    var noteLink = document.querySelector('[data-note-link]');
+    var active = 0;
+
+    var NOTE = [
+      { no: '01 / 03', title: '打招呼', desc: '一个网络与新媒体专业的学生，把「别人的东西有没有被读懂」当成自己的问题。', href: 'index01.html', label: '进入个人简介' },
+      { no: '02 / 03', title: '思考探索', desc: '四次练习，四次暴露短板。这一页记的是做得不够好的部分。', href: 'index08.html', label: '进入学习与成长' },
+      { no: '03 / 03', title: '专注创作', desc: '四件作品，四种媒介。形式差别很大，回答的却是同一件事。', href: 'index02.html', label: '进入作品集' }
+    ];
+
+    function setActive(n) {
+      active = (n + states.length) % states.length;
+      for (var i = 0; i < states.length; i++) {
+        var rel = (i - active + states.length) % states.length;
+        states[i].classList.toggle('is-active', rel === 0);
+        states[i].classList.toggle('is-right', rel === 1);
+        states[i].classList.toggle('is-left', rel === 2);
+      }
+      for (var j = 0; j < dots.length; j++) {
+        dots[j].setAttribute('aria-current', String(Number(dots[j].getAttribute('data-go')) === active));
+      }
+      var m = NOTE[active];
+      if (noteNo) noteNo.textContent = m.no;
+      if (noteTitle) noteTitle.textContent = m.title;
+      if (noteDesc) noteDesc.textContent = m.desc;
+      if (noteLink) { noteLink.href = m.href; noteLink.innerHTML = m.label + ' <span class="arw">→</span>'; }
+    }
+    setActive(0);
+
+    for (var i = 0; i < states.length; i++) {
+      (function (el) {
+        var idx = Number(el.getAttribute('data-index'));
+        el.addEventListener('click', function (e) {
+          if (idx !== active) { e.preventDefault(); setActive(idx); }
+        });
+        el.draggable = false;               /* 关掉链接原生拖放，否则拖拽切换会被 dragstart 打断 */
+        var im = el.querySelector('img');
+        if (im) im.draggable = false;
+      })(states[i]);
+    }
+
+    var prev = document.querySelector('[data-prev]');
+    var next = document.querySelector('[data-next]');
+    if (prev) prev.addEventListener('click', function () { setActive(active - 1); });
+    if (next) next.addEventListener('click', function () { setActive(active + 1); });
+    for (var d = 0; d < dots.length; d++) {
+      (function (btn) {
+        btn.addEventListener('click', function () { setActive(Number(btn.getAttribute('data-go'))); });
+      })(dots[d]);
+    }
+
+    if (region) region.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); setActive(active - 1); }
+    });
+
+    /* 拖拽切换：与书架同一套 pointer 逻辑，拖动后吞掉 click */
+    var down = false, startX = 0, moved = 0;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      down = true; moved = 0; startX = e.clientX;
+      stage.classList.add('is-dragging');
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      if (Math.abs(e.clientX - startX) > 6) moved = 1;
+    });
+    var end = function () { down = false; stage.classList.remove('is-dragging'); };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('pointerleave', end);
+    stage.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+    }, true);
+    stage.addEventListener('pointerup', function (e) {
+      var dx = e.clientX - startX;
+      if (moved && Math.abs(dx) > 40) setActive(active + (dx < 0 ? 1 : -1));
+    });
+  }
+})();

@@ -1,5 +1,14 @@
 # AGENT · AI 参与说明
 
+## 〇、工具与模型
+
+| 项 | 用什么 |
+| --- | --- |
+| 模型 | DeepSeek-V4.1-Flash |
+| Agent | WorkBuddy |
+| 产出 | 手写 HTML / CSS / JS 静态站（未用 three.js、React、Vue；无构建工具、无外部字体） |
+| 素材加工 | Pillow 抠图与压缩、ffmpeg / imageio-ffmpeg 转码开场视频、Playwright + 本机 Edge 做视口与交互验证 |
+
 ## 一、分工
 
 | 环节 | 人（周林锋） | AI |
@@ -25,4 +34,4 @@
 
 ## 四、可复现
 
-所有规则都在 `DESIGN.md`，所有行为都在 `other/*.css` 与 `other/main.js`，没有隐藏的构建步骤。换人接手只需读 `HANDOFF.md` 的三节：待补、文件地图、验收记录。
+所有规则都在 `DESIGN.md`，所有行为都在 `other/*.css`、`other/main.js` 与 `other/home.js`，没有隐藏的构建步骤。换人接手只需读 `HANDOFF.md` 的待补、文件地图、部署与验收记录；简历事实以 `info.md` 为准。
