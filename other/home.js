@@ -1,5 +1,5 @@
-/* home.js · V6 首页：一次性开场动效 + 轻量 3D 轮播
-   渐进增强：无 JS 时三个状态是普通链接，开场不出现。 */
+/* home.js · V6 首页：一次性开场动效 + 无相框 3D 自动轮播
+   渐进增强：无 JS 时三个状态是普通链接平铺，开场不出现。 */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,7 +51,7 @@
     }
   }
 
-  /* ---------- 3D 轮播 ---------- */
+  /* ---------- 无相框 3D 自动轮播 ---------- */
   var stage = document.getElementById('carousel-stage');
   var region = document.getElementById('carousel');
   var states = stage ? Array.prototype.slice.call(stage.querySelectorAll('.state')) : [];
@@ -61,7 +61,17 @@
     var noteTitle = document.querySelector('[data-note-title]');
     var noteDesc = document.querySelector('[data-note-desc]');
     var noteLink = document.querySelector('[data-note-link]');
+    var pauseBtn = document.querySelector('[data-autoplay]');
+    var hintText = document.querySelector('[data-hint-text]');
     var active = 0;
+    var PERIOD = 4000;                 /* 自动切换间隔 */
+
+    var timer = null;
+    var userPaused = false;            /* 用户按了「暂停」 */
+    var hoverPaused = false;           /* 鼠标悬停 */
+    var focusPaused = false;           /* 键盘焦点在轮播内 */
+    var dragging = false;              /* 正在拖拽 */
+    var inView = true;                 /* 轮播在视口内 */
 
     var NOTE = [
       { no: '01 / 03', title: '打招呼', desc: '一个网络与新媒体专业的学生，把「别人的东西有没有被读懂」当成自己的问题。', href: 'index01.html', label: '进入个人简介' },
@@ -86,13 +96,37 @@
       if (noteDesc) noteDesc.textContent = m.desc;
       if (noteLink) { noteLink.href = m.href; noteLink.innerHTML = m.label + ' <span class="arw">→</span>'; }
     }
+
+    /* 自动轮播调度：任一暂停条件成立就停表 */
+    function clearTimer() {
+      if (timer) { clearTimeout(timer); timer = null; }
+    }
+    function canAuto() {
+      return !reduce && !userPaused && !hoverPaused && !focusPaused && !dragging && inView && !document.hidden;
+    }
+    function queue() {
+      clearTimer();
+      if (!canAuto()) return;
+      timer = setTimeout(function () {
+        timer = null;
+        if (!canAuto()) return;
+        setActive(active + 1);
+        queue();
+      }, PERIOD);
+    }
+    function go(n) {
+      var next = (n + states.length) % states.length;
+      if (next !== active) setActive(next);
+      queue();                        /* 手动切换后重新计时 */
+    }
+
     setActive(0);
 
     for (var i = 0; i < states.length; i++) {
       (function (el) {
         var idx = Number(el.getAttribute('data-index'));
         el.addEventListener('click', function (e) {
-          if (idx !== active) { e.preventDefault(); setActive(idx); }
+          if (idx !== active) { e.preventDefault(); go(idx); }
         });
         el.draggable = false;               /* 关掉链接原生拖放，否则拖拽切换会被 dragstart 打断 */
         var im = el.querySelector('img');
@@ -102,40 +136,88 @@
 
     var prev = document.querySelector('[data-prev]');
     var next = document.querySelector('[data-next]');
-    if (prev) prev.addEventListener('click', function () { setActive(active - 1); });
-    if (next) next.addEventListener('click', function () { setActive(active + 1); });
+    if (prev) prev.addEventListener('click', function () { go(active - 1); });
+    if (next) next.addEventListener('click', function () { go(active + 1); });
     for (var d = 0; d < dots.length; d++) {
       (function (btn) {
-        btn.addEventListener('click', function () { setActive(Number(btn.getAttribute('data-go'))); });
+        btn.addEventListener('click', function () { go(Number(btn.getAttribute('data-go'))); });
       })(dots[d]);
     }
 
     if (region) region.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); setActive(active + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); setActive(active - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
     });
+
+    /* 悬停 / 键盘聚焦暂停，移开继续 */
+    region.addEventListener('mouseenter', function () { hoverPaused = true; clearTimer(); });
+    region.addEventListener('mouseleave', function () { hoverPaused = false; queue(); });
+    region.addEventListener('focusin', function (e) {
+      if (e.target && e.target.matches && e.target.matches(':focus-visible')) { focusPaused = true; clearTimer(); }
+    });
+    region.addEventListener('focusout', function (e) {
+      if (!region.contains(e.relatedTarget)) { focusPaused = false; queue(); }
+    });
+
+    /* 暂停 / 继续按钮 */
+    function syncPauseBtn() {
+      if (!pauseBtn) return;
+      pauseBtn.textContent = userPaused ? '继续' : '暂停';
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    }
+    if (pauseBtn) {
+      if (reduce) {
+        pauseBtn.hidden = true;
+        if (hintText) hintText.textContent = '拖拽 / 方向键 / 点击两侧切换';
+      } else {
+        syncPauseBtn();
+        pauseBtn.addEventListener('click', function () {
+          userPaused = !userPaused;
+          syncPauseBtn();
+          if (userPaused) clearTimer(); else queue();
+        });
+      }
+    }
 
     /* 拖拽切换：与书架同一套 pointer 逻辑，拖动后吞掉 click */
     var down = false, startX = 0, moved = 0;
     stage.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      down = true; moved = 0; startX = e.clientX;
+      down = true; moved = 0; startX = e.clientX; dragging = true; clearTimer();
       stage.classList.add('is-dragging');
     });
     stage.addEventListener('pointermove', function (e) {
       if (!down) return;
       if (Math.abs(e.clientX - startX) > 6) moved = 1;
     });
-    var end = function () { down = false; stage.classList.remove('is-dragging'); };
-    stage.addEventListener('pointerup', end);
-    stage.addEventListener('pointercancel', end);
-    stage.addEventListener('pointerleave', end);
+    function endDrag() {
+      if (!down) return;
+      down = false; dragging = false;
+      stage.classList.remove('is-dragging');
+      queue();
+    }
+    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('pointerleave', endDrag);
     stage.addEventListener('click', function (e) {
       if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; }
     }, true);
     stage.addEventListener('pointerup', function (e) {
       var dx = e.clientX - startX;
-      if (moved && Math.abs(dx) > 40) setActive(active + (dx < 0 ? 1 : -1));
+      if (moved && Math.abs(dx) > 40) { setActive(active + (dx < 0 ? 1 : -1)); }
+      endDrag();
     });
+
+    /* 离开视口 / 切到后台：不空转 */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) queue(); else clearTimer();
+      }, { threshold: 0.25 }).observe(stage);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) clearTimer(); else queue();
+    });
+
+    queue();
   }
 })();

@@ -36,50 +36,73 @@
 .hero__rule{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(30px,4vw,54px);
   padding:10px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3)}
 
-/* ---------- 3D 轮播 ---------- */
+/* ---------- 3D 自动轮播（无相框：人物抠图直接站在纸面上，绕自己转） ---------- */
 .carousel-sec{padding-top:clamp(34px,4.4vw,62px);padding-bottom:clamp(24px,3vw,40px)}
 .carousel-sec .sec-head h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em}
 .carousel{position:relative;outline-offset:6px}
 .carousel__stage{
-  position:relative;height:clamp(400px,56vh,580px);
-  perspective:1500px;   /* 不加 preserve-3d：它会让 Chromium 的 3D 命中测试失准 */
+  position:relative;height:clamp(420px,58vh,600px);
+  perspective:1600px;   /* 不加 preserve-3d：它会让 Chromium 的 3D 命中测试失准 */
   overflow:hidden;      /* 手机端侧卡超出画面时裁掉，不产生横向滚动 */
   touch-action:pan-y;cursor:grab;
 }
 .carousel__stage.is-dragging{cursor:grabbing}
+/* 纸面上的转台椭圆：只给地面一点暗示，不是画框 */
+.js .carousel__stage::before{
+  content:"";position:absolute;left:50%;bottom:54px;width:min(720px,86%);height:92px;
+  transform:translateX(-50%);border-radius:50%;
+  border:1px solid rgba(20,17,14,.07);
+  background:radial-gradient(ellipse at center,rgba(20,17,14,.05),rgba(20,17,14,0) 68%);
+  pointer-events:none;
+}
 .state{
-  /* 无 JS 时：静态三栏，仍是真链接 */
-  display:flex;flex-direction:column;text-decoration:none;color:inherit;
-  background:var(--card);border:1px solid var(--ink);
-  box-shadow:var(--shadow-flat);overflow:hidden;
+  /* 无 JS 时：静态三栏，仍是真链接；无边框、无底 */
+  display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;
+  background:transparent;border:0;
 }
 .state:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .js .carousel__stage .state{
-  position:absolute;left:50%;top:0;width:clamp(210px,25vw,320px);height:100%;
+  position:absolute;left:50%;top:0;width:clamp(200px,26vw,340px);height:100%;
+  justify-content:flex-end;
   user-select:none;-webkit-user-select:none;
-  --x:0px;--s:.76;--ry:0deg;--z:-60px;--dim:1;
+  --x:0px;--s:.82;--ry:0deg;--z:-170px;
   transform:translateX(calc(-50% + var(--x))) rotateY(var(--ry)) scale(var(--s)) translateZ(var(--z));
-  opacity:.66;filter:brightness(.92);z-index:1;
-  transition:transform .62s cubic-bezier(.22,.61,.2,1),opacity .5s ease,filter .5s ease,z-index 0s,box-shadow .5s ease;
+  transform-origin:50% 60%;
+  z-index:1;
+  filter:saturate(.42) brightness(.95);   /* 侧面：实色但降饱和，不做半透明幽灵 */
+  transition:transform .8s cubic-bezier(.22,.61,.2,1),filter .5s ease,z-index 0s;
   will-change:transform;
 }
-.js .carousel__stage .state.is-active{
-  --x:0px;--s:1;--ry:0deg;--z:70px;
-  opacity:1;filter:none;z-index:3;box-shadow:0 2px 0 rgba(20,17,14,.10),0 26px 48px -26px rgba(20,17,14,.42);
+/* 脚下落影：让人物落地，而不是贴纸 */
+.js .carousel__stage .state::before{
+  content:"";position:absolute;left:50%;bottom:48px;width:64%;height:20px;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(20,17,14,.26),rgba(20,17,14,0) 70%);
+  filter:blur(3px);
 }
-.js .carousel__stage .state.is-right{--x:clamp(190px,24vw,340px);--ry:-14deg}
-.js .carousel__stage .state.is-left {--x:clamp(-340px,-24vw,-190px);--ry:14deg}
-.js .carousel__stage .state:hover{opacity:1;filter:none}
-.js .carousel__stage .state.is-active:hover{box-shadow:0 2px 0 rgba(20,17,14,.10),0 30px 54px -24px rgba(20,17,14,.5)}
-.state__hd{display:flex;justify-content:space-between;gap:8px;padding:9px 13px;
-  border-bottom:1px dashed var(--line-2);font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3)}
+.js .carousel__stage .state.is-active{--x:0px;--s:1;--ry:0deg;--z:30px;filter:none;z-index:3}
+.js .carousel__stage .state.is-right{--x:clamp(130px,16vw,240px);--ry:-36deg;--z:-170px;--s:.82}
+.js .carousel__stage .state.is-left {--x:clamp(-240px,-16vw,-130px);--ry:36deg;--z:-170px;--s:.82}
+.js .carousel__stage .state:hover{filter:saturate(.8) brightness(1)}
+.js .carousel__stage .state.is-active:hover{filter:none}
+/* JS 模式侧边只留人物：图注只在当前激活那张浮现 */
+.js .carousel__stage .state__cap{opacity:0;transform:translateY(4px);transition:opacity .45s ease,transform .45s ease}
+.js .carousel__stage .state.is-active .state__cap{opacity:1;transform:none}
+/* 人物轻轻呼吸浮动（三张错开相位） */
+@keyframes state-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.js .carousel__stage .state__media img{animation:state-breathe 4.8s ease-in-out infinite}
+.js .carousel__stage .state:nth-child(2) .state__media img{animation-delay:-1.6s}
+.js .carousel__stage .state:nth-child(3) .state__media img{animation-delay:-3.2s}
+.state__hd{display:flex;justify-content:center;gap:12px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3)}
 .state__hd span:first-child{color:var(--red)}
-.state__media{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding:10px 8px 0}
+.js .carousel__stage .state__hd{display:none}
+.state__media{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
 .state__media img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom center}
-.state__cap{display:flex;align-items:baseline;gap:8px;padding:11px 13px 13px;border-top:1px dashed var(--line-2);background:var(--card)}
+.state__cap{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px 0 2px;flex-wrap:nowrap}
 .state__cap b{font-weight:600;font-size:clamp(17px,1.7vw,21px);letter-spacing:.02em;white-space:nowrap}
 .state__cap span{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.state__cap i{margin-left:auto;font-family:var(--mono);font-style:normal;color:var(--red);font-size:14px}
+.state__cap i{margin-left:2px;font-family:var(--mono);font-style:normal;color:var(--red);font-size:14px}
 .carousel__ctl{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);margin-top:clamp(20px,2.6vw,34px)}
 .carousel__arrow{width:42px;height:42px;flex:0 0 auto;border:1px solid var(--line-2);border-radius:50%;
   background:transparent;color:var(--ink);font-family:var(--mono);font-size:15px;cursor:pointer;
@@ -92,7 +115,14 @@
 .carousel__dots button span{font-family:var(--mono);font-size:10px;letter-spacing:.08em}
 .carousel__dots button:hover{color:var(--ink);background:var(--card)}
 .carousel__dots button[aria-current="true"]{color:var(--red);border-color:var(--red);background:var(--card)}
-.carousel__hint{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);margin:14px 0 0}
+.carousel__hint{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);margin:14px 0 0}
+.carousel__pause{font-family:var(--han);font-size:12px;letter-spacing:0;color:var(--ink-2);cursor:pointer;
+  background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:4px 13px;
+  transition:border-color .2s,color .2s,background .2s}
+.carousel__pause:hover{border-color:var(--red);color:var(--red);background:var(--card)}
+.carousel__pause[hidden]{display:none}
+html:not(.js) .carousel__pause{display:none}
 
 /* 当前状态说明 */
 .state-note{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:center;
@@ -150,9 +180,9 @@
 .intro__progress i{display:block;height:100%;width:0;background:var(--red);transition:width .18s linear}
 .intro.is-out{opacity:0;transition:opacity .45s ease;pointer-events:none}
 
-/* ---------- 无 JS 降级：三张档案卡平铺，全部是真链接 ---------- */
+/* ---------- 无 JS 降级：三张人物平铺，全部是真链接、同样无相框 ---------- */
 html:not(.js) .carousel__stage{height:auto;overflow:visible;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;cursor:auto}
-html:not(.js) .state{height:clamp(330px,42vw,470px)}
+html:not(.js) .state{height:clamp(330px,42vw,470px);padding-top:8px}
 html:not(.js) .carousel__ctl,html:not(.js) .carousel__hint{display:none}
 @media (max-width:640px){
   html:not(.js) .carousel__stage{grid-template-columns:1fr}
@@ -168,8 +198,8 @@ html:not(.js) .carousel__ctl,html:not(.js) .carousel__hint{display:none}
   .hero__title{font-size:clamp(38px,8vw,68px);letter-spacing:-.035em}
   .hero__foot{grid-template-columns:1fr;gap:26px}
   .hero__card{max-width:290px;transform:rotate(-1.5deg)}
-  .js .carousel__stage .state.is-right{--x:clamp(160px,26vw,240px)}
-  .js .carousel__stage .state.is-left {--x:clamp(-240px,-26vw,-160px)}
+  .js .carousel__stage .state.is-right{--x:clamp(120px,19vw,200px);--ry:-28deg}
+  .js .carousel__stage .state.is-left {--x:clamp(-200px,-19vw,-120px);--ry:28deg}
   .state-note{grid-template-columns:76px minmax(0,1fr);row-gap:18px}
   .state-note .btn{grid-column:2;justify-self:start}
   .enter{grid-template-columns:88px minmax(0,1fr);row-gap:20px}
@@ -182,16 +212,17 @@ html:not(.js) .carousel__ctl,html:not(.js) .carousel__hint{display:none}
   .hero__stamp{font-size:9px}
   .hero__title{font-size:clamp(32px,8.6vw,46px);line-height:1.22}
   .hero__lead{font-size:14.5px}
-  .carousel__stage{height:clamp(360px,62vh,470px)}
-  .js .carousel__stage .state{width:clamp(180px,62vw,250px);--s:.68}
+  .carousel__stage{height:clamp(380px,62vh,480px)}
+  .js .carousel__stage::before{height:64px;bottom:46px;width:92%}
+  .js .carousel__stage .state{width:clamp(190px,60vw,250px);--s:.66}
   .js .carousel__stage .state.is-active{--s:1}
-  .js .carousel__stage .state.is-right{--x:clamp(140px,45vw,220px);--ry:-11deg}
-  .js .carousel__stage .state.is-left {--x:clamp(-220px,-45vw,-140px);--ry:11deg}
-  .js .carousel__stage .state:not(.is-active){opacity:.42;filter:brightness(.8) saturate(.8)}
-  .state__cap{padding:9px 10px 11px}
+  .js .carousel__stage .state.is-right{--x:clamp(100px,33vw,160px);--ry:-28deg;--z:-140px}
+  .js .carousel__stage .state.is-left {--x:clamp(-160px,-33vw,-100px);--ry:28deg;--z:-140px}
+  .js .carousel__stage .state::before{bottom:44px}
+  .state__cap{padding:8px 0 2px}
   .state__cap b{font-size:16px}
   .state__cap span{font-size:10.5px}
-  .state__hd{padding:7px 10px;font-size:9px}
+  .state__hd{font-size:9px}
   .carousel__ctl{gap:8px;flex-wrap:wrap}
   .carousel__arrow{width:36px;height:36px}
   .carousel__dots button{padding:7px 9px;font-size:12px}
@@ -209,6 +240,7 @@ html:not(.js) .carousel__ctl,html:not(.js) .carousel__hint{display:none}
 @media (prefers-reduced-motion:reduce){
   .js .carousel__stage .state,.enter,.enter__go,.intro__progress i,.intro.is-out{transition:none}
   .js .carousel__stage .state{will-change:auto}
+  .js .carousel__stage .state__media img{animation:none}
 }
 @media print{
   .intro,.carousel__ctl,.carousel__hint,.carousel__arrow{display:none !important}

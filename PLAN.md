@@ -91,6 +91,14 @@
 5. 本地从父目录起 `http.server` 模拟 `/assignment5/` 子路径：10 页 + 目录地址 200，36 个资源 0 非 200，控制台 0 错误，1440/390 溢出 0，无 JS 降级正常。
 6. Git：`master` 改名 `main`，提交全部改动，`origin` 指向 `https://github.com/wren-106/assignment5.git`；**未推送**（GitHub 尚无该仓库），待用户建仓库后推送并开 Pages。
 
+## 首页轮播改版（2026-12-15 追加）
+
+用户要求「三种人物状态变成自动轮播，类似 3D 轮播，不做相框」：
+1. `other/home.css`：`.state` 去边框 / 底色 / 阴影；JS 模式侧边人物实色降饱和（`filter:saturate(.42)`，改掉半透明幽灵感）、旋转加到 ±36° 并后退 `translateZ(-170px)`；图注只在激活态浮现；加脚下落影、纸面转台椭圆与 `state-breathe` 呼吸浮动；无 JS 也改为无框三栏。
+2. `other/home.js`：新增 4s 自动轮播调度，悬停 / 键盘 `:focus-visible` / 拖拽 / IntersectionObserver 离屏 / `visibilitychange` 后台均会停表；新增「暂停 / 继续」按钮，`prefers-reduced-motion` 不自动播且隐藏按钮。
+3. `index.html`：提示栏加 `data-hint-text` 与 `[data-autoplay]` 按钮，更新轮播 `aria-label`。
+4. 验证：`auto-check.js` 自动前进 / 悬停 / 按钮 / 聚焦 / 降级全通过；`check.js` 40/40；`v6-check.js` 0 溢出 0 错误。踩坑：同一文件多条 `Edit` 并行会互相覆盖，必须顺序改。
+
 ## V5 变更（2026-12-14 追加）
 
 用户提供 `风格设计md` 与三张数字人素材后，方向从「白紫纸上策展」改为「米白 + 红黑 · 数字人书桌」：
