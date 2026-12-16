@@ -9,6 +9,25 @@
   var y = document.querySelectorAll('[data-year]');
   for (var i = 0; i < y.length; i++) y[i].textContent = String(new Date().getFullYear());
 
+  /* 顶部阅读进度条（仅页面含 #progress-bar 时启用） */
+  var bar = document.getElementById('progress-bar');
+  if (bar) {
+    var pticking = false;
+    function updateBar() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var p = max > 0 ? (window.pageYOffset || doc.scrollTop) / max : 0;
+      if (p < 0) p = 0; else if (p > 1) p = 1;
+      bar.style.width = (p * 100).toFixed(2) + '%';
+      pticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!pticking) { pticking = true; window.requestAnimationFrame(updateBar); }
+    }, { passive: true });
+    window.addEventListener('resize', updateBar);
+    updateBar();
+  }
+
   /* 导航：点外部关闭 */
   var more = document.querySelector('.nav__more');
   if (more) {

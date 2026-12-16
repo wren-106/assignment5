@@ -13,6 +13,17 @@
 </head>
 <body class="works" data-page-node-id="RMVTWVnsctFThnvR0D6BgO">
 
+<!-- 编辑感增强层：网格 / 进度 / 跑马灯 -->
+<div class="gridfield" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
+<div class="ticker" aria-hidden="true">
+  <span class="ticker__plate">WORKS / 26</span>
+  <div class="ticker__track">
+    <span>四件作品 · 四种媒介 · 一个问题 · WORKS 2026 · WREN-106 · 让内容既好看又被理解 · </span>
+    <span>四件作品 · 四种媒介 · 一个问题 · WORKS 2026 · WREN-106 · 让内容既好看又被理解 · </span>
+  </div>
+</div>
+
 <nav class="nav" data-page-node-id="9XbT0n88kHPHXw6qk3lF2N">
   <div class="wrap nav__in" data-page-node-id="W2U3sV6mJm1BfJrEXq6EDn">
     <a class="brand" href="index.html" data-page-node-id="TVHTUiCTP1aJe52hXSKXwz">周林锋 <em data-page-node-id="s8Dw1w7cctQ4PzylMAI2dp">/ wren-106</em></a>
@@ -38,62 +49,129 @@
 
   <!-- 页首：编号 + 宋体大标题 -->
   <header class="wrap works__hero">
+    <span class="works__mark" aria-hidden="true">02</span>
     <div class="works__meta">
       <p><b>No. 02</b> / Works 2026</p>
       <p>04 items · 04 media</p>
       <p>更新至 2026.12 · 持续装订中</p>
     </div>
-    <h1 class="works__title">四件作品，四种媒介，<br><em>一个问题</em>。</h1>
+    <h1 class="works__title">
+      <span class="rline"><span>四件作品，四种媒介，</span></span>
+      <span class="rline"><span><em>一个问题</em>。</span></span>
+    </h1>
     <p class="works__lead">它们的形式差别很大：竖屏短片、纯文字内容站、交互课页、案卷式插画。共同点是同一件事——怎样让内容既好看，又真正被人理解。</p>
     <div class="works__rule"><span>01 — 04 / 素白画廊</span><span>向下看 ↓</span></div>
   </header>
 
-  <!-- 上半：素白画廊，四张卡沿浅弧线陈列 -->
+  <!-- 上半：素白画廊，十张截图沿弧线轮转 -->
   <section class="gallery reveal" aria-labelledby="gallery-title">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <p class="mono">Gallery / 素白画廊</p>
-          <h2 id="gallery-title">四张卡，按原作尺寸摆</h2>
+          <h2 id="gallery-title">十张截图，绕成一条<em>会转的弧线</em></h2>
         </div>
-        <span class="mono">04 plates</span>
+        <span class="mono">10 plates · 04 works</span>
       </div>
+    </div>
 
-      <div class="gallery__arc">
-        <a class="gcard gcard--1" href="index03.html" aria-label="作品 01 红楼梦 有声讲解">
-          <span class="gcard__no"><b>01</b><span>04 / VIDEO</span></span>
-          <span class="gcard__media"><img src="images/works/01-honglou/cover.webp" alt="红楼梦短片封面：竖版古典画面" width="900" height="1600"></span>
-          <span class="gcard__cap"><b>红楼梦 · 有声讲解</b><span>五十二秒，重新想读它一次。</span></span>
-          <span class="gcard__go">翻开 01 →</span>
+    <div class="ring" id="ring" role="region" aria-roledescription="轮转画廊"
+         aria-label="作品截图弧线画廊，可拖拽、按左右方向键或点两侧切换">
+      <div class="ring__stage" id="ring-stage">
+        <span class="ring__arc" aria-hidden="true"></span>
+
+        <a class="plate plate--tall" href="index03.html" draggable="false"
+           data-name="红楼梦 · 封面" data-sub="作品 01 · 视频 · 52″"
+           aria-label="作品 01 红楼梦：封面">
+          <span class="plate__frame"><img src="images/works/01-honglou/cover.webp" alt="红楼梦短片封面：竖版古典画面" width="900" height="1600" draggable="false"></span>
+          <span class="plate__cap"><b>01</b> 红楼梦 · 封面</span>
         </a>
 
-        <a class="gcard gcard--2" href="index04.html" aria-label="作品 02 观察笔记 文字内容站">
-          <span class="gcard__no"><b>02</b><span>04 / TEXT</span></span>
-          <span class="gcard__spec">
-            <i>观察笔记 · 评论 / Commentary</i>
-            <span><b>同一篇论文，99.9% 和 24.68%</b>
-              <p>澎湃「马上测」用同一篇 AI 生成的论文送检三个平台：知网测出 99.9%，万方测出 24.68%。反过来，一篇纯手写的访谈论文被三家都判了 25% 以上。</p></span>
-            <em>润一 · 2026.11.23</em>
+        <a class="plate plate--tall" href="index03.html" draggable="false"
+           data-name="红楼梦 · 镜三 宝黛初见" data-sub="作品 01 · 视频 · 52″"
+           aria-label="作品 01 红楼梦：镜三 宝黛初见">
+          <span class="plate__frame"><img src="images/works/01-honglou/shot-03.webp" alt="镜三：宝黛初见" width="900" height="1600" draggable="false"></span>
+          <span class="plate__cap"><b>01</b> 红楼梦 · 镜三 宝黛初见</span>
+        </a>
+
+        <a class="plate plate--tall" href="index03.html" draggable="false"
+           data-name="红楼梦 · 镜五 黛玉葬花" data-sub="作品 01 · 视频 · 52″"
+           aria-label="作品 01 红楼梦：镜五 黛玉葬花">
+          <span class="plate__frame"><img src="images/works/01-honglou/shot-05.webp" alt="镜五：黛玉葬花" width="900" height="1600" draggable="false"></span>
+          <span class="plate__cap"><b>01</b> 红楼梦 · 镜五 黛玉葬花</span>
+        </a>
+
+        <a class="plate plate--mid plate--text" href="index04.html" draggable="false"
+           data-name="观察笔记 · 文字样本" data-sub="作品 02 · 文字 · 4 栏目"
+           aria-label="作品 02 观察笔记：文字样本，非截图">
+          <span class="plate__frame">
+            <span class="plate__paper">
+              <i>观察笔记 · 评论 / Commentary</i>
+              <b>同一篇论文，<br>99.9% 和 24.68%</b>
+              <em>润一 · 2026.11.23</em>
+            </span>
           </span>
-          <span class="gcard__cap"><b>观察笔记</b><span>文字样本 · 非截图</span></span>
-          <span class="gcard__go">翻开 02 →</span>
+          <span class="plate__cap"><b>02</b> 观察笔记 · 文字样本</span>
         </a>
 
-        <a class="gcard gcard--3" href="index05.html" aria-label="作品 03 使用与满足 交互课页">
-          <span class="gcard__no"><b>03</b><span>04 / WEB</span></span>
-          <span class="gcard__media"><img src="images/works/03-station/cover.webp" alt="使用与满足交互页首屏" width="1100" height="619"></span>
-          <span class="gcard__cap"><b>使用与满足 · 星际站</b><span>一座必须自己动手才能建成的空间站。</span></span>
-          <span class="gcard__go">翻开 03 →</span>
+        <a class="plate plate--wide" href="index05.html" draggable="false"
+           data-name="使用与满足 · 首屏" data-sub="作品 03 · 交互网页"
+           aria-label="作品 03 使用与满足：首屏">
+          <span class="plate__frame"><img src="images/works/03-station/cover.webp" alt="使用与满足交互页首屏" width="1100" height="619" draggable="false"></span>
+          <span class="plate__cap"><b>03</b> 使用与满足 · 首屏</span>
         </a>
 
-        <a class="gcard gcard--4" href="index06.html" aria-label="作品 04 信息茧房 案卷式插画叙事">
-          <span class="gcard__no"><b>04</b><span>04 / SLIDES</span></span>
-          <span class="gcard__media"><img src="images/works/04-cocoon/arena.webp" alt="信息茧房页面：竞技场场景" width="1200" height="675"></span>
-          <span class="gcard__cap"><b>信息茧房</b><span>换一种讲法，把词讲成一份案卷。</span></span>
-          <span class="gcard__go">翻开 04 →</span>
+        <a class="plate plate--wide" href="index05.html" draggable="false"
+           data-name="使用与满足 · 驾驶舱" data-sub="作品 03 · 交互网页"
+           aria-label="作品 03 使用与满足：驾驶舱">
+          <span class="plate__frame"><img src="images/works/03-station/s1-cockpit.webp" alt="驾驶舱场景：理论与频率读数" width="1400" height="880" draggable="false"></span>
+          <span class="plate__cap"><b>03</b> 使用与满足 · 驾驶舱</span>
+        </a>
+
+        <a class="plate plate--mid" href="index05.html" draggable="false"
+           data-name="使用与满足 · 床边场景" data-sub="作品 03 · 交互网页"
+           aria-label="作品 03 使用与满足：床边场景">
+          <span class="plate__frame"><img src="images/works/03-station/s5-bedside.webp" alt="床边场景：理论落回日常" width="1024" height="1470" draggable="false"></span>
+          <span class="plate__cap"><b>03</b> 使用与满足 · 床边场景</span>
+        </a>
+
+        <a class="plate plate--wide" href="index06.html" draggable="false"
+           data-name="信息茧房 · 封面" data-sub="作品 04 · 演示叙事"
+           aria-label="作品 04 信息茧房：封面">
+          <span class="plate__frame"><img src="images/works/04-cocoon/cover.webp" alt="主视觉：人像被红色丝线围成的茧包围" width="1200" height="675" draggable="false"></span>
+          <span class="plate__cap"><b>04</b> 信息茧房 · 封面</span>
+        </a>
+
+        <a class="plate plate--wide" href="index06.html" draggable="false"
+           data-name="信息茧房 · 竞技场" data-sub="作品 04 · 演示叙事"
+           aria-label="作品 04 信息茧房：竞技场">
+          <span class="plate__frame"><img src="images/works/04-cocoon/arena.webp" alt="现场：环形竞技场与内容投送" width="1200" height="675" draggable="false"></span>
+          <span class="plate__cap"><b>04</b> 信息茧房 · 竞技场</span>
+        </a>
+
+        <a class="plate plate--wide" href="index06.html" draggable="false"
+           data-name="信息茧房 · 破口" data-sub="作品 04 · 演示叙事"
+           aria-label="作品 04 信息茧房：破口">
+          <span class="plate__frame"><img src="images/works/04-cocoon/breach.webp" alt="破口：茧壁出现裂缝" width="1100" height="619" draggable="false"></span>
+          <span class="plate__cap"><b>04</b> 信息茧房 · 破口</span>
         </a>
       </div>
-      <p class="gallery__hint">← 鼠标靠近，卡片会轻轻抬起、摆正、放大 →</p>
+
+      <p class="ring__cap" aria-live="polite">
+        <b data-ring-name>红楼梦 · 封面</b>
+        <span data-ring-sub>作品 01 · 视频 · 52″</span>
+      </p>
+
+      <div class="ring__bar wrap">
+        <span class="ring__nav">
+          <button class="ring__btn" type="button" data-ring="prev" aria-label="上一张">←</button>
+          <button class="ring__btn" type="button" data-ring="next" aria-label="下一张">→</button>
+        </span>
+        <div class="ring__dots" data-ring-dots role="group" aria-label="选择截图"></div>
+        <span class="ring__count"><b data-ring-no>01</b> / 10</span>
+        <button class="ring__btn ring__pause" type="button" data-ring="pause" aria-pressed="false">暂停</button>
+      </div>
+      <p class="ring__hint">← 拖拽 / 方向键 / 按钮轮转，点中间那张进入作品 →</p>
     </div>
   </section>
 
@@ -184,5 +262,6 @@
 </footer>
 
 <script src="other/main.js" defer></script>
+<script src="other/works.js" defer></script>
 </body>
 </html>

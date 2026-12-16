@@ -31,7 +31,7 @@
 
 /* 案卷折角（信息茧房专用） */
 .paper--case::after{
-  content://;position:absolute;top:0;right:0;width:0;height:0;
+  content:"";position:absolute;top:0;right:0;width:0;height:0;
   border-style:solid;border-width:0 0 24px 24px;
   border-color:transparent transparent var(--lilac-100) transparent;
 }
