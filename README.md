@@ -16,7 +16,7 @@
 | 数据：4 次 assignment 或 4 个代表作（链接） | `info.md` 第五节；作品集页四张明信片均带「原站直达 ↗」外链 |
 | 交互 / 动效 | 每次加载的 5 秒开场、3D 自动轮播（4s，悬停 / 按钮暂停，拖拽 / 方向键 / 按钮 / 圆点 / 点侧卡切换）、素白画廊弧线自动轮转（9 张，2s，拖拽 / 方向键 / 按钮 / 圆点 / 点侧牌）、画廊 hover 抬起摆正、明信片与贴纸浮起、贴纸飘落、图片放大 |
 | 内容审核 / 合规 | 不编造邮箱、数据与成果；真人头像由本人提供；作品事实取自各自线上页面；AI 参与均标注 |
-| 网站结构：index 形式 | `index.html` + `index01–08.html` + `404.html`；`images/`、`other/`；8 份项目文档 + `info.md` |
+| 网站结构：index 形式 | `index.html` + `index01–08.html`；`images/`、`other/`；8 份项目文档 + `info.md` |
 | 部署 | GitHub Pages：<https://wren-106.github.io/assignment5/>（`assignment5/` 子路径） |
 
 ## 本地打开
@@ -41,7 +41,6 @@ python -m http.server 8080
 | `index06.html` | 信息茧房（10 页案卷 / 6 章 / 3 色） |
 | `index08.html` | 学习与成长：四次练习暴露了什么、现在在练、下一步 |
 | `index07.html` | 联系：GitHub / 观察笔记 / 邮箱（待补） |
-| `404.html` | 定制 404 |
 | `info.md` | 简历数据源（基本信息、照片映射、自述与简历小节、作品链接、待补），不参与页面展示 |
 | `images/` · `other/` | 图片素材；样式（`base` / `paper` / `home` / `works`）与脚本（`main.js` / `home.js` / `works.js`） |
 

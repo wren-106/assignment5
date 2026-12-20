@@ -87,7 +87,7 @@
 1. 新增 `info.md`：简历数据源（基本信息 / 照片映射 / 自述 / 会做的事 / 四件作品与链接 / 联系入口 / 待补清单 / 数据→页面映射），只用站内已有事实。
 2. 新增 `.nojekyll`（空文件），GitHub Pages 不启用 Jekyll 处理。
 3. `README.md` 增「作业要求对照」表（内容 / 工具：DeepSeek-V4.1-Flash + WorkBuddy + 手写 HTML·CSS·JS / 数据 / 交互 / 合规 / 结构 / 部署）与实际部署三步；`AGENT.md` 增「工具与模型」；`HANDOFF.md` 修正关于页人物图名（实为 `persona-front.webp`）、补文件地图与部署状态；本文件追加本节。
-4. 核对：`index.html` + `index01–08.html` + `404.html` 已是 index 形式；218 处站内引用精确大小写 0 缺失；无绝对路径 / CDN / 外链字体。
+4. 核对：`index.html` + `index01–08.html` 已是 index 形式；218 处站内引用精确大小写 0 缺失；无绝对路径 / CDN / 外链字体。
 5. 本地从父目录起 `http.server` 模拟 `/assignment5/` 子路径：10 页 + 目录地址 200，36 个资源 0 非 200，控制台 0 错误，1440/390 溢出 0，无 JS 降级正常。
 6. Git：`master` 改名 `main`，提交全部改动，`origin` 指向 `https://github.com/wren-106/assignment5.git`；**未推送**（GitHub 尚无该仓库），待用户建仓库后推送并开 Pages（已于 2026-12-20 由 `deploy-gh.py` 经 API 上线，见文末）。
 

@@ -235,13 +235,6 @@
 .row:hover .row__t{color:var(--violet-700)}
 .row:hover .row__no{color:var(--violet-600)}
 
-/* ---------- 404 ---------- */
-.note404{
-  max-width:540px;background:var(--card);padding:clamp(24px,4vw,40px);
-  box-shadow:var(--shadow);transform:rotate(-3deg);border-radius:2px;margin-block:12vh;
-}
-.note404 h1{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
-
 /* 窄屏不再把两栏/并排图版折成单列；尺寸由上面的 clamp 统一收紧 */
 @media (max-width:900px){
   .row{grid-template-columns:40px minmax(0,1fr)}
