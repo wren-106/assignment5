@@ -10,7 +10,7 @@
 
 - 四件作品线上地址核验：`/`、`/blog/`、`/Assignment3/`、`/Assesgment4/` 均 200。
 - 抓取并压缩 11 张真实截图为 WebP（当前合计 ≈965 KB）。
-- 记录不允许编造的事实边界：头像、邮箱、02 截图均未交付。
+- 记录不允许编造的事实边界：头像、邮箱、02 截图均未交付（头像已于 2026-12-20 由本人简历照片补上）。
 
 ### 阶段 1 · 风格判定（2026-12-13）
 
@@ -46,9 +46,9 @@
 
 修掉的问题：三张竖图栅格重叠导致图组掉到下一屏（改显式行列）、≤900px 旋转导致的 25px 溢出（断点归零）、案例页图片过大（通栏改为 10/12）。
 
-### 阶段 5 · 上线（待执行）
+### 阶段 5 · 上线（2026-12-20 完成）
 
-推送到独立仓库 `assignment5` → GitHub Pages（`main` / 根目录）→ `https://wren-106.github.io/assignment5/`。
+推送到独立仓库 `assignment5` → GitHub Pages（`main` / 根目录）→ **<https://wren-106.github.io/assignment5/>**（仓库 <https://github.com/wren-106/assignment5>）。
 不能放根目录：会覆盖作业一。
 
 ## 三、风险与对策
@@ -58,7 +58,7 @@
 | 手作元素堆多 → 回到"太花" | 胶带 ≤1/页、贴纸 ≤5、旋转三档、正文零旋转 |
 | 去掉装饰 → 回到"太素" | 纸片形态由素材比例决定，图片本身就是版面主角 |
 | 素材比例差异大 | 每种比例对应一种纸片，不硬裁 |
-| 素材缺失（头像/02/邮箱） | 设计化占位 + 明示「待装订」，不编造 |
+| 素材缺失（02 截图 / 邮箱 / OG 图） | 不设假图：观察笔记直接跳原站、邮箱标「待装订」、不编造；真人头像已补（简历证件照） |
 | 窄屏溢出 | ≤900px 归零旋转；`min-width:0`；真实视口批量检测 |
 
 ## V6 变更（2026-12-15 追加）
@@ -89,7 +89,7 @@
 3. `README.md` 增「作业要求对照」表（内容 / 工具：DeepSeek-V4.1-Flash + WorkBuddy + 手写 HTML·CSS·JS / 数据 / 交互 / 合规 / 结构 / 部署）与实际部署三步；`AGENT.md` 增「工具与模型」；`HANDOFF.md` 修正关于页人物图名（实为 `persona-front.webp`）、补文件地图与部署状态；本文件追加本节。
 4. 核对：`index.html` + `index01–08.html` + `404.html` 已是 index 形式；218 处站内引用精确大小写 0 缺失；无绝对路径 / CDN / 外链字体。
 5. 本地从父目录起 `http.server` 模拟 `/assignment5/` 子路径：10 页 + 目录地址 200，36 个资源 0 非 200，控制台 0 错误，1440/390 溢出 0，无 JS 降级正常。
-6. Git：`master` 改名 `main`，提交全部改动，`origin` 指向 `https://github.com/wren-106/assignment5.git`；**未推送**（GitHub 尚无该仓库），待用户建仓库后推送并开 Pages。
+6. Git：`master` 改名 `main`，提交全部改动，`origin` 指向 `https://github.com/wren-106/assignment5.git`；**未推送**（GitHub 尚无该仓库），待用户建仓库后推送并开 Pages（已于 2026-12-20 由 `deploy-gh.py` 经 API 上线，见文末）。
 
 ## 首页轮播改版（2026-12-15 追加）
 
@@ -122,3 +122,20 @@
 4. `other/base.css`：`--gallery` `#FCFAF4` → `#FFFDF8`。
 5. 验证：`works-check.js` 重写——4 视口 0 溢出、28 引用 0 缺失、自动 / 悬停 / 按钮 / 键盘 / 圆点 / 拖拽 / 点击 / hover / 无 JS / reduced-motion 全通过；`check.js`、`v6-check.js` 回归；子路径 `format-check.js` 模拟通过。
 6. 踩坑：临时移除了 `works.css` 旧 `.gcard` 规则后用 grep 确认无残留；`overflow` 检查把被 `.ticker{overflow:hidden}` 裁切的 `.ticker__track` 误报为越界，已在检查脚本里跳过 `.ticker`。
+
+## V7 首页索引重构（2026-12-18 追加）
+
+用户给出《个人作品集站点首页索引重构执行提示词md》：
+
+1. 首页只保留：固定导航（首页 / 作品 / 成长）+ 唯一 H1「从观察到画面」+ 身份两行（`#identity`）+ 人物状态轮播（`#character-carousel`）+ 站内索引三张白底票根卡（个人简介 → index01 / 作品集 → index02 / 个人成长 → index08）+ 页脚。
+2. 移除作品图 / 作品名 / 书架 / 宣言带 / 统计数字 / 票根提示栏。提示词里的 works.html、growth.html 对应现有 `index02.html`、`index08.html`，未改名。
+3. 同日按用户要求：首页可见 `wren-106` 删除；标语改为「从观察到画面」；个人简介入口跳 `index01.html`。
+
+## 2026-12-20 用户指定修改 + 上线
+
+1. 首页：开场动效改为**每次加载自动播放**（移除 sessionStorage 一次性限制，仍可跳过、减少动效跳过）。
+2. 作品集页：删页首大标题「四件作品，四种媒介，一个问题」与「十张截图…弧线」文案；画廊改为 9 张统一尺寸截图（删去观察笔记文字样本牌）；自动轮转 3.6s → **2s**，悬停 / 聚焦不再暂停；「四种做法，四个入口」→「四个作品」，作品名后加「原站直达 ↗」。
+3. `index04.html` 改为极简跳转页（不配图、不阐述，直接去原站）。
+4. `index01.html`：删除 AI 数字人形象，改为简历式版面；真人头像取自本人简历图片右上角证件照 → `images/persona/portrait.webp`，放右上角小比例（宽 `clamp(64px,8.28vw,106px)`）。
+5. V8 全站同构响应式：多列等比收紧（详见 DESIGN 〇·E、PRD 五）；`_draft/final-check.js` 9 页 × 5 视口 45/45 通过。
+6. 上线：本地 `git` https 通道被代理卡住，改用 GitHub REST API（`_draft/deploy-gh.py`）逐对象重放 11 个提交（SHA 与本地一致）→ 建 `wren-106/assignment5`（public，main）→ 开 Pages（`main` / 根）→ 线上 8 页实测 0 失败。提交 `6b4e8f1`。

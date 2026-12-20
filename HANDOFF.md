@@ -1,101 +1,88 @@
 # HANDOFF · 交接与待补清单
 
-> 状态：2026-12-15 两阶段 + 2026-12-16 画廊改版均已完成——首页（杂志宋体 + 3D 轮播 + 开场动效）与作品集页（淡黄素白画廊 · 十张截图弧线轮转 + 四张明信片目录 + 四枚贴纸），其余 8 页仍是 V5 版式但已统一宋体字体栈。作业格式已对齐（`info.md`、`.nojekyll`、文档），本地已提交到 `main` 并配好 `origin`，**尚未推送**。以下缺的只是**素材**与最后三步推送，不是 bug。
+> 状态（2026-12-20 晚）：**已上线** <https://wren-106.github.io/assignment5/>（仓库 `wren-106/assignment5`，`main` / 根目录）。首页索引重构（V7）、全站 PC / 移动端同构版式（V8）、个人介绍页改简历 + 真人证件照、作品集页精简、观察笔记跳转页均已完成并上线。**真人头像已补**（`images/persona/portrait.webp`，关于页右上角）。只剩两项人物信息待补（作业二截图、邮箱）与一项可选（OG 分享图），不是 bug。
 
-## 一、待补三项
+## 一、待补两项 + 一项可选
 
 | # | 缺什么 | 现在页面上怎么显示 | 补上后改哪里 |
 | --- | --- | --- | --- |
-| 1 | 真人头像（4:5，大头特效版） | 首页用三张**动漫状态图** `images/persona/state-*.webp`；关于页 4:5 卡位是 `persona-front.webp`（数字人形象，AI 替身） | 若换真人照：改 `index01.html` 里 `.portrait img` 的 `src`；首页轮播是动漫形象，是否一并换需先确认 |
-| 2 | 作业二（观察笔记）截图 | 首页书架上是米色「观察笔记 / 待换截图」样本册；作品集页画廊用原站宋体文字样本（标注「文字样本 · 非截图」） | 存为 `images/works/02-notes/cover.webp`，把 `index.html` 里 `.book--note` 整块换成 `<a class="book" href="index04.html" style="--bh:270px;--lift:0px"><img src="images/works/02-notes/cover.webp" alt="观察笔记首页截图" width="1200" height="750"><span class="book__no">02</span></a>`；同时删掉 `index04.html` 里标注「截图待补」的虚线卡。作品集页画廊里的「观察笔记 · 文字样本」那张是否换成截图由你决定，文字样本本身是有意保留的诚实做法 |
-| 3 | 邮箱 | 联系页写「Pending · 待装订」，**没有** mailto | 在 `index07.html` 找到 `Pending`，换成 `<a class="link" href="mailto:你的邮箱">你的邮箱</a>`；导航与页脚的「写信给我」同步 |
+| 1 | 作业二（观察笔记）截图 | **不设占位**：`index04.html` 是跳转页，打开即去 <https://wren-106.github.io/blog/>；作品集页画廊是 9 张截图（红楼梦 ×3 / 使用与满足 ×3 / 信息茧房 ×3），不含观察笔记 | 若想补：存 `images/works/02-notes/cover.webp`；在 `index02.html` 的 `.ring__stage` 里加一张 `<a class="plate" href="index04.html" draggable="false" data-name="观察笔记 · 封面" data-sub="作品 02 · 博客 · 4 栏目" aria-label="作品 02 观察笔记：封面"><span class="plate__frame"><img src="images/works/02-notes/cover.webp" alt="观察笔记首页截图" draggable="false"></span><span class="plate__cap"><b>02</b> 观察笔记 · 封面</span></a>`（结构照其它 9 张；圆点由 `works.js` 按牌数生成，2s 自动轮转自动纳入）；把 `.ring__count` 里的静态文本 `01 / 09` 改成 `01 / 10` |
+| 2 | 邮箱 | 联系页写「Pending · 待装订」，**没有** mailto | 在 `index07.html` 找到 `Pending`，换成 `<a class="link" href="mailto:你的邮箱">你的邮箱</a>`；同步该页 meta description 与「邮箱 · 待装订」标签 |
+| 3（可选） | OG 分享图 | 页面无 `og:image` | 做一张 1200×630 的 `images/og.webp`，在每页 `<head>` 加 `og:title` / `og:description` / `og:image` |
 
-**已交付并接入（2026-12-15）**：四枚真实贴纸 `images/stickers/{camera,notebook,mouse,palette}.webp`（透明底、高 420，共 ≈153KB）
-已在作品集页四张明信片的四角（01 右上、02 左上、03 左下、04 右上），各配一种媒介；内页原有的 5 枚 CSS 线描占位仍按 V5 配额保留（全站 5 个、每屏 1 个、一种只用一次）。
-若要把线描占位换成真实图，改 `paper.css` 里 `.sticker--img img` 尺寸（现 78px）后逐页替换。
+**已交付并接入**：
+- 真人头像（2026-12-20）：`images/persona/portrait.webp`（149×216，≈3.5 KB，裁自本人简历图片右上角证件照），接在 `index01.html` 的 `.about-photo img`（右上角，宽 `clamp(64px, 8.28vw, 106px)`）。关于页原 AI 数字人形象已移除。
+- 首页三状态动漫图 `images/persona/state-{intro,explore,create}.webp` 与开场视频 `images/intro/opening.mp4`（每次加载自动播放）。
+- 四枚真实贴纸 `images/stickers/{camera,notebook,mouse,palette}.webp`（作品集页四张明信片四角）。
+- `images/persona/persona-front.webp` / `persona-full.webp` / `persona-left.webp` 为 V5 遗留备用图，已无页面引用，可留可删。
 
-## 一·B、V6 第二阶段（已完成）
+## 二、2026-12-20 变更（已上线 `6b4e8f1`）
 
-1. `index02.html` 作品集页按 `网站设计md` 重做：**柔和淡黄**纸张底、上半「素白画廊」四张卡沿弧线/斜向阶梯陈列（hover 抬起摆正放大）、下半四张微倾明信片目录，用图钉与胶带交替固定并搭配四枚贴纸。
-2. `--han` 本地字体栈从 `home.css` 提升到 `base.css :root`，`body` 与 `h1–h4` 全站生效。
-3. 约束优先级：**以新文档为准**，淡黄与 4 枚贴纸只用于作品集页，红色仍只做标记，其余页面维持米白红黑。
-4. 第四类媒介在新文档中写作「PPT」，但作业四实为 10 页翻页式案卷叙事、并非 PPTX 文件，页面按「演示叙事 / SLIDES」如实标注，说明文字里也写清了。
+1. **首页 V7 索引重构**：删去书架、宣言带、统计数字、票根提示栏；只留 固定导航（首页 / 作品 / 成长）+ 唯一 H1「从观察到画面」+ 身份两行（`#identity`）+ 档案卡 + 人物状态无框 3D 轮播（4s）+ 站内索引三张票根卡（01 个人简介 → `index01.html` / 02 作品集 → `index02.html` / 03 个人成长 → `index08.html`）+ 页脚。开场动效改为**每次加载自动播放**（可跳过；减少动效跳过）。
+2. **个人介绍页 `index01.html`**：按简历重写为 教育背景 / 项目经历 / 校园经历 / 技能证书 / 会做的事；删去 AI 数字人形象，右上角改成真人证件照小图（`.about-head` 两列：文字在左，照片在右）。
+3. **作品集页 `index02.html`**：删页首大标题与说明文案，打开即见画廊；画廊 9 张统一尺寸截图弧线自动轮转（每 2s，悬停 / 聚焦不再暂停），计数 `01 / 09`；下半标题「四个作品」，每个作品名后加「原站直达 ↗」外链；明信片保持 桌面 12 栏错落 / ≤1000px 2×2 错落。
+4. **`index04.html`**：极简跳转页（`meta refresh` + `location.replace` + 手动链接），不配图、不阐述。
+5. **全站 V8 同构响应式**：手机端不再把多列折成单列——导航始终横排、页脚始终三栏、首页 hero 两栏 / 索引三卡、作品集 2×2、案例页两栏 + 五条事实一行 + 三图并排、`c5+c7` / `c4+c8` 保持栏位；只用 `clamp()` 收紧尺寸。
+6. **文案与文档同步**：`index07.html` 内容状态去掉「头像」、`index08.html` 下一步去掉已交付的「贴纸素材」并改「轮播」、`404.html`「作品书架」→「作品集」；README / BRIEF / PRD / PLAN / DESIGN / SKILLS / AGENT / HANDOFF / info.md 全部按当前站点与「真人头像已补」更新。
 
-## 一·C、素白画廊改版（2026-12-16）
-
-用户对照「素白画廊风」参考图要求画廊可轮转、照片更小、张数更多：
-
-1. `index02.html` 画廊从 4 张 `.gcard` 换成 10 张 `.plate`（01 红楼梦 ×3、02 观察笔记文字样本 ×1、03 使用与满足 ×3、04 信息茧房 ×3），新增 `other/works.js`，重写 `other/works.css` 画廊段；`--gallery` 调为 `#FFFDF8`。
-2. 轮转：每 3.6s 自动前进；悬停 / 聚焦 / 拖拽 / 离屏 / 后台 / 手动暂停停表；拖拽（≥42px）、← →、左右按钮、10 个圆点、点侧牌切到中间、点中间牌进入作品页；底部有「暂停 / 继续」按钮。
-3. 降级：无 JS 十张牌 flex 平铺（每张下方带编号标签）全部可点；<900px 只显 ±1，≥900px 显 ±2；reduced-motion 不自动播、无过渡、暂停按钮隐藏。
-
-## 二、文件地图
+## 三、文件地图
 
 ```
 assignment5/
-├─ index.html          首页：宋体标题 + 档案卡 + 3D 轮播 + 票根提示栏 + 书架 + 开场
-├─ index01.html        个人简介：数字人形象、身份卡、自述、时间线、能力
-├─ index02.html        作品集：淡黄纸底 + 素白画廊 + 四张明信片目录 + 四枚贴纸
+├─ index.html          首页（V7 索引）：导航 + H1「从观察到画面」+ 身份两行 + 档案卡 + 3D 轮播 + 站内索引三卡 + 页脚 + 开场
+├─ index01.html        个人介绍（简历式）：右上真人证件照 portrait.webp + 教育 / 项目 / 校园 / 技能 / 会做的事
+├─ index02.html        作品集：淡黄纸底 + 素白画廊 9 张统一尺寸截图（2s 弧线轮转）+ 「四个作品」明信片（含原站直达）+ 四枚贴纸
 ├─ index03.html        红楼梦 · 有声讲解（三张竖屏票根）
-├─ index04.html        观察笔记（文字样本 + 截图待补）
+├─ index04.html        观察笔记：极简跳转页 → https://wren-106.github.io/blog/
 ├─ index05.html        使用与满足（宽图 + 拍立得）
 ├─ index06.html        信息茧房（三张案卷）
 ├─ index08.html        学习与成长（短板对照 / 现在在练 / 下一步）
 ├─ index07.html        联系（三个入口，邮箱待补）
-├─ 404.html            斜放纸条
-├─ other/base.css      token / 字体栈 / 12 栏 / 字阶 / 导航 / 页脚 / 打印
-├─ other/paper.css     纸片 / 胶带 / 贴纸 / 书架 / 案例版式 / 动效（含 V5 退役样式）
-├─ other/main.js       书架 / 贴纸飘落 / 进场 / 放大 / 年份（V5 舞台与弹窗脚本已移除）
-├─ other/home.css      仅首页：宋体排版 / 无框 3D 自动轮播 / 票根提示栏 / 开场 / 降级
-├─ other/home.js       仅首页：开场生命周期 + 轮播自动播放与切换
-├─ other/works.css     仅作品集页：淡黄 / 素白画廊（弧线轮转摆放）/ 明信片 / 贴纸 / 降级
-├─ other/works.js      仅作品集页：十张画廊牌弧线轮转（自动 / 拖拽 / 键盘 / 圆点 / 暂停）
-├─ images/works/       9 张作品截图（webp，≈965 KB）
-├─ images/persona/     V5 三姿态 + V6 三张状态图（抠白底、高 1200）
+├─ 404.html            斜放纸条（回首页 / 作品集）
+├─ other/base.css      token / 字体栈 / 12 栏 / 字阶 / 导航 / 三栏页脚 / 打印
+├─ other/paper.css     纸片 / 胶带 / 贴纸 / 案例版式 / 动效（含 V5 退役样式）
+├─ other/main.js       贴纸飘落 / 进场 / 放大 / 年份
+├─ other/home.css      仅首页：宋体排版 / 无框 3D 自动轮播 / 站内索引三卡 / 开场 / 降级
+├─ other/home.js       仅首页：开场生命周期（每次加载）+ 轮播自动播放与切换
+├─ other/works.css     仅作品集页：淡黄 / 素白画廊弧线轮转摆放 / 明信片 12 栏与 2×2 / 贴纸 / 降级
+├─ other/works.js      仅作品集页：9 张画廊牌弧线轮转（2s 自动 / 拖拽 / 键盘 / 圆点 / 暂停）
+├─ images/works/       9 张作品截图（webp）：01-honglou ×3 / 03-station ×3 / 04-cocoon ×3
+├─ images/persona/     portrait.webp（真人证件照）、state-*.webp（首页三状态）、persona-*.webp（V5 遗留未引用）
 ├─ images/intro/       opening.mp4（561 KB）+ opening-poster.webp
 ├─ images/stickers/    四枚真实贴纸（透明底，已接入作品集页，≈153 KB）
 ├─ images/favicon.svg
-├─ info.md             简历数据源（基本信息 / 自述 / 照片映射 / 四件作品与链接 / 待补）
+├─ info.md             简历数据源（基本信息 / 照片映射 / 自述 / 简历小节 / 作品与链接 / 待补）
 ├─ .nojekyll           GitHub Pages 关闭 Jekyll 处理（空文件）
 └─ README / BRIEF / PRD / PLAN / DESIGN / SKILLS / AGENT / HANDOFF（8 份项目文档）
 ```
 
-## 三、部署（GitHub Pages）
+## 四、部署与更新
 
-站点必须放在 `assignment5/` 子路径——作业一占用 `wren-106.github.io` 根目录。
-本地已完成：分支改名为 `main`、全部改动提交、`origin` 指向 `https://github.com/wren-106/assignment5.git`。**未推送**；GitHub 上目前还没有 `assignment5` 仓库，`https://wren-106.github.io/assignment5/` 为 404。
+- 线上：<https://wren-106.github.io/assignment5/>；仓库 <https://github.com/wren-106/assignment5>（public，默认分支 `main`）。
+- GitHub Pages：`Deploy from a branch` → `main` / `/`；根目录有 `.nojekyll`。
+- 站点必须放 `assignment5/` 子路径——作业一占用 `wren-106.github.io` 根目录。
+- 本机 `git` 的 https 通道经代理时读响应挂起（HTTP/1.1、schannel、直连都失败，SSH 无密钥），所以上线走了 GitHub REST API 逐对象重放：`_draft/deploy-gh.py`（建仓库 / 补占位提交 / 上传 blob + tree + commit，SHA 与本地逐个一致 / PATCH `refs/heads/main` / `POST /pages` / 轮询构建）；文档更新后重跑同脚本即可同步。网络正常时本地 `git push origin main` 可直接快进。
+- 验证脚本：`_draft/final-check.js`（9 页 × 5 视口离线断言）、`_draft/live-check.js`（线上 8 页浏览器检查）。
 
-1. 在 GitHub 新建仓库 `assignment5`（不勾选 README / .gitignore，避免首次推送冲突）。
-2. 在本目录执行 `git push -u origin main`。
-3. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main` / 目录 `/`（根目录），保存。
-4. 约 1–2 分钟后访问 `https://wren-106.github.io/assignment5/`。
-5. 验证：首页开场与轮播 → 作品集页画廊 / 明信片 → 任一作品 → 联系；再打开一个不存在的路径确认自定义 404。
+## 五、已知限制
 
-仓库根有 `.nojekyll`，GitHub Pages 不启用 Jekyll。备选：Cloudflare Pages 连本仓库（构建命令留空、输出目录 `/`）。
-
-## 四、已知限制
-
-- 02 截图缺失时，首页书架上是一处明显的占位，作品集页画廊则是宋体文字样本并标注「非截图」，均属**有意标注**，不是残缺。
-- V6 首页轮播只有三张状态图，**无相框 3D 自动轮播**（每 4s 前进）：三张人物始终同时在场（中间 / 两侧），自动切换只是轮换 `is-active / is-left / is-right`；悬停、键盘聚焦、拖拽、离开视口、切后台会停表，「暂停 / 继续」按钮可手动停表；减少动效不自动播。侧边人物用 `filter:saturate(.42)` 降饱和而非半透明，避免透出背景；`preserve-3d` 仍不可加。
-- 关于页用的是 `images/persona/persona-front.webp`；`persona-full.webp` 与 `persona-left.webp` 是 V5 遗留的备用图（当前未被任何页面引用）。V5 水平镜像「看向右侧」的姿态切换已随舞台退役。
+- 作业二（观察笔记）无截图：站内不放占位——`index04.html` 直接跳转原站，作品集页画廊只有其余三件的 9 张截图；这是有意取舍，不是残缺。
+- 首页轮播只有三张状态图（动漫数字人形象），**不是真人照片**；关于页才是真人证件照（`portrait.webp`，右上角小比例）。若要把首页轮播换成真人照需另提供多姿态素材。
+- 首页轮播为**无相框 3D 自动轮播**（每 4s 前进）：三张人物始终同时在场（中间 / 两侧），自动切换只是轮换 `is-active / is-left / is-right`；悬停、键盘聚焦、拖拽、离开视口、切后台会停表，「暂停 / 继续」按钮可手动停表；减少动效不自动播。侧边人物用 `filter:saturate(.42)` 降饱和而非半透明；`preserve-3d` 不可加在 perspective 容器上。
+- `persona-front.webp` / `persona-full.webp` / `persona-left.webp` 是 V5 遗留备用图，当前无页面引用。
 - 改色只动 `other/base.css` 的 `:root`；`paper.css` 内已无硬编码紫色。
-- 贴纸占位是线描图标，视觉强度低于正式贴纸，补图后需再看一眼间距。
+- 内页贴纸仍为 CSS 线描占位（全站 5 个、每屏 1 个）；作品集页是四枚真实贴纸。
 - 全站无构建、无外部字体、无分析脚本；改样式只动 `other/*.css` 的 token 与对应组件。
-- 移动端 ≤900px 纸片旋转归零（防溢出），因此手机上更"平"，属于设计取舍。
+- 响应式（V8）为同构多列：窄屏不折叠，只收紧字号与间距；因此 360px 下部分小字为 8.5–11px，属于「保持同一版式」的取舍。
 
-## 五、验收记录（2026-12-15 复跑）
+## 六、验收记录（最新：2026-12-20）
 
 | 项 | 结果 |
 | --- | --- |
 | 页面 | 10 个（index + 01–08 + 404） |
-| 子路径模拟（`/assignment5/`，2026-12-15 追加） | 从父目录起 `http.server`：10 页 + 目录地址均 200；36 个页面资源 0 非 200、0 请求失败、0 控制台 / 页面错误；1440 与 390 溢出 0；无 JS 下首页 3 张状态卡与 3 个链接、作品集页 10 张画廊牌 + 4 明信片 + 4 贴纸均在 |
-| 格式对齐（2026-12-15 追加） | 新增 `info.md`、`.nojekyll`；README 增作业要求对照表与部署步骤；218 处站内引用精确大小写 0 缺失（含 `info.md` 记录） |
-| 1440 / 1024 / 820 / 390 横向溢出 | 0（10 页 × 4 视口 = 40 组） |
-| 站内链接与图片引用 | 首页 22 处 + 作品集页 21 处引用 0 缺失 |
-| 无 JS | 首页三张档案卡平铺；作品集页 10 张画廊牌（带编号标签）+ 4 张明信片 + 4 枚贴纸全部静态可见可点；开场与控件不出现 |
-| prefers-reduced-motion | 开场直接跳过、轮播无过渡且不自动播（暂停按钮隐藏、呼吸浮动关闭）、作品集页无 hover 过渡、无飘落 |
-| 轮播 | 自动轮播 4.4s / 8.5s 依次前进、悬停暂停、移开续播、按钮暂停与继续、键盘聚焦暂停、失焦续播、手动切换重新计时、点击侧卡不跳转、拖拽 / 方向键 / 左右按钮 / 圆点全部通过 |
-| 开场 | 首次显示、跳过、刷新不再播、自然播完退场、声音开关、焦点回标题全部通过 |
-| 作品集页（2026-12-16 画廊改版后） | 4 视口 0 溢出；10 张画廊牌全部加载、28 处引用 0 缺失；自动轮转 3.9s / 7.6s 依次前进，悬停暂停、按钮上/下一张、暂停/继续、键盘 ←→、圆点、点侧牌切中间不跳页、拖拽翻牌、点中间牌进入 index06 全部通过；hover 牌抬起摆正放大（`scale(1.06) translateY(-12px)`）、贴纸浮起；无 JS 平铺 10 张（1440 / 390）带标签、控件隐藏；reduced-motion 不自动播、暂停按钮隐藏；明信片仍为不规则错落（5/4/5/4 列、±3.4° 内倾角、上下错位轻微叠压）+ 图钉 2 枚 / 胶带 2 条 + 四枚贴纸分贴四角；10 页抽样字体首族名均为 `Source Han Serif SC` |
-| 控制台错误 | 0 |
-| 素材体积 | 状态图 322 KB + 视频 561 KB + 海报 16 KB + 贴纸 153 KB；站点（不含 .git）约 2.7 MB |
+| 响应式（`_draft/final-check.js`） | 9 页 × 5 视口（1440×900 / 1024×768 / 768×1024 / 390×844 / 360×800）共 45 组：**45/45 通过**——0 横向溢出、0 控制台错误、0 真实破图；导航始终横排、页脚始终 3 栏同行；首页三索引卡同行 / hero 两栏；关于页照片在右上；作品集 2×2（≥1001 桌面 12 栏错落）；案例页两栏 + 三图并排 + 5 条事实同行；index07/08 的 `c7+c5` / `c4+c8` 两栏 |
+| 线上（`_draft/live-check.js`） | 线上 8 页：0 请求失败 / 0 资源 ≥400 / 0 JS 错误 / 0 横向溢出 / 0 破图；html / css / js / webp / mp4 全 200 且 Content-Type 正确；不存在路径 404；无尾斜杠 301 |
+| 无 JS | 首页三张状态图无框平铺可点；作品集 9 张画廊牌 + 4 明信片 + 4 贴纸静态可见可点；控件不出现 |
+| prefers-reduced-motion | 开场直接跳过、轮播无过渡且不自动播、画廊不自动播、无飘落 |
+| 字体 | 全站 `--han` 本地思源宋体栈，10 页抽样首族名 `Source Han Serif SC`，无外部字体请求 |
+| 素材体积 | 状态图 322 KB + 视频 561 KB + 海报 16 KB + 贴纸 153 KB + 证件照 3.5 KB；站点（不含 .git）约 2.7 MB |
