@@ -1,5 +1,6 @@
-/* works.js · 作品集页素白画廊：十张截图沿弧线轮转
-   仅 index02.html 引入。所有卡片都是真链接；无 JS 时由 works.css 降级为平铺画廊。 */
+/* works.js · 作品集页素白画廊：九张截图统一尺寸、沿弧线自动轮转（每 2s）
+   仅 index02.html 引入。默认自动轮播，不需要点击；手动拖拽 / 方向键 / 按钮只是辅助。
+   所有卡片都是真链接；无 JS 时由 works.css 降级为平铺画廊。 */
 
 (function () {
   'use strict';
@@ -17,10 +18,10 @@
   var nameEl = ring.querySelector('[data-ring-name]');
   var subEl = ring.querySelector('[data-ring-sub]');
   var pauseBtn = ring.querySelector('[data-ring="pause"]');
-  var AUTO = 3600;
+  var AUTO = 2000;
 
   var active = 0;
-  var hover = false, focused = false, inView = true, dragging = false, userPaused = false;
+  var inView = true, dragging = false, userPaused = false;
   var timer = null;
   var lastDrag = 0;
 
@@ -68,7 +69,7 @@
       p.style.setProperty('--x', (xo * m.step).toFixed(1) + 'px');
       p.style.setProperty('--y', (yo * yo * m.dip).toFixed(1) + 'px');
       p.style.setProperty('--r', (xo * m.tilt).toFixed(2) + 'deg');
-      p.style.setProperty('--s', Math.max(0.68, 1 - ao * 0.1).toFixed(3));
+      p.style.setProperty('--s', '1'); /* 所有截图尺寸一致：不再按位置缩放 */
       p.style.zIndex = String(Math.round(20 - Math.min(ao, m.show + 1) * 4));
       p.style.opacity = hidden ? '0' : String(Math.max(0.55, 1 - ao * 0.15));
       p.style.pointerEvents = hidden ? 'none' : '';
@@ -85,9 +86,10 @@
     }
   }
 
-  /* ---------- 计时：悬停 / 聚焦 / 拖拽 / 离屏 / 后台 / 手动暂停时停表 ---------- */
+  /* ---------- 计时：自动轮转；仅手动暂停 / 拖拽中 / 离屏 / 后台时停表 ----------
+     不因鼠标悬停或焦点进入停表——否则访客鼠标停在画廊上就变成“不点不动”。 */
   function canRun() {
-    return !reduce && !userPaused && !hover && !focused && !dragging && inView && !document.hidden;
+    return !reduce && !userPaused && !dragging && inView && !document.hidden;
   }
   function sync() {
     if (timer) { clearTimeout(timer); timer = null; }
@@ -155,13 +157,7 @@
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
 
-  /* ---------- 悬停 / 焦点 / 视口 / 后台 ---------- */
-  ring.addEventListener('mouseenter', function () { hover = true; sync(); });
-  ring.addEventListener('mouseleave', function () { hover = false; sync(); });
-  ring.addEventListener('focusin', function () { focused = true; sync(); });
-  ring.addEventListener('focusout', function (e) {
-    if (!ring.contains(e.relatedTarget)) { focused = false; sync(); }
-  });
+  /* ---------- 视口 / 后台 ---------- */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       inView = entries[0].isIntersecting;

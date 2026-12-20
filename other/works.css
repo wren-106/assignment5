@@ -1,4 +1,4 @@
-/* works.css · V6 作品集页：淡黄纸底 / 素白画廊（十张截图弧线轮转）/ 四张明信片目录
+/* works.css · 作品集页：淡黄纸底 / 素白画廊（九张截图统一尺寸、2s 弧线轮转）/ 四张明信片目录
    只由 index02.html 引入（配合 works.js）。字体栈与配色 token 来自 base.css 的 :root。 */
 
 .works{background:var(--butter);font-family:var(--han)}
@@ -61,44 +61,34 @@
   padding:10px 0;border-top:1px solid var(--kraft-line);font-family:var(--mono);font-size:10px;
   letter-spacing:.12em;color:var(--ink-3)}
 
-/* ---------- 素白画廊：十张截图沿弧线轮转 ---------- */
+/* ---------- 素白画廊：九张截图统一尺寸，沿弧线自动轮转 ---------- */
 .gallery{background:var(--gallery);border-top:1px solid var(--kraft-line);border-bottom:1px solid var(--kraft-line);
-  padding-block:clamp(38px,4.6vw,64px) clamp(26px,3.2vw,46px);overflow:hidden}
+  padding-block:clamp(24px,3vw,40px) clamp(24px,3vw,40px);overflow:hidden}
 .gallery .sec-head{border-bottom-color:var(--ink)}
 .gallery .sec-head h2{font-weight:600;letter-spacing:-.02em}
 .gallery .sec-head h2 em{font-style:normal;color:var(--red)}
 
 .ring{position:relative;padding-top:clamp(8px,1.4vw,20px)}
 
-/* 无 JS 降级：十张牌 flex 平铺可横滚，不隐藏任何一张 */
+/* 无 JS 降级：九张牌 flex 平铺可横滚，不隐藏任何一张 */
 .ring__stage{
   position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;
   gap:20px 14px;padding:clamp(18px,2.4vw,30px) var(--gutter) clamp(24px,3vw,36px);
 }
 
-/* 卡片：白相纸托 + 原生比例的小图，两种模式共用 */
+/* 卡片：统一尺寸的白相纸托 + 截图裁切填满 */
 .plate{display:block;text-decoration:none;color:inherit}
 .plate:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.plate__frame{display:block;background:#fff;border:1px solid rgba(20,17,14,.08);padding:6px;
+.plate__frame{display:block;width:clamp(160px,19vw,260px);height:clamp(108px,12.8vw,176px);
+  background:#fff;border:1px solid rgba(20,17,14,.08);padding:6px;
   box-shadow:0 18px 28px -22px rgba(20,17,14,.5), 0 1px 0 rgba(20,17,14,.06);
   transition:transform .5s cubic-bezier(.22,.61,.2,1),box-shadow .45s ease,border-color .35s ease}
-.plate__frame img{display:block;height:100%;width:auto;max-width:none}
-.plate--tall .plate__frame{height:clamp(176px,19vw,242px)}
-.plate--mid .plate__frame{height:clamp(164px,17.6vw,224px)}
-.plate--wide .plate__frame{height:clamp(108px,12vw,156px)}
+.plate__frame img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .plate__cap{display:block;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3);text-align:center}
 .plate__cap b{display:inline-block;margin-right:4px;padding:1px 5px;font-weight:400;color:#fff;background:var(--red)}
 
-/* 02 观察笔记没有截图：按原站规格缩排的宋体文字样本（署名「润一」） */
-.plate__paper{display:flex;flex-direction:column;justify-content:space-between;height:100%;
-  width:clamp(112px,12.2vw,154px);padding:clamp(10px,1.1vw,14px);background:#FFFCF3;text-align:left}
-.plate__paper i{font-style:normal;font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;color:var(--red);line-height:1.5;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plate__paper b{font-family:var(--display);font-weight:600;font-size:clamp(10.5px,1.05vw,13px);line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
-.plate__paper em{font-style:normal;font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;color:var(--ink-3)}
-
 /* JS 模式：绝对定位弧线轮转，works.js 写入 --x / --y / --r / --s */
-.js .ring__stage{display:block;height:clamp(230px,32vw,436px);padding:0;overflow:hidden;
+.js .ring__stage{display:block;height:clamp(210px,23vw,306px);padding:0;overflow:hidden;
   touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .js .ring__stage.is-dragging{cursor:grabbing}
 .js .plate{
@@ -166,7 +156,7 @@ html:not(.js) .ring__cap,html:not(.js) .ring__bar,html:not(.js) .ring__hint{disp
 }
 .postal{
   position:relative;display:flex;flex-direction:column;min-height:0;
-  padding:clamp(18px,2.2vw,30px);background:#FFFCF2;border:1px solid var(--kraft-line);
+  padding:clamp(12px,2.2vw,30px);background:#FFFCF2;border:1px solid var(--kraft-line);
   text-decoration:none;color:var(--ink);
   box-shadow:0 18px 30px -24px rgba(74,58,30,.58), 0 2px 0 rgba(74,58,30,.05);
   transform:rotate(var(--r,0deg));
@@ -178,21 +168,21 @@ html:not(.js) .ring__cap,html:not(.js) .ring__bar,html:not(.js) .ring__hint{disp
 .postal--4{grid-column:2 / span 4;grid-row:2;--r:3.2deg;margin-top:clamp(-22px,-1.6vw,-10px);z-index:1}
 
 /* 图钉：红色玻璃头 + 圆环垫片；胶带：暖米黄斜贴；四张交替装订 */
-.postal__pin{position:absolute;z-index:4;top:-8px;left:var(--pinx,20%);width:16px;height:16px;border-radius:50%;
+.postal__pin{position:absolute;z-index:4;top:-8px;left:var(--pinx,20%);width:clamp(10px,1.25vw,16px);height:clamp(10px,1.25vw,16px);border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 34% 30%, #F28E82 0%, #C8423F 42%, var(--red-deep) 100%);
   box-shadow:0 3px 4px rgba(74,58,30,.38), 0 0 0 3px rgba(255,252,242,.86), inset 0 -2px 2px rgba(0,0,0,.22)}
 .postal__pin::after{content:"";position:absolute;left:4px;top:3px;width:4px;height:3px;border-radius:50%;
   background:rgba(255,255,255,.55);transform:rotate(-24deg)}
 .postal--1 .postal__pin{--pinx:22%}
 .postal--3 .postal__pin{--pinx:66%}
-.postal__tape{position:absolute;z-index:4;width:clamp(80px,7vw,104px);height:24px;
+.postal__tape{position:absolute;z-index:4;width:clamp(44px,7vw,104px);height:clamp(14px,1.875vw,24px);pointer-events:none;
   background:var(--tape-warm);border-left:1px dashed rgba(255,255,255,.55);border-right:1px dashed rgba(255,255,255,.55);
   box-shadow:0 1px 2px rgba(74,58,30,.14);transform:rotate(var(--trot,-4deg))}
 .postal--2 .postal__tape{right:-8px;left:auto;top:-12px;--trot:38deg}
 .postal--4 .postal__tape{left:-8px;top:-12px;--trot:-38deg}
 
 /* 贴纸：四角各一枚、角度各不相同，像随手贴上 */
-.postal__sticker{position:absolute;z-index:5;width:clamp(78px,7.6vw,112px);height:auto;
+.postal__sticker{position:absolute;z-index:5;width:clamp(46px,7.6vw,112px);height:auto;
   pointer-events:none;filter:drop-shadow(0 5px 6px rgba(74,58,30,.18));
   transform:rotate(var(--srot,0deg));transition:transform .5s cubic-bezier(.22,.61,.2,1)}
 .postal--1 .postal__sticker{right:-12px;top:-36px;--srot:7deg}
@@ -200,19 +190,26 @@ html:not(.js) .ring__cap,html:not(.js) .ring__bar,html:not(.js) .ring__hint{disp
 .postal--3 .postal__sticker{left:-12px;bottom:-24px;top:auto;--srot:-9deg}
 .postal--4 .postal__sticker{right:-12px;top:-30px;--srot:10deg}
 
-.postal__no{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--red);padding:3px 8px}
+.postal__no{display:inline-block;font-family:var(--mono);font-size:clamp(8px,.78vw,10px);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--red);padding:clamp(2px,.23vw,3px) clamp(5px,.63vw,8px)}
 .postal__no em{font-style:normal;color:rgba(255,255,255,.72);margin-left:8px}
-.postal--2 .postal__no{padding-left:clamp(52px,5.2vw,78px)}
-.postal__t{display:block;font-family:var(--display);font-size:clamp(20px,2.1vw,28px);font-weight:600;
-  line-height:1.35;letter-spacing:-.02em;margin:clamp(12px,1.6vw,20px) 0 10px}
-.postal--1 .postal__t,.postal--4 .postal__t{padding-right:clamp(42px,4.2vw,70px)}
-.postal__d{display:block;font-size:13.5px;line-height:1.85;color:var(--ink-2);max-width:60ch}
-.postal__f{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto;
+.postal--2 .postal__no{padding-left:clamp(26px,5.2vw,78px)}
+.postal__t{display:block;font-family:var(--display);font-size:clamp(12px,2.19vw,28px);font-weight:600;
+  line-height:1.35;letter-spacing:-.02em;margin:clamp(8px,1.56vw,20px) 0 clamp(6px,.78vw,10px)}
+.postal--1 .postal__t,.postal--4 .postal__t{padding-right:clamp(22px,5.47vw,70px)}
+/* 作品名 = 站内详情；名字后附原站直达链接 */
+.postal__tlink{color:inherit;text-decoration:none}
+.postal__tlink::after{content:"";position:absolute;inset:0;z-index:1}
+.postal__direct{position:relative;z-index:2;display:inline-block;margin-left:clamp(4px,.78vw,10px);padding-bottom:1px;
+  font-family:var(--mono);font-weight:400;font-size:clamp(8px,.78vw,10px);letter-spacing:.06em;line-height:1.5;
+  color:var(--red);text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap;vertical-align:middle}
+.postal__direct:hover{color:var(--red-deep)}
+.postal__d{display:block;font-size:clamp(10px,1.055vw,13.5px);line-height:1.7;color:var(--ink-2);max-width:60ch}
+.postal__f{display:flex;justify-content:space-between;align-items:baseline;gap:clamp(4px,.94vw,12px);margin-top:auto;
   padding-top:clamp(14px,1.8vw,22px);border-top:1px dashed var(--kraft-line);
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3)}
-.postal--3 .postal__f{padding-left:clamp(58px,5.4vw,86px)}
-.postal__f i{font-style:normal;font-size:15px;color:var(--red);transition:transform .3s ease}
-.postal:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+  font-family:var(--mono);font-size:clamp(8px,.78vw,10px);letter-spacing:.1em;color:var(--ink-3)}
+.postal--3 .postal__f{padding-left:clamp(28px,6.72vw,86px)}
+.postal__f i{font-style:normal;font-size:clamp(11px,1.17vw,15px);color:var(--red);transition:transform .3s ease}
+.postal__tlink:focus-visible,.postal__direct:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media (hover:hover){
   .postal:hover{transform:rotate(0deg) translateY(-9px);border-color:var(--red);z-index:6;
     box-shadow:0 28px 44px -26px rgba(74,58,30,.62)}
@@ -226,14 +223,14 @@ html:not(.js) .ring__cap,html:not(.js) .ring__bar,html:not(.js) .ring__hint{disp
 @media (max-width:1000px){
   /* 明信片收为两列：保留小幅倾角与上下错位，但不再互相叠压 */
   .postals__grid{grid-template-columns:repeat(2,minmax(0,1fr));
-    column-gap:clamp(18px,3vw,36px);row-gap:clamp(30px,4.6vw,46px);padding-top:clamp(26px,4vw,44px)}
+    column-gap:clamp(10px,3vw,36px);row-gap:clamp(18px,4.6vw,46px);padding-top:clamp(18px,4vw,44px)}
   .postal--1{grid-column:1;grid-row:1;--r:-2.2deg;margin-top:0}
   .postal--2{grid-column:2;grid-row:1;--r:1.8deg;margin-top:clamp(22px,4vw,44px)}
   .postal--4{grid-column:1;grid-row:2;--r:2.4deg;margin-top:0}
   .postal--3{grid-column:2;grid-row:2;--r:-1.6deg;margin-top:clamp(2px,1.6vw,18px)}
   .postal--2 .postal__tape{right:0}
   .postal--4 .postal__tape{left:0}
-  .postal__sticker{width:clamp(74px,8.6vw,96px)}
+  .postal__sticker{width:clamp(44px,8.6vw,96px)}
 }
 @media (max-width:720px){
   .works__title{font-size:clamp(32px,7.4vw,52px);letter-spacing:-.03em}
@@ -243,26 +240,27 @@ html:not(.js) .ring__cap,html:not(.js) .ring__bar,html:not(.js) .ring__hint{disp
   .ring__dot::before{width:5px;height:5px}
   .ring__count{min-width:42px}
   .ring__btn{height:34px;padding:0 10px}
-  .plate__paper b{font-size:10.5px}
+  .plate__frame{width:clamp(148px,46vw,196px);height:clamp(100px,31vw,132px)}
   .ring__cap{flex-direction:column;gap:2px}
-  .postals__grid{grid-template-columns:1fr;row-gap:clamp(40px,7vw,54px);padding:clamp(22px,6vw,34px) 0 clamp(14px,4vw,22px)}
-  .postal--1,.postal--2,.postal--3,.postal--4{grid-column:1;grid-row:auto;margin-top:0;z-index:auto}
-  .postal--1{--r:-1.2deg}
-  .postal--2{--r:1deg}
-  .postal--3{--r:-.8deg}
-  .postal--4{--r:1.2deg}
-  .postal__sticker{width:70px}
-  .postal--1 .postal__sticker{right:-4px;top:-26px}
-  .postal--2 .postal__sticker{left:-4px;top:-22px}
-  .postal--3 .postal__sticker{left:-4px;bottom:-18px}
-  .postal--4 .postal__sticker{right:-4px;top:-24px}
+  /* 手机端仍是 2×2 错落，只收紧偏移、旋转与贴边位置 */
+  .postals__grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(10px,3vw,18px);
+    row-gap:clamp(18px,6vw,34px);padding:clamp(22px,6vw,34px) 0 clamp(14px,4vw,22px)}
+  .postal--1{grid-column:1;grid-row:1;--r:-1.6deg;margin-top:0;z-index:2}
+  .postal--2{grid-column:2;grid-row:1;--r:1.4deg;margin-top:clamp(12px,4vw,26px);z-index:3}
+  .postal--4{grid-column:1;grid-row:2;--r:1.6deg;margin-top:0;z-index:1}
+  .postal--3{grid-column:2;grid-row:2;--r:-1.2deg;margin-top:clamp(0px,1.6vw,10px);z-index:4}
+  .postal__sticker{width:clamp(40px,11.2vw,52px)}
+  .postal--1 .postal__sticker{right:-6px;top:-20px}
+  .postal--2 .postal__sticker{left:-6px;top:-16px}
+  .postal--3 .postal__sticker{left:-6px;bottom:-14px}
+  .postal--4 .postal__sticker{right:-6px;top:-18px}
   .postal--2 .postal__tape{right:-4px}
   .postal--4 .postal__tape{left:-4px}
-  .postal__tape{width:74px;height:20px}
-  .postal--2 .postal__no{padding-left:56px}
-  .postal--3 .postal__f{padding-left:62px}
-  .postal__t{padding-right:0}
-  .postal--1 .postal__t,.postal--4 .postal__t{padding-right:52px}
+  .postal__tape{width:clamp(40px,10.5vw,60px);height:clamp(12px,2.8vw,16px)}
+  .postal--2 .postal__no{padding-left:clamp(22px,5.6vw,34px)}
+  .postal--3 .postal__f{padding-left:clamp(30px,6vw,42px)}
+  .postal--1 .postal__t,.postal--4 .postal__t{padding-right:clamp(20px,5.2vw,32px)}
+  .postal__direct{margin-left:clamp(4px,.7vw,10px)}
 }
 @media (max-width:420px){
   .ring__bar{gap:6px 8px}

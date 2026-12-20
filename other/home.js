@@ -1,10 +1,10 @@
-/* home.js · V6 首页：一次性开场动效 + 无相框 3D 自动轮播
+/* home.js · 首页：开场动效（每次加载自动播放）+ 无相框 3D 自动轮播
    渐进增强：无 JS 时三个状态是普通链接平铺，开场不出现。 */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 一次性开场 ---------- */
+  /* ---------- 开场动效（每次加载自动播放，结束自动退场） ---------- */
   var intro = document.getElementById('intro');
   if (intro && document.documentElement.classList.contains('intro-pending')) {
     var v = document.getElementById('intro-v');
@@ -12,12 +12,13 @@
     var sound = document.getElementById('intro-sound');
     var bar = document.getElementById('intro-bar');
     var finished = false;
-    var KEY = 'home-intro:done';
+    var playing = false;
+    var guard = 0;
 
     function done() {
       if (finished) return;
       finished = true;
-      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      clearTimeout(guard);
       try { v.pause(); } catch (e) {}
       intro.classList.add('is-out');
       setTimeout(function () {
@@ -28,21 +29,55 @@
       }, reduce ? 0 : 460);
     }
 
+    function armGuard(ms) {
+      clearTimeout(guard);
+      guard = setTimeout(done, ms);              /* 兜底：绝不把人困在开场里 */
+    }
+
     if (!v || !v.canPlayType || !v.canPlayType('video/mp4')) {
       done();
     } else {
       document.body.classList.add('intro-on');
       v.muted = true;
-      var p = v.play();
-      if (p && p.catch) p.catch(done);          /* 自动播放被拦：直接进正文 */
+
+      /* 自动播放：video 已带 autoplay muted playsinline，JS 再 play() 兜底；
+         若被浏览器自动播放策略拦下，不要求点击——保持首帧，等任意滚动 / 触控 / 按键 /
+         切回标签页自动重试。 */
+      function begin() {
+        if (finished || playing) return;
+        var p;
+        try { p = v.play(); } catch (err) { p = null; }
+        if (p && p.then) {
+          p.catch(function () {
+            if (!finished && !playing) armGuard(9000);
+          });
+        }
+      }
+      function retry() { if (!finished && !playing) begin(); }
+
+      v.addEventListener('playing', function () {
+        playing = true;
+        armGuard((isFinite(v.duration) ? v.duration * 1000 : 6000) + 2500);
+      });
       v.addEventListener('ended', done);
       v.addEventListener('timeupdate', function () {
         if (v.duration && bar) bar.style.width = (v.currentTime / v.duration * 100) + '%';
       });
       v.addEventListener('error', done);
-      setTimeout(done, 9000);                    /* 兜底：绝不把人困在开场里 */
+      armGuard(9000);
+
+      begin();                                   /* 自动开始，无需任何点击 */
+      window.addEventListener('pointerdown', retry, { passive: true });
+      window.addEventListener('touchstart', retry, { passive: true, once: true });
+      window.addEventListener('wheel', retry, { passive: true, once: true });
+      window.addEventListener('scroll', retry, { passive: true, once: true });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) retry(); });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { done(); return; }
+        retry();
+      });
+
       if (skip) skip.addEventListener('click', done);
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !finished) done(); });
       if (sound) sound.addEventListener('click', function () {
         v.muted = !v.muted;
         sound.setAttribute('aria-pressed', String(!v.muted));
@@ -57,10 +92,6 @@
   var states = stage ? Array.prototype.slice.call(stage.querySelectorAll('.state')) : [];
   if (stage && states.length === 3) {
     var dots = Array.prototype.slice.call(document.querySelectorAll('[data-go]'));
-    var noteNo = document.querySelector('[data-note-no]');
-    var noteTitle = document.querySelector('[data-note-title]');
-    var noteDesc = document.querySelector('[data-note-desc]');
-    var noteLink = document.querySelector('[data-note-link]');
     var pauseBtn = document.querySelector('[data-autoplay]');
     var hintText = document.querySelector('[data-hint-text]');
     var active = 0;
@@ -73,12 +104,6 @@
     var dragging = false;              /* 正在拖拽 */
     var inView = true;                 /* 轮播在视口内 */
 
-    var NOTE = [
-      { no: '01 / 03', title: '打招呼', desc: '一个网络与新媒体专业的学生，把「别人的东西有没有被读懂」当成自己的问题。', href: 'index01.html', label: '进入个人简介' },
-      { no: '02 / 03', title: '思考探索', desc: '四次练习，四次暴露短板。这一页记的是做得不够好的部分。', href: 'index08.html', label: '进入学习与成长' },
-      { no: '03 / 03', title: '专注创作', desc: '四件作品，四种媒介。形式差别很大，回答的却是同一件事。', href: 'index02.html', label: '进入作品集' }
-    ];
-
     function setActive(n) {
       active = (n + states.length) % states.length;
       for (var i = 0; i < states.length; i++) {
@@ -90,11 +115,6 @@
       for (var j = 0; j < dots.length; j++) {
         dots[j].setAttribute('aria-current', String(Number(dots[j].getAttribute('data-go')) === active));
       }
-      var m = NOTE[active];
-      if (noteNo) noteNo.textContent = m.no;
-      if (noteTitle) noteTitle.textContent = m.title;
-      if (noteDesc) noteDesc.textContent = m.desc;
-      if (noteLink) { noteLink.href = m.href; noteLink.innerHTML = m.label + ' <span class="arw">→</span>'; }
     }
 
     /* 自动轮播调度：任一暂停条件成立就停表 */
@@ -219,57 +239,5 @@
     });
 
     queue();
-  }
-})();
-
-/* ---------- V6.1 编辑感增强：宣言视差 / 数字计数 ---------- */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* 宣言带轻微视差（只做小幅垂直位移，避免横向溢出） */
-  var par = document.querySelectorAll('[data-parallax]');
-  if (par.length && !reduce) {
-    var ptick = false;
-    function updateParallax() {
-      var vh = window.innerHeight;
-      for (var i = 0; i < par.length; i++) {
-        var el = par[i];
-        var r = el.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) continue;
-        var rel = (r.top + r.height / 2 - vh / 2) / vh;
-        var k = parseFloat(el.getAttribute('data-parallax')) || 0.1;
-        var shift = Math.max(-20, Math.min(20, rel * -40 * k * 8));
-        el.style.transform = 'translateY(' + shift.toFixed(1) + 'px)';
-      }
-      ptick = false;
-    }
-    window.addEventListener('scroll', function () {
-      if (!ptick) { ptick = true; window.requestAnimationFrame(updateParallax); }
-    }, { passive: true });
-    updateParallax();
-  }
-
-  /* 统计数字滚动计数：从 40% 数到目标，避免 0 起跳闪烁 */
-  var counts = document.querySelectorAll('[data-count]');
-  if (counts.length && !reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
-        var dur = 850, t0 = null;
-        function step(t) {
-          if (t0 === null) t0 = t;
-          var k = Math.min(1, (t - t0) / dur);
-          var ease = 1 - Math.pow(1 - k, 3);
-          el.textContent = String(Math.round(target * (0.4 + 0.6 * ease)));
-          if (k < 1) window.requestAnimationFrame(step);
-        }
-        window.requestAnimationFrame(step);
-        io.unobserve(el);
-      });
-    }, { threshold: 0.6 });
-    for (var c = 0; c < counts.length; c++) io.observe(counts[c]);
   }
 })();

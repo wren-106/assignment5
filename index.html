@@ -1,294 +1,202 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>周林锋 · 作品集｜我把复杂的事，讲清楚，也讲好看</title>
-<meta name="description" content="周林锋（wren-106）的个人作品集：一支名著讲解短片、一个只靠文字的内容站、一个把传播学理论做成空间站的交互页，以及一组案卷式插画叙事。">
-<meta name="theme-color" content="#F4F1EA">
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="other/base.css">
-<link rel="stylesheet" href="other/paper.css">
-<link rel="stylesheet" href="other/home.css">
+<html lang="zh-CN" data-page-node-id="pMJ2uaAikrdlQSYDfGrR1a">
+<head data-page-node-id="n1CxjUOZmiZ9cpZBCp1MlN">
+<meta charset="utf-8" data-page-node-id="m1LKz0yAmqUupR6O1Rz0Ms">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="ThEy5kFiLbbacWB7Slt8Y4">
+<title>周林锋 · 作品集｜从观察到画面</title>
+<meta name="description" content="周林锋，网络与新媒体专业学生，内容创作者。围绕图文、影像与交互做表达练习。" data-page-node-id="DCEt9J1QnMkGFoDnGz15n6">
+<meta name="theme-color" content="#F4F1EA" data-page-node-id="ijWi7JBS3HNvyQk6tE252q">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" data-page-node-id="kefJCwhl99jfqP1gFZgL5s">
+<link rel="stylesheet" href="other/base.css" data-page-node-id="bZne3CAXIICgOEyB1KsKMf">
+<link rel="stylesheet" href="other/paper.css" data-page-node-id="MRL5BnCFboJKpiy3Pjn4bi">
+<link rel="stylesheet" href="other/home.css" data-page-node-id="e4TwMR4rYUu84CXTmJIwD9">
 <script>
   document.documentElement.className += " js";
   try {
-    if (!sessionStorage.getItem('home-intro:done') &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    /* 开场动效：每次打开 / 刷新首页都自动播放；仅在系统“减少动效”时跳过 */
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.className += " intro-pending";
     }
   } catch (e) {}
 </script>
 </head>
-<body class="home">
+<body class="home" data-page-node-id="PNqtkpniy7gc7LwpUpdSfj">
 
-<!-- 一次性开场动效：无 JS / 减少动效 / 已看过 均不显示 -->
-<div class="intro" id="intro" aria-label="开场动效">
-  <video class="intro__v" id="intro-v" muted playsinline preload="auto" poster="images/intro/opening-poster.webp">
-    <source src="images/intro/opening.mp4" type="video/mp4">
+<!-- 开场动效：每次加载自动播放；无 JS / 减少动效 不显示 -->
+<div class="intro" id="intro" aria-label="开场动效" data-page-node-id="VZmcDoIx3bsw9Ut8JrPveM">
+  <video class="intro__v" id="intro-v" autoplay muted playsinline preload="auto" poster="images/intro/opening-poster.webp" data-page-node-id="xiHMwLbIX7gOY2AxGPxN9X">
+    <source src="images/intro/opening.mp4" type="video/mp4" data-page-node-id="Uu3IzkrmLOv1QaC5X8rLKq">
   </video>
-  <div class="intro__top">
-    <span>No. 00 / 开场动效</span>
-    <span>05″ · 周林锋</span>
+  <div class="intro__top" data-page-node-id="GheEQ7HHBqBzOtcOIX9JaH">
+    <span data-page-node-id="ZuQOABbODLy5D4Dto4a41X">No. 00 / 开场动效</span>
+    <span data-page-node-id="NIS4ERynY29zda6501DW4U">05″ · 周林锋</span>
   </div>
-  <div class="intro__bottom">
-    <button class="intro__sound" id="intro-sound" type="button" aria-pressed="false">♪ 开启声音</button>
-    <button class="intro__skip" id="intro-skip" type="button">跳过开场 →</button>
+  <div class="intro__bottom" data-page-node-id="C16AwO03CxPdfSwcfRH3qC">
+    <button class="intro__sound" id="intro-sound" type="button" aria-pressed="false" data-page-node-id="iUclrPDA74IG2okyoYBacM">♪ 开启声音</button>
+    <button class="intro__skip" id="intro-skip" type="button" data-page-node-id="bwHDOTIfk3QzugrHpdHkA0">跳过开场 →</button>
   </div>
-  <span class="intro__progress" aria-hidden="true"><i id="intro-bar"></i></span>
+  <span class="intro__progress" aria-hidden="true" data-page-node-id="F3ZDE5neIFGT3kOoKGHjXM"><i id="intro-bar" data-page-node-id="HD6T7O1KuGuTVdLRyQy1o2"></i></span>
 </div>
 
 <!-- 编辑感增强层：网格纹理 / 滚动进度 / 跑马灯 -->
-<div class="gridfield" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
-<div class="ticker" aria-hidden="true">
-  <span class="ticker__plate">FOLIO / 26</span>
-  <div class="ticker__track">
-    <span>我把复杂的事 · 讲清楚 · 也讲好看 · PORTFOLIO 2026 · WREN-106 · 作品集 / 四个问题 · </span>
-    <span>我把复杂的事 · 讲清楚 · 也讲好看 · PORTFOLIO 2026 · WREN-106 · 作品集 / 四个问题 · </span>
+<div class="gridfield" aria-hidden="true" data-page-node-id="lHHLA7gMMrJC3LAfXhHHlO"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true" data-page-node-id="cWgNgOQGv0Riyjd6m4aAjP"><span class="progress__bar" id="progress-bar" data-page-node-id="rbINFrvDPDmyQGEM8pvHWn"></span></div>
+<div class="ticker" aria-hidden="true" data-page-node-id="AaaJoncZHKw9Je9qJ3dVq3">
+  <span class="ticker__plate" data-page-node-id="HPNWgP87WVJxuT5BYRA2ji">FOLIO / 26</span>
+  <div class="ticker__track" data-page-node-id="bfNEwe2jBU3Da6CqN2jA84">
+    <span data-page-node-id="E1uD2TKI941gsc8ZKBCMoX">从观察 · 到画面 · PORTFOLIO 2026 · </span>
+    <span data-page-node-id="2SlVZnY28BH3vHSl5SLgIt">从观察 · 到画面 · PORTFOLIO 2026 · </span>
   </div>
 </div>
 
-<nav class="nav">
-  <div class="wrap nav__in">
-    <a class="brand" href="index.html">周林锋 <em>/ wren-106</em></a>
-    <ul class="nav__links">
-      <li><a href="index02.html">作品</a></li>
-      <li><a href="index01.html">关于</a></li>
-      <li><a href="index08.html">成长</a></li>
-      <li><a href="index07.html">联系</a></li>
+<nav class="nav" aria-label="主导航" data-page-node-id="DyMKlIinTHi39aOH7Ltmk1">
+  <div class="wrap nav__in" data-page-node-id="bdxx5rooDfQEpasi7jC76Y">
+    <a class="brand" href="index.html" data-page-node-id="B66nLHTs99fI6D3YDNi6Ae">周林锋</a>
+    <ul class="nav__links" data-page-node-id="NnXT1fKoYb8bQvb0chMiKH">
+      <li data-page-node-id="JsoZhUidTEI8vRKhKutj18"><a href="index.html" aria-current="page" data-page-node-id="zdgvZmkR6er0CZ7PzKuFs5">首页</a></li>
+      <li data-page-node-id="FCNCzbI4j57bVpVO26YulR"><a href="index02.html" data-page-node-id="xWai2IFLfGECces35yfTDr">作品</a></li>
+      <li data-page-node-id="8bqEpEVAQBworX1SwnD4RQ"><a href="index08.html" data-page-node-id="Bd5xQXMIXFlR9hCuz63xCK">成长</a></li>
     </ul>
-    <details class="nav__more">
-      <summary>菜单</summary>
-      <div class="nav__panel">
-        <a href="index02.html">作品</a>
-        <a href="index01.html">关于</a>
-        <a href="index08.html">成长</a>
-        <a href="index07.html">联系</a>
+    <details class="nav__more" data-page-node-id="JtnR3BYDlOdYOXAYXViV0D">
+      <summary data-page-node-id="HFEZL0ijWMZefBubp54Gyq">菜单</summary>
+      <div class="nav__panel" data-page-node-id="t33bx6civXxJa4ZLTJgj0k">
+        <a href="index.html" data-page-node-id="alGgBXPsuTYIVujVmjuKFP">首页</a>
+        <a href="index02.html" data-page-node-id="hSBsB8CC25lgY8uMb4KmxM">作品</a>
+        <a href="index08.html" data-page-node-id="dE0cYdE8tiEXuEGOmmIB1u">成长</a>
       </div>
     </details>
   </div>
 </nav>
 
-<main id="main">
+<main id="main" data-page-node-id="XAbfaivHNqJjibNtK5eSfP">
 
-  <!-- 首屏：竖排侧标 + 网格 + 超大编号 + 逐行揭示标题 + 档案卡 -->
-  <section class="wrap hero" aria-labelledby="hero-title">
-    <span class="hero__side" aria-hidden="true">PORTFOLIO · 2026 · WREN-106</span>
-    <span class="hero__mark" aria-hidden="true">01</span>
+  <!-- 首屏：唯一 H1 + 身份两行 + 右侧档案卡（辅助） -->
+  <section class="wrap hero" aria-labelledby="hero-title" data-page-node-id="LRAHd2otp3fGWyri9HsVeD">
+    <span class="hero__side" aria-hidden="true" data-page-node-id="mHUsubdnvzmqxnjJxGdULA">PORTFOLIO · 2026</span>
 
-    <div class="hero__meta">
-      <p class="hero__no">No. 01 <span>/ Portfolio 2026</span></p>
-      <p class="hero__stamp">更新至 2026.12 · 持续装订中</p>
+    <div class="hero__meta" data-page-node-id="iZAQ94yFf45FGxuUNY8x4a">
+      <p class="hero__kicker" data-page-node-id="7DW3lGKUfgXnQ6eNHqIax6">Portfolio / 2026</p>
+      <p class="hero__stamp" data-page-node-id="zgvUxclHVQnClk3d2uM16d">更新至 2026.12</p>
     </div>
 
-    <h1 class="hero__title" id="hero-title" tabindex="-1">
-      <span class="rline"><span>我把复杂的事，</span></span>
-      <span class="rline"><span>讲清楚，也<em>讲好看</em>。</span></span>
+    <h1 class="hero__title" id="hero-title" tabindex="-1" data-page-node-id="0htJ7JvLGmLyDe3pjMI159">
+      <span class="rline" data-page-node-id="RtAqynVue2ojp8Z7IHfHAV"><span data-page-node-id="b0xM26Z7J0r54gRbJjGVJl">从观察</span></span>
+      <span class="rline" data-page-node-id="YkbHMhCc6MUhaW6tz7N0GB"><span data-page-node-id="t6dDngD14P2gGYlHzvLRPp">到<em data-page-node-id="Tz7d9Mqa2HOixoGLYfLqAY">画面</em></span></span>
     </h1>
 
-    <div class="hero__foot">
-      <div class="hero__leadwrap">
-        <p class="hero__lead">周林锋，网络与新媒体专业学生、内容创作者。<br>这里放着四次课程作业，和做它们时没想明白的地方。</p>
-        <div class="hero__stats" aria-label="作品概况">
-          <span class="stat"><b data-count="4">4</b><i>件作品</i></span>
-          <span class="stat"><b data-count="4">4</b><i>种媒介</i></span>
-          <span class="stat"><b data-count="52">52</b><i>秒短片</i></span>
-        </div>
+    <div class="hero__body" data-page-node-id="GugkoAUgf2plp2KBteJtM8">
+      <div class="hero__identity" id="identity" data-page-node-id="iinhNqB4WQOm2N5uovOrs3">
+        <p data-page-node-id="Ujg3hgDX76jzfEkG0bNkRE">周林锋，网络与新媒体专业学生，内容创作者。</p>
+        <p data-page-node-id="q1zqn3gE20hFFUqZEaHvJC">围绕图文、影像与交互做表达练习。</p>
       </div>
-      <aside class="hero__card" aria-label="档案卡">
-        <span class="hero__card-k">File / 001</span>
-        <span class="hero__card-n">周林锋</span>
-        <dl>
-          <div><dt>专业</dt><dd>网络与新媒体</dd></div>
-          <div><dt>方向</dt><dd>数字叙事 · 视觉表达</dd></div>
-          <div><dt>作品</dt><dd>04 件 / 04 种媒介</dd></div>
+
+      <aside class="hero__card" aria-label="档案卡" data-page-node-id="kG6j7mJqHYsB0oeaUDiNpV">
+        <span class="hero__card-k" data-page-node-id="BxxLiEnFhKiuxTqJO4Ebqo">Profile / 001</span>
+        <span class="hero__card-n" data-page-node-id="ziT15vgpR0kR1qaGj7CuA8">周林锋</span>
+        <dl data-page-node-id="XfqoFXWDgUUbJWv7YIwtlE">
+          <div data-page-node-id="LdDewwUWDf7jpAhi9aMkJC"><dt data-page-node-id="qBd008x8WOCsfzzN6byLLS">专业</dt><dd data-page-node-id="XwcdEBBQk0K7oAC7GPBMnB">网络与新媒体</dd></div>
+          <div data-page-node-id="sk1F5xJcF1wwlaZVGuFaoM"><dt data-page-node-id="ePqZMh9IZ0NXSoEfiMSpVD">方向</dt><dd data-page-node-id="IzFqiZIejUNhu5ZielZIlV">数字叙事 · 视觉表达</dd></div>
         </dl>
-        <span class="hero__card-f">wren-106 · 2026</span>
+        <span class="hero__card-f" data-page-node-id="GJmSKwUTPTtcQlTB4gKOxr">2026</span>
       </aside>
     </div>
-
-    <div class="hero__rule">
-      <span>01 — 03 / 三个状态</span>
-      <a href="#carousel" class="hero__scroll">向下看 <i aria-hidden="true">↓</i></a>
-    </div>
   </section>
 
-  <!-- 宣言带：超大描边字 + 红色关键词 + 视差 -->
-  <section class="manifesto" aria-label="站点主张">
-    <div class="manifesto__inner wrap">
-      <span class="manifesto__no" aria-hidden="true">§ 01</span>
-      <p class="manifesto__line" data-parallax="0.12">
-        让内容既<em>好看</em>，又真正被人<em>理解</em>。
-      </p>
-      <span class="manifesto__tail" aria-hidden="true">— 这是四件作品共同回答的问题</span>
+  <!-- 人物状态区：无 H2，只保留状态词 -->
+  <section class="wrap carousel-sec reveal" id="character-carousel" aria-label="人物状态" data-page-node-id="EhFe3oGGY9USnsSaUs8N9M">
+    <div class="sec-label" aria-hidden="true">
+      <span>States / 人物状态</span>
+      <span>Auto · 4s</span>
     </div>
-  </section>
-
-  <!-- 3D 轮播：中间最大最清晰，两侧缩小变暗轻微旋转 -->
-  <section class="wrap carousel-sec reveal" id="carousel-sec" aria-labelledby="carousel-title">
-    <div class="sec-head">
-      <div>
-        <p class="mono">States / 三个状态</p>
-        <h2 id="carousel-title">同一个人，三种正在做的事</h2>
-      </div>
-      <span class="mono">03 items</span>
-    </div>
-
     <div class="carousel" id="carousel" tabindex="0" role="region"
-         aria-roledescription="轮播" aria-label="人物三个状态，可用左右方向键或拖拽切换">
-      <div class="carousel__stage" id="carousel-stage">
-        <a class="state is-active" href="index01.html" data-index="0" aria-label="状态 01 打招呼，进入个人简介">
-          <span class="state__media"><img src="images/persona/state-intro.webp" alt="数字人抬起手打招呼" width="709" height="1200" data-state-img></span>
-          <span class="state__cap"><b>打招呼</b><span>先把自己介绍清楚</span><i aria-hidden="true">→</i></span>
+         aria-roledescription="轮播" aria-label="人物状态轮播：打招呼、思考探索、专注创作，可用左右方向键或拖拽切换" data-page-node-id="dP4dwUmvygWIqwhbatjWH2">
+      <div class="carousel__stage" id="carousel-stage" data-page-node-id="eBpCPAVKOvbsHWyLy9887M">
+        <a class="state is-active" href="index01.html" data-index="0" aria-label="状态：打招呼" data-page-node-id="CVhPIELAe4YCXy8Hy5xtsS">
+          <span class="state__media" data-page-node-id="ZKlrywKcnKzMSzeybLMato"><img src="images/persona/state-intro.webp" alt="数字人抬起手打招呼" width="709" height="1200" data-state-img data-page-node-id="ICXEwy4jN9nBHUk1ztYRnl"></span>
+          <span class="state__cap" data-page-node-id="tGmHLVSdXOnBDcT6kM8WCk"><b data-page-node-id="P1wahVt2JpRWe7p0G2PIhJ">打招呼</b></span>
         </a>
-        <a class="state" href="index08.html" data-index="1" aria-label="状态 02 思考探索，进入学习与成长">
-          <span class="state__media"><img src="images/persona/state-explore.webp" alt="数字人手抵下巴思考" width="368" height="1200" data-state-img loading="lazy"></span>
-          <span class="state__cap"><b>思考探索</b><span>把没想明白的记下来</span><i aria-hidden="true">→</i></span>
+        <a class="state" href="index08.html" data-index="1" aria-label="状态：思考探索" data-page-node-id="sHSFUjmF9FM5GY3HESr6Ze">
+          <span class="state__media" data-page-node-id="xmyjeFa3matsfWNfcJUMB7"><img src="images/persona/state-explore.webp" alt="数字人手抵下巴思考" width="368" height="1200" data-state-img loading="lazy" data-page-node-id="l2gATjQH9CrbD3HbwGNvWL"></span>
+          <span class="state__cap" data-page-node-id="AiaEPRpzwedUikexM7MrSM"><b data-page-node-id="GlSTBurN7P5JEAo53aVBWg">思考探索</b></span>
         </a>
-        <a class="state" href="index02.html" data-index="2" aria-label="状态 03 专注创作，进入作品集">
-          <span class="state__media"><img src="images/persona/state-create.webp" alt="数字人拿着画板与笔创作" width="559" height="1200" data-state-img loading="lazy"></span>
-          <span class="state__cap"><b>专注创作</b><span>把想法做成能点开的</span><i aria-hidden="true">→</i></span>
+        <a class="state" href="index02.html" data-index="2" aria-label="状态：专注创作" data-page-node-id="KoGuje43LLksnoAkHQb62L">
+          <span class="state__media" data-page-node-id="7z4UiX8GeDLTv8wyakJBLU"><img src="images/persona/state-create.webp" alt="数字人拿着画板与笔创作" width="559" height="1200" data-state-img loading="lazy" data-page-node-id="9FTjVYzQnEIMox08QVHkGA"></span>
+          <span class="state__cap" data-page-node-id="JxicKlzNeL6qP7XtXUHbBR"><b data-page-node-id="ZFgt5e979ERWB9GUALbFig">专注创作</b></span>
         </a>
       </div>
     </div>
 
-    <div class="carousel__ctl">
-      <button class="carousel__arrow" type="button" data-prev aria-label="上一个状态">←</button>
-      <ol class="carousel__dots" aria-label="选择状态">
-        <li><button type="button" data-go="0" aria-current="true"><span>01</span> 打招呼</button></li>
-        <li><button type="button" data-go="1" aria-current="false"><span>02</span> 思考探索</button></li>
-        <li><button type="button" data-go="2" aria-current="false"><span>03</span> 专注创作</button></li>
+    <div class="carousel__ctl" data-page-node-id="9DMEOFkDOS2Gy0U3Bqwcje">
+      <button class="carousel__arrow" type="button" data-prev aria-label="上一个状态" data-page-node-id="dPypZIvsC2Q9q6P5rxX3E5">←</button>
+      <ol class="carousel__dots" aria-label="选择状态" data-page-node-id="uqwE8GTCzcaZCHzkcSEg5n">
+        <li data-page-node-id="Ow5bQb2tHNbcBY8R6DIGFV"><button type="button" data-go="0" aria-current="true" data-page-node-id="X4fdrKq6vAolLGsHZXcABw">打招呼</button></li>
+        <li data-page-node-id="GPbuFIZVJwGnw4GXHUEfms"><button type="button" data-go="1" aria-current="false" data-page-node-id="i9SS2EyWOi7VlIf3anveD2">思考探索</button></li>
+        <li data-page-node-id="YdQdS9GRDpDbpF0EAqF5va"><button type="button" data-go="2" aria-current="false" data-page-node-id="G98s7CtpAn3JbjvMnWT9mw">专注创作</button></li>
       </ol>
-      <button class="carousel__arrow" type="button" data-next aria-label="下一个状态">→</button>
+      <button class="carousel__arrow" type="button" data-next aria-label="下一个状态" data-page-node-id="ABKkGeEHkHQ0JrbjJJwMxh">→</button>
     </div>
-    <p class="carousel__hint"><span data-hint-text>自动轮播 · 悬停暂停 · 可拖拽 / 方向键切换</span><button class="carousel__pause" type="button" data-autoplay aria-pressed="false">暂停</button></p>
-
-    <div class="state-note" id="state-note" aria-live="polite">
-      <p class="state-note__no" data-note-no>01 / 03</p>
-      <div>
-        <h3 data-note-title>打招呼</h3>
-        <p data-note-desc>一个网络与新媒体专业的学生，把「别人的东西有没有被读懂」当成自己的问题。</p>
-      </div>
-      <a class="btn" href="index01.html" data-note-link>进入个人简介 <span class="arw">→</span></a>
-    </div>
+    <p class="carousel__hint" data-page-node-id="f2BXI85YAnFSZIyQ8q7N9U"><span data-hint-text data-page-node-id="UEMscozt4Ma770FmrXwOJH">自动轮播 · 悬停暂停 · 可拖拽 / 方向键切换</span><button class="carousel__pause" type="button" data-autoplay aria-pressed="false" data-page-node-id="GzonTY7SGGxW35YmUfQJaB">暂停</button></p>
   </section>
 
-  <!-- 进入作品集的提示栏：票根缺口 + 编号 + 红底白字按钮 -->
-  <a class="enter reveal" href="index02.html">
-    <span class="enter__no">02 / 04<br><em>Index</em></span>
-    <span class="enter__t">四件作品，四种媒介，<br>回答<em>同一个问题</em>。</span>
-    <span class="enter__go">进入作品集 <b aria-hidden="true">→</b></span>
-    <span class="enter__side" aria-hidden="true">Works · 01—04</span>
-  </a>
-
-  <!-- 编辑式作品索引：编号 + 标题 + 媒介 + 年份，hover 整行翻转底色 -->
-  <section class="wrap index-sec reveal" aria-labelledby="index-title">
-    <div class="sec-head">
-      <div>
-        <p class="mono">Index / 作品索引</p>
-        <h2 id="index-title">四册，按媒介排列</h2>
-      </div>
-      <a class="link" href="index02.html">全部作品 · 索引</a>
-    </div>
-    <div class="idx__head" aria-hidden="true">
-      <span>No.</span><span>作品 / Title</span><span class="idx__h-m">媒介 / Medium</span><span class="idx__h-y">日期 / Date</span><span></span>
-    </div>
-    <ol class="idx">
-      <li><a href="index03.html" class="idx__row">
-        <span class="idx__no">01</span>
-        <span class="idx__t">红楼梦 · 有声讲解</span>
-        <span class="idx__m">VIDEO · 短视频</span>
-        <span class="idx__y">2026.09</span>
-        <span class="idx__arw" aria-hidden="true">↗</span>
-      </a></li>
-      <li><a href="index04.html" class="idx__row">
-        <span class="idx__no">02</span>
-        <span class="idx__t">观察笔记 · 文字内容站</span>
-        <span class="idx__m">TEXT · 评论</span>
-        <span class="idx__y">2026.11</span>
-        <span class="idx__arw" aria-hidden="true">↗</span>
-      </a></li>
-      <li><a href="index05.html" class="idx__row">
-        <span class="idx__no">03</span>
-        <span class="idx__t">使用与满足 · 星际站</span>
-        <span class="idx__m">WEB · 交互</span>
-        <span class="idx__y">2026.11</span>
-        <span class="idx__arw" aria-hidden="true">↗</span>
-      </a></li>
-      <li><a href="index06.html" class="idx__row">
-        <span class="idx__no">04</span>
-        <span class="idx__t">信息茧房 · 案卷叙事</span>
-        <span class="idx__m">SLIDES · 演示</span>
-        <span class="idx__y">2026.12</span>
-        <span class="idx__arw" aria-hidden="true">↗</span>
-      </a></li>
+  <!-- 站内索引：三张票根式编号卡片 -->
+  <section class="wrap site-index reveal" id="site-index" aria-label="站内索引" data-page-node-id="SHnmNJ5VeRzEyIUkLadZl6">
+    <p class="site-index__eyebrow" data-page-node-id="H4BJoI7f1k27e3yp6FyEbP">INDEX / 站内索引</p>
+    <ol class="site-index__grid" data-page-node-id="DQbdQufkcn1VJRDLBlz3Yy">
+      <li data-page-node-id="ihq1AP6ouJ748i3cWPYSee">
+        <a class="icard" href="index01.html" data-page-node-id="PHt66VpYn8beBb4MW8oTxR">
+          <span class="icard__no" data-page-node-id="rIJMS7JbfMUNvkuQBWwY3D">01</span>
+          <h3 class="icard__title" data-page-node-id="SeB1DZJaK4pgp9YeB7GvVE">个人简介</h3>
+          <p class="icard__desc" data-page-node-id="t2MoKIBpnCwwGq9ivHND42">姓名、专业、技能与个人介绍</p>
+          <span class="icard__arw" aria-hidden="true" data-page-node-id="I6nkExBIMXsbUY6kMvdllB">→</span>
+        </a>
+      </li>
+      <li data-page-node-id="SDdcAlCYjN3vd1etdPDXIC">
+        <a class="icard" href="index02.html" data-page-node-id="UXcE060hS2aB4MAcGRAIO4">
+          <span class="icard__no" data-page-node-id="LxeltW9pv2VrSJW0gKr63J">02</span>
+          <h3 class="icard__title" data-page-node-id="qWWLPkFcZ7Wsyo382g9dSU">作品集</h3>
+          <p class="icard__desc" data-page-node-id="m8VhHfPnbETGw3XxPSEtCf">四次课程实践与媒介预览</p>
+          <span class="icard__arw" aria-hidden="true" data-page-node-id="S7fAVB1y1W8igxLzBmXqa5">→</span>
+        </a>
+      </li>
+      <li data-page-node-id="5aXzz8Q0dAJlHJUKAOSJYw">
+        <a class="icard" href="index08.html" data-page-node-id="26oV8LN4kN1k2SaGGPS7XW">
+          <span class="icard__no" data-page-node-id="ENnaebRyVvrOk4S76BIRVs">03</span>
+          <h3 class="icard__title" data-page-node-id="RxQE8vQh8705uDIwVmFcWb">个人成长</h3>
+          <p class="icard__desc" data-page-node-id="pgXO6bAEF9CJOQUvMV6T6d">版式、叙事与交互的迭代记录</p>
+          <span class="icard__arw" aria-hidden="true" data-page-node-id="EbGWeaz8eGYzGMb4nL1opi">→</span>
+        </a>
+      </li>
     </ol>
-  </section>
-
-  <!-- 书架：保留，作为作品的第二层入口 -->
-  <section class="section--tight wrap" id="shelf">
-    <div class="sec-head">
-      <div>
-        <p class="mono">Archive / 作品档案 · 01—04</p>
-        <h2>四本册子，四种做法</h2>
-      </div>
-      <a class="link" href="index02.html">全部作品 · 索引</a>
-    </div>
-
-    <div class="shelf">
-      <div class="shelf__track" aria-label="作品书架">
-        <a class="book" href="index03.html" style="--bh:270px;--lift:0px" aria-label="红楼梦 有声讲解">
-          <img src="images/works/01-honglou/cover.webp" alt="红楼梦短片封面" width="900" height="1600" loading="lazy">
-          <span class="book__no">01</span>
-        </a>
-        <a class="book book--note" href="index04.html" style="--bh:246px;--lift:-8px" aria-label="观察笔记 文字内容站">
-          <span class="book__tag">待换截图</span>
-          <span class="t">观察笔记</span>
-        </a>
-        <a class="book" href="index05.html" style="--bh:252px;--lift:-6px" aria-label="使用与满足 交互课页">
-          <img src="images/works/03-station/cover.webp" alt="使用与满足交互页首屏" width="1100" height="619" loading="lazy">
-          <span class="book__no">03</span>
-        </a>
-        <a class="book" href="index06.html" style="--bh:236px;--lift:-16px" aria-label="信息茧房 案卷式插画叙事">
-          <img src="images/works/04-cocoon/arena.webp" alt="信息茧房页面：竞技场场景" width="1200" height="675" loading="lazy">
-          <span class="book__no">04</span>
-        </a>
-      </div>
-      <span class="shelf__board" aria-hidden="true"></span>
-    </div>
-    <p class="shelf__hint">← 拖动或按方向键翻书架 · 每本比例不同，按原作尺寸摆放 →</p>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot__in">
-      <div>
-        <h3>周林锋 · wren-106</h3>
-        <p>网络与新媒体专业学生，内容创作者。<br>把复杂的事讲清楚，也讲好看。</p>
+<footer class="foot" data-page-node-id="BJAhbxP5vHHaKmrxGYpSoq">
+  <div class="wrap" data-page-node-id="SfqU7rUeVVy4ZgvhfjFFO5">
+    <div class="foot__in" data-page-node-id="QFCYERBqwsNQLFyvj0i4GU">
+      <div data-page-node-id="1sJqNeKTnWEOErCuT9yzIt">
+        <h3 data-page-node-id="uOP8EqInJUHYjoAWE2DVRI">周林锋</h3>
+        <p data-page-node-id="2bj4ck9FiRmwhmYNFfm8sa">网络与新媒体专业学生<br data-page-node-id="uYPr4cTQb9ubXRvPHne8Sn">内容创作者</p>
       </div>
-      <div>
-        <h3>作品</h3>
-        <ul>
-          <li><a href="index03.html">01 红楼梦 · 有声讲解</a></li>
-          <li><a href="index04.html">02 观察笔记</a></li>
-          <li><a href="index05.html">03 使用与满足</a></li>
-          <li><a href="index06.html">04 信息茧房</a></li>
+      <div data-page-node-id="jixHTvh1KCzvAFFH6t4qiD">
+        <h3 data-page-node-id="TAUTAyZz9cbNrpBHpgJBIP">联系</h3>
+        <ul data-page-node-id="YrD7V3f6mlwDfFQV2hEXQs">
+          <li data-page-node-id="v7eSwZlmOh0OHsif4wu5Go"><a href="index07.html" data-page-node-id="vWO5BlhNcmMjPiNVFmZGfW">联系页</a></li>
+          <li data-page-node-id="jdqpFo56sBgcZdvapCoF4Y"><a href="https://github.com/wren-106" target="_blank" rel="noopener" data-page-node-id="YnVOpiJzw4fxRJiRi0JejZ">GitHub ↗</a></li>
         </ul>
       </div>
-      <div>
-        <h3>别处</h3>
-        <ul>
-          <li><a href="index08.html">学习与成长</a></li>
-          <li><a href="https://wren-106.github.io/blog/" target="_blank" rel="noopener">观察笔记原站 ↗</a></li>
-          <li><a href="https://github.com/wren-106" target="_blank" rel="noopener">GitHub ↗</a></li>
+      <div data-page-node-id="C5q9geGBEL2bfuXrmlRNBT">
+        <h3 data-page-node-id="tzMd2F7OzMzntxu36cSJOW">更多</h3>
+        <ul data-page-node-id="21z4mZgGVaVHAK3OSDoJup">
+          <li data-page-node-id="QOcssw9Iayqtb5IpBKFr7n"><a href="index01.html" data-page-node-id="JHUb3xP1ySMDMAJiF7vMsc">关于</a></li>
+          <li data-page-node-id="m3TxHh4eojRQr2QWDFhT3W"><a href="https://wren-106.github.io/blog/" target="_blank" rel="noopener" data-page-node-id="MJBE8Ve5CN3ec9xa0FERlL">观察笔记原站 ↗</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot__base">
-      <span>© <span data-year>2026</span> 周林锋</span>
-      <span>HTML / CSS / JS · 无构建工具 · 无外部字体</span>
+    <div class="foot__base" data-page-node-id="5lkxkGOJJfR9CXmO5sICw0">
+      <span data-page-node-id="dbk62WLlW5DRDWhrnYLhWc">© <span data-year data-page-node-id="uuDkqlNfUDRD9k1zHqn5ef">2026</span> 周林锋 · 网络与新媒体</span>
+      <span data-page-node-id="16p1XzDdj69kulL5rDkPJG">更新时间 · 2026.12</span>
+      <a class="foot__up" href="#main">回到顶部 ↑</a>
     </div>
   </div>
 </footer>
