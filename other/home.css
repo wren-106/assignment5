@@ -58,6 +58,13 @@
   display:inline-flex;align-items:center;gap:8px}
 .hero__kicker::before{content:"";width:7px;height:7px;background:var(--red);flex:0 0 auto}
 .hero__stamp{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);margin:0}
+/* 档案页码 + 元信息行：真数据，不编造 */
+.hero__folio{
+  display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,1.6vw,20px);
+  margin-top:clamp(14px,2vw,26px);padding-top:clamp(9px,1.1vw,14px);border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:clamp(9px,.94vw,11px);letter-spacing:.1em;color:var(--ink-3);
+}
+.hero__folio-n{color:var(--ink);white-space:nowrap}
 
 .hero__body{display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,20.6vw,264px);
   gap:clamp(12px,4vw,64px);align-items:end;margin-top:clamp(16px,3.2vw,42px)}
@@ -117,6 +124,7 @@
 }
 .sec-label span:first-child{display:inline-flex;align-items:center;gap:8px}
 .sec-label span:first-child::before{content:"";width:7px;height:7px;background:var(--red)}
+.sec-label b,.site-index__eyebrow b{color:var(--red);font-weight:400;letter-spacing:.08em}
 .carousel{position:relative;outline-offset:6px}
 .carousel__stage{
   position:relative;height:clamp(420px,58vh,600px);
@@ -168,8 +176,13 @@
 .js .carousel__stage .state:nth-child(3) .state__media img{animation-delay:-3.2s}
 .state__media{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
 .state__media img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom center}
-.state__cap{display:flex;align-items:baseline;justify-content:center;padding:10px 0 2px}
+.state__cap{
+  display:flex;align-items:baseline;justify-content:center;gap:clamp(6px,.9vw,12px);
+  width:min(220px,84%);margin-inline:auto;padding:10px 0 2px;
+  border-top:1px dashed var(--line-2);
+}
 .state__cap b{font-weight:600;font-size:clamp(17px,1.7vw,21px);letter-spacing:.04em;white-space:nowrap}
+.state__no{font-style:normal;font-family:var(--mono);font-size:clamp(9px,.9vw,11px);letter-spacing:.1em;color:var(--red)}
 
 .carousel__ctl{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);margin-top:clamp(20px,2.6vw,34px)}
 .carousel__arrow{width:42px;height:42px;flex:0 0 auto;border:1px solid var(--line-2);border-radius:50%;
@@ -232,18 +245,22 @@ html:not(.js) .carousel__pause{display:none}
   margin:clamp(4px,.63vw,8px) 0 0;
 }
 .icard__desc{
-  margin:clamp(8px,1.09vw,14px) 0 0;padding:clamp(8px,.94vw,12px) clamp(12px,2.66vw,34px) 0 0;
+  margin:clamp(8px,1.09vw,14px) 0 0;padding:clamp(8px,.94vw,12px) 0 0;
   border-top:1px dashed rgba(20,17,14,.24);
   font-size:clamp(10px,1.09vw,14px);line-height:1.7;color:var(--ink-2);
 }
-.icard__arw{
-  position:absolute;right:clamp(9px,1.72vw,22px);bottom:clamp(8px,1.41vw,18px);font-family:var(--mono);
-  font-size:clamp(11px,1.17vw,15px);color:var(--wine);transition:transform .2s ease;
+.icard__f{
+  display:flex;align-items:center;gap:clamp(5px,.8vw,10px);margin-top:auto;
+  padding-top:clamp(6px,.78vw,10px);
+  font-family:var(--mono);font-size:clamp(8px,.86vw,10px);letter-spacing:.1em;color:var(--ink-3);
 }
+.icard__f i{flex:1;min-width:4px;height:1px;border-bottom:1px dotted var(--line-2)}
+.icard__f b{font-weight:400;color:var(--ink);white-space:nowrap}
+.icard__f em{font-style:normal;font-size:clamp(11px,1.17vw,15px);color:var(--wine);transition:transform .2s ease}
 .icard:hover,.icard:focus-visible{border-color:var(--wine);transform:translateX(4px)}
 .icard:hover::before,.icard:hover::after,
 .icard:focus-visible::before,.icard:focus-visible::after{border-color:var(--wine)}
-.icard:hover .icard__arw,.icard:focus-visible .icard__arw{transform:translateX(4px)}
+.icard:hover .icard__f em,.icard:focus-visible .icard__f em{transform:translateX(4px)}
 .icard:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 
 /* ---------- 页脚：编辑式收尾 + 大字水印 ---------- */
@@ -307,7 +324,9 @@ html:not(.js) .rline>span,html:not(.js) .hero__identity,html:not(.js) .hero__car
   .ticker{height:26px}
   .ticker__plate{padding:0 10px;font-size:9px}
   .hero__meta{gap:8px}
-  .hero__stamp{font-size:9px}
+  .hero__stamp{font-size:9px;letter-spacing:.04em}
+  .hero__folio{font-size:8.5px;letter-spacing:.04em;gap:8px}
+  .state__cap b{font-size:clamp(14px,3.9vw,17px)}
   .hero__side{left:2px;font-size:8px;letter-spacing:.24em}
   .hero__title{font-size:clamp(32px,8.6vw,46px);line-height:1.08}
   .carousel__stage{height:clamp(380px,62vh,480px)}
@@ -324,7 +343,9 @@ html:not(.js) .rline>span,html:not(.js) .hero__identity,html:not(.js) .hero__car
   .carousel__dots button{padding:7px 11px;font-size:12px}
   .icard{padding:clamp(8px,2.4vw,14px) clamp(8px,2.4vw,14px) clamp(7px,2.2vw,12px)}
   .icard__title{font-size:clamp(15px,4.2vw,19px)}
-  .icard__desc{padding-right:clamp(10px,3vw,18px)}
+  .icard__desc{padding-right:0}
+  .hero__card dl div{display:block;line-height:1.6}
+  .hero__card dd{font-size:9px}
   .intro__top{font-size:9px;letter-spacing:.08em}
   .intro__sound,.intro__skip{font-size:12px;padding:8px 14px}
 }
@@ -336,7 +357,7 @@ html:not(.js) .rline>span,html:not(.js) .hero__identity,html:not(.js) .hero__car
   .js .rline>span,.js .hero__identity,.js .hero__card{animation:none;opacity:1;transform:none}
   .hero__side{display:none}
   .state-breathe,.js .carousel__stage .state__media img{animation:none}
-  .js .carousel__stage .state,.intro__progress i,.intro.is-out,.icard,.icard__arw,.icard::before,.icard::after{transition:none}
+  .js .carousel__stage .state,.intro__progress i,.intro.is-out,.icard,.icard__f em,.icard::before,.icard::after{transition:none}
   .js .carousel__stage .state{will-change:auto}
 }
 @media print{

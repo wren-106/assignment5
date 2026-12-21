@@ -139,3 +139,12 @@
 4. `index01.html`：删除 AI 数字人形象，改为简历式版面；真人头像取自本人简历图片右上角证件照 → `images/persona/portrait.webp`，放右上角小比例（宽 `clamp(64px,8.28vw,106px)`）。
 5. V8 全站同构响应式：多列等比收紧（详见 DESIGN 〇·E、PRD 五）；`_draft/final-check.js` 9 页 × 5 视口 45/45 通过。
 6. 上线：本地 `git` https 通道被代理卡住，改用 GitHub REST API（`_draft/deploy-gh.py`）逐对象重放 11 个提交（SHA 与本地一致）→ 建 `wren-106/assignment5`（public，main）→ 开 Pages（`main` / 根）→ 线上 8 页实测 0 失败。提交 `6b4e8f1`。
+
+## 2026-12-21 首页 A 档档案编目层（参考站借鉴落地）
+
+用户提供参考站 `https://annawhsdovf.github.io/henji-memo/`（《痕迹备忘录》），认为风格相近、希望借小元素解决「首页不够有吸引力」。拆解与提案稿在 `_draft/home-ref/`（`proposal.html` + `README.md`），**用户选择「不要朱红圆章和楷体批注，先走 A 档」**。
+
+1. 只改 `index.html` + `other/home.css`：编目页眉、底行元信息与页码、`§ 01/§ 02`、`S-01~03` 状态编号与短虚线、索引卡引点页码；零新色、零新字体、零 JS。
+2. 顺手清理 `.icard__arw` 死样式（改行内 `.icard__f`）、索引卡描述无用右 padding、窄屏档案卡 `dl` 拆字。
+3. 同步 README / PRD / DESIGN / HANDOFF / info.md / 本文件；`_draft/final-check.js` 8 页 × 5 视口 **40/40 通过**。
+4. B 档（朱红圆章 / 楷体批注 / 档案卡折角 / 装订孔 / 拆封按钮）未落地，若日后要做需用户再次授权红色新用途与第二个中文字体栈。
