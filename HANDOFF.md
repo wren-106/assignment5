@@ -25,6 +25,7 @@
 5. **全站 V8 同构响应式**：手机端不再把多列折成单列——导航始终横排、页脚始终三栏、首页 hero 两栏 / 索引三卡、作品集 2×2、案例页两栏 + 五条事实一行 + 三图并排、`c5+c7` / `c4+c8` 保持栏位；只用 `clamp()` 收紧尺寸。
 6. **2026-12-21 首页 A 档档案编目层**（用户选择：不要朱红圆章与楷体批注，先走 A 档）：`index.html` + `other/home.css` 加 5 组纯文字 / 细线元素——编目页眉 `ARCHIVE / 001` + `TRACE 2026.12 · 编目 3 卷 · 持续更新`；底行 `4 件作品 · 9 帧截图 · 3 种状态` + `01 / 03`；`§ 01` / `§ 02` 章节编号；状态图注 `S-01~03` + 短虚线；索引卡虚线引点 + `P01` / `P02–06` / `P08`。顺手清理 `.icard__arw` 绝对定位箭头（改为 `.icard__f` 行内）、去掉描述为箭头留的无用右 padding、窄屏档案卡 `dl` 改块级防拆字。零新色、零新字体、零 JS；B 档的朱红圆章 / 楷体批注 / 拆封按钮明确不做。
 7. **文案与文档同步**：`index07.html` 内容状态去掉「头像」、`index08.html` 下一步去掉已交付的「贴纸素材」并改「轮播」、（原定制 `404.html` 已按用户要求删除，避免仓库出现非必需文件）；README / BRIEF / PRD / PLAN / DESIGN / SKILLS / AGENT / HANDOFF / info.md 全部按当前站点与「真人头像已补」更新。
+8. **2026-12-21 成长页分层重排（本地已改，未上线）**：仅动 `index08.html` + 新增 `other/growth.css`。页头导语压成两句 + 编目底行；五区块统一 `§ 01–05` 红 mono 编号；四章连续长段落改为四张卡片（编号 / 作品名 / 规格 → 发现短句 → 「如果重做」引文原文）；时间线与事实行加大 padding，工具与规格降为 mono 注脚。核心信息、红只做标记、`c4+c8` 两栏同构、打印提示 / 导航 / 上下页入口均不变。`final-check.js` 五视口 40/40 通过，最长段落 42 字，窄屏卡片正文 ≥12px。README / PRD / DESIGN（新增 〇·F）/ info / HANDOFF 已同步。
 
 ## 三、文件地图
 
@@ -37,7 +38,7 @@ assignment5/
 ├─ index04.html        观察笔记：极简跳转页 → https://wren-106.github.io/blog/
 ├─ index05.html        使用与满足（宽图 + 拍立得）
 ├─ index06.html        信息茧房（三张案卷）
-├─ index08.html        学习与成长（短板对照 / 现在在练 / 下一步）
+├─ index08.html        学习与成长（§ 01–05 分层清单 + 四张短板卡片 / 时间线 / 下一步）
 ├─ index07.html        联系（三个入口，邮箱待补）
 ├─ other/base.css      token / 字体栈 / 12 栏 / 字阶 / 导航 / 三栏页脚 / 打印
 ├─ other/paper.css     纸片 / 胶带 / 贴纸 / 案例版式 / 动效（含 V5 退役样式）
@@ -46,6 +47,7 @@ assignment5/
 ├─ other/home.js       仅首页：开场生命周期（每次加载）+ 轮播自动播放与切换
 ├─ other/works.css     仅作品集页：淡黄 / 素白画廊弧线轮转摆放 / 明信片 12 栏与 2×2 / 贴纸 / 降级
 ├─ other/works.js      仅作品集页：9 张画廊牌弧线轮转（2s 自动 / 拖拽 / 键盘 / 圆点 / 暂停）
+├─ other/growth.css    仅成长页：§ 编号层级 / 四张分层卡片 / 区块留白与窄屏字号下限 / 打印分页
 ├─ images/works/       9 张作品截图（webp）：01-honglou ×3 / 03-station ×3 / 04-cocoon ×3
 ├─ images/persona/     portrait.webp（真人证件照）、state-*.webp（首页三状态）、persona-*.webp（V5 遗留未引用）
 ├─ images/intro/       opening.mp4（561 KB）+ opening-poster.webp

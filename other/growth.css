@@ -1,0 +1,125 @@
+/* growth.css · 仅 index08.html 学习与成长页
+   目标：把连续长段落改为「元信息 / 发现 / 如果重做」三层，
+   加大区块留白与段落间距；沿用米白 + 近黑 + 红只做标记，c4 + c8 任何宽度保持两栏。 */
+
+/* ---------- 页头 ---------- */
+.g-head{padding-top:clamp(38px,5.2vw,76px);padding-bottom:clamp(20px,3vw,40px)}
+.g-head .kicker{margin-bottom:clamp(14px,1.8vw,24px)}
+.g-title{font-size:var(--fs-display);line-height:1.12;letter-spacing:-.03em}
+.g-head .lead{margin-top:clamp(20px,2.6vw,34px);margin-bottom:0;max-width:40ch}
+.g-head__note{
+  margin:clamp(8px,1vw,14px) 0 0;font-family:var(--mono);
+  font-size:clamp(9.5px,.94vw,11.5px);letter-spacing:.06em;line-height:1.8;color:var(--ink-3);
+}
+.g-head__folio{
+  display:flex;align-items:baseline;justify-content:space-between;gap:clamp(8px,1.6vw,20px);
+  margin-top:clamp(26px,3.4vw,46px);padding-top:clamp(10px,1.2vw,16px);
+  border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:clamp(9px,.94vw,11px);letter-spacing:.1em;color:var(--ink-3);
+}
+
+/* ---------- 主体栅格 ---------- */
+.g-body{padding-bottom:clamp(20px,3vw,40px)}
+.g-cols{row-gap:clamp(36px,4.6vw,64px);align-items:start}
+
+/* 区块标题：§ 编号做红标记，其余近黑 */
+.g-h2{
+  display:flex;align-items:baseline;gap:clamp(7px,.9vw,14px);
+  font-size:var(--fs-h2);padding-bottom:clamp(9px,1.1vw,14px);
+  border-bottom:1px solid var(--line);margin-bottom:clamp(14px,1.8vw,24px);
+}
+.g-h2 i{
+  font-family:var(--mono);font-style:normal;font-size:clamp(9px,.86vw,11px);
+  letter-spacing:.1em;color:var(--violet-600);flex:0 0 auto;
+}
+
+/* 左栏小组件的分层与呼吸 */
+.g-side .facts .fact{padding-block:clamp(9px,1.15vw,15px)}
+.g-side__block{margin-top:clamp(38px,4.4vw,60px)}
+.g-side .chips{gap:clamp(6px,.72vw,9px)}
+.g-note{
+  margin:clamp(22px,2.6vw,34px) 0 0;padding-top:clamp(10px,1.2vw,16px);
+  border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:clamp(9px,.9vw,11px);letter-spacing:.03em;
+  line-height:1.95;color:var(--ink-3);overflow-wrap:anywhere;
+}
+
+/* 时间线 / 下一步：行距加大，说明降为次级 */
+.g-list li{padding-block:clamp(11px,1.35vw,18px) !important}
+.g-list .n{line-height:1.8;overflow-wrap:anywhere}
+
+/* ---------- 区块节奏 ---------- */
+.g-block{margin-top:clamp(52px,6.4vw,92px)}
+.g-block__hd{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:clamp(6px,1vw,16px);
+  padding-bottom:clamp(10px,1.2vw,16px);border-bottom:1px solid var(--line);
+  margin-bottom:clamp(20px,2.6vw,36px);
+}
+.g-block__hd .g-h2{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.g-block__hd .small{max-width:28ch;text-align:right;font-size:clamp(11px,1.02vw,13px)}
+
+/* ---------- 四章分层卡片 ---------- */
+.g-cards{display:grid;gap:clamp(14px,1.8vw,24px)}
+.g-card{
+  background:var(--card);border:1px solid var(--line);border-radius:2px;
+  padding:clamp(16px,2.1vw,30px);
+  overflow-wrap:anywhere;
+}
+.g-card__hd{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:clamp(6px,.9vw,14px);
+  padding-bottom:clamp(10px,1.2vw,16px);border-bottom:1px dashed var(--line);
+}
+.g-card__hd>span{
+  font-family:var(--mono);font-size:clamp(10px,.94vw,12px);letter-spacing:.1em;
+  color:var(--violet-600);flex:0 0 auto;
+}
+.g-card__hd h3{font-size:clamp(16px,1.6vw,21px);letter-spacing:-.02em}
+.g-card__hd em{
+  margin-left:auto;font-family:var(--mono);font-style:normal;
+  font-size:clamp(9px,.86vw,11px);letter-spacing:.06em;color:var(--ink-3);
+}
+.g-card__find{
+  margin:clamp(14px,1.7vw,22px) 0 clamp(12px,1.5vw,20px);
+  font-size:clamp(13px,1.25vw,16px);line-height:1.85;color:var(--ink-2);
+}
+.g-card__find b{color:var(--ink);font-weight:500}
+.g-card .quote{
+  margin:0;padding-left:clamp(10px,1.3vw,18px);border-left-color:var(--lilac-400);
+  font-size:clamp(12.5px,1.2vw,15.5px);line-height:1.8;
+}
+
+.g-print{
+  margin:clamp(36px,4.4vw,60px) 0 0;padding-top:clamp(12px,1.4vw,18px);
+  border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:clamp(9px,.9vw,11px);letter-spacing:.08em;color:var(--ink-3);
+}
+
+/* ---------- 窄屏：栏数不变，只提升字号下限与卡内分层 ---------- */
+@media (max-width:720px){
+  .g-body.wrap{padding-inline:clamp(10px,3.2vw,20px)}
+  .g-cols{gap:clamp(5px,1.1vw,10px)}
+  .g-head__folio{font-size:9px;letter-spacing:.04em}
+  .g-h2{font-size:clamp(15px,3.7vw,22px);gap:6px}
+  .g-h2 i{font-size:9px}
+  .g-side .facts .fact{grid-template-columns:1fr;gap:2px;padding-block:10px}
+  .g-side .facts dd{font-size:clamp(10.5px,2.7vw,13px);line-height:1.7}
+  .g-side .chips li{font-size:clamp(10px,2.5vw,12px);padding:3px 7px}
+  .g-note{font-size:clamp(9px,2.3vw,11px);line-height:1.9}
+  .g-list .d{font-size:clamp(11.5px,3vw,14px)}
+  .g-list .n{font-size:clamp(9.5px,2.5vw,11px)}
+  .g-block__hd .small{text-align:left;max-width:100%;font-size:clamp(10px,2.6vw,12px)}
+  .g-cards{gap:12px}
+  .g-card{padding:clamp(11px,3vw,18px)}
+  .g-card__hd{gap:6px}
+  .g-card__hd h3{font-size:clamp(13.5px,3.4vw,17px)}
+  .g-card__hd em{flex-basis:100%;margin-left:0;font-size:clamp(9px,2.3vw,10px)}
+  .g-card__find{font-size:clamp(12px,3.1vw,14px);line-height:1.85}
+  .g-card .quote{font-size:clamp(12px,3vw,14px);padding-left:9px;line-height:1.8}
+}
+
+@media print{
+  .g-card{background:#fff;border-color:#ccc;break-inside:avoid}
+  .g-block{break-before:auto}
+  .g-head__folio{border-color:#ccc}
+}
